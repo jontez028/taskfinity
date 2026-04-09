@@ -496,7 +496,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 </div>
 
 <script>
-const API = 'http://localhost:5000/api';
+const API = 'https://taskfinity-production.up.railway.app/api';
 const getToken = () => localStorage.getItem('tf_token');
 const getUser  = () => JSON.parse(localStorage.getItem('tf_user') || 'null');
 const clearSession = () => { localStorage.removeItem('tf_token'); localStorage.removeItem('tf_user'); };
