@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Taskfinity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f4f7fb;
+  --card:     #ffffff;
+  --s900:     #0f1c2e;
+  --s800:     #1a2d45;
+  --s700:     #253d5c;
+  --s600:     #3a5270;
+  --s400:     #6b87a3;
+  --s200:     #c8d8e8;
+  --s100:     #e4edf6;
+  --s50:      #f1f6fb;
+  --em:       #16a378;
+  --em700:    #0e7a5a;
+  --em100:    #d0f5ea;
+  --em50:     #eafaf4;
+  --gold:     #c8922a;
+  --gold-bg:  #fdf4e3;
+  --red:      #dc2626;
+  --red-bg:   #fef2f2;
+  --text:     #0f1c2e;
+  --text2:    #3a5270;
+  --text3:    #6b87a3;
+  --border:   #dce6f0;
+  --border2:  #c0d4e8;
+  --sidebar:  220px;
+  --radius:   14px;
+  --rsm:      8px;
+  --shadow:   0 2px 12px rgba(15,28,46,0.07);
+  --shadow-lg:0 8px 32px rgba(15,28,46,0.10);
+  --font:     'Plus Jakarta Sans', sans-serif;
+  --serif:    'Fraunces', Georgia, serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;min-height:100vh;display:flex;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--s900);min-height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:50;transition:transform 0.3s;}
+.sb-logo{padding:1.5rem 1.4rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.sb-logo a{font-family:var(--font);font-size:1.2rem;font-weight:800;color:#fff;text-decoration:none;}
+.sb-logo span{color:#22c997;}
+.sb-user{padding:1.2rem 1.4rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px;}
+.sb-av{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#16a378,#0e5a42);}
+.sb-uname{font-size:0.85rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-urole{font-size:0.72rem;color:#6b87a3;text-transform:capitalize;}
+.sb-nav{flex:1;padding:1rem 0.8rem;display:flex;flex-direction:column;gap:2px;}
+.sb-section{font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3a5270;padding:0.8rem 0.6rem 0.4rem;}
+.sb-link{display:flex;align-items:center;gap:10px;padding:0.6rem 0.8rem;border-radius:var(--rsm);color:#9ab8c8;font-size:0.85rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all 0.18s;border:none;background:transparent;font-family:var(--font);width:100%;text-align:left;}
+.sb-link:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.sb-link.active{background:rgba(22,163,120,0.15);color:#22c997;}
+.sb-link .sb-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0;}
+.sb-link .sb-badge{margin-left:auto;background:#16a378;color:#fff;font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:20px;}
+.sb-bottom{padding:1rem 0.8rem;border-top:1px solid rgba(255,255,255,0.08);}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+.topbar-title{font-family:var(--font);font-size:1rem;font-weight:700;color:var(--s900);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.notif-btn{width:36px;height:36px;border-radius:var(--rsm);border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;position:relative;transition:all 0.18s;}
+.notif-btn:hover{border-color:var(--em);background:var(--em50);}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--em);border-radius:50%;border:2px solid #fff;}
+.content{padding:2rem;flex:1;}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+.stat-label{font-size:0.78rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.6rem;}
+.stat-value{font-family:var(--font);font-size:2rem;font-weight:800;color:var(--s900);line-height:1;}
+.stat-sub{font-size:0.78rem;color:var(--text3);margin-top:4px;}
+.stat-up{color:var(--em);font-weight:600;}
+.stat-card.accent{background:var(--s900);border-color:var(--s800);}
+.stat-card.accent .stat-label{color:#6b87a3;}
+.stat-card.accent .stat-value{color:#fff;}
+.stat-card.accent .stat-sub{color:#6b87a3;}
+
+/* ── SECTION HEADERS ── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:0.5rem;}
+.sec-title{font-family:var(--font);font-size:1rem;font-weight:700;color:var(--s900);}
+.sec-action{font-size:0.82rem;font-weight:600;color:var(--em);text-decoration:none;cursor:pointer;border:none;background:transparent;font-family:var(--font);}
+.sec-action:hover{color:var(--em700);}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+.card+.card{margin-top:1rem;}
+
+/* ── JOB CARDS ── */
+.job-list{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.job-item{background:var(--card);padding:1.2rem 1.4rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;transition:background 0.15s;cursor:pointer;}
+.job-item:hover{background:var(--s50);}
+.ji-title{font-weight:700;font-size:0.92rem;color:var(--s900);margin-bottom:3px;}
+.ji-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:0.76rem;color:var(--text3);}
+.ji-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;}
+.ji-tag{background:var(--s50);border:1px solid var(--s100);color:var(--s600);font-size:0.72rem;padding:2px 8px;border-radius:5px;font-weight:500;}
+.ji-budget{font-weight:800;font-size:1rem;color:var(--em700);text-align:right;}
+.ji-type{font-size:0.74rem;color:var(--text3);text-align:right;margin-top:2px;}
+.ji-status{display:inline-block;font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:4px;}
+.status-open{background:var(--em50);color:var(--em700);border:1px solid var(--em100);}
+.status-pending{background:#fdf4e3;color:#a06010;border:1px solid #f0d89a;}
+.status-accepted{background:var(--em50);color:var(--em700);border:1px solid var(--em100);}
+.status-rejected{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
+.status-active{background:var(--s100);color:var(--s700);border:1px solid var(--s200);}
+.status-completed{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;}
+
+/* ── FREELANCER CARDS ── */
+.f-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.fc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;transition:all 0.2s;cursor:pointer;}
+.fc-card:hover{border-color:var(--border2);box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.fc-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.8rem;}
+.fc-av{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.95rem;color:#fff;flex-shrink:0;}
+.fc-name{font-weight:700;font-size:0.9rem;color:var(--s900);}
+.fc-title{font-size:0.76rem;color:var(--text3);}
+.fc-rating{margin-left:auto;font-size:0.8rem;color:var(--gold);font-weight:700;}
+.fc-bio{font-size:0.82rem;color:var(--text2);line-height:1.5;margin-bottom:0.8rem;}
+.fc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:0.8rem;}
+.fc-tag{background:var(--s50);border:1px solid var(--s100);color:var(--s600);font-size:0.7rem;padding:2px 8px;border-radius:5px;font-weight:500;}
+.fc-foot{display:flex;align-items:center;justify-content:space-between;}
+.fc-rate{font-weight:800;font-size:0.95rem;color:var(--s900);}
+.fc-rate span{font-size:0.72rem;font-weight:400;color:var(--text3);}
+.hire-btn{background:var(--em50);border:1px solid var(--em100);color:var(--em700);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:6px;cursor:pointer;font-family:var(--font);transition:all 0.18s;}
+.hire-btn:hover{background:var(--em);color:#fff;border-color:var(--em);}
+
+/* ── PROFILE FORM ── */
+.profile-grid{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start;}
+.profile-sidebar-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;text-align:center;box-shadow:var(--shadow);}
+.profile-av-big{width:80px;height:80px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.8rem;color:#fff;margin:0 auto 1rem;background:linear-gradient(135deg,#16a378,#0e5a42);}
+.profile-name{font-weight:800;font-size:1.1rem;color:var(--s900);margin-bottom:3px;}
+.profile-role{font-size:0.8rem;color:var(--text3);text-transform:capitalize;margin-bottom:1rem;}
+.profile-stat{display:flex;justify-content:space-around;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:1rem 0;}
+.ps-num{font-weight:800;font-size:1.2rem;color:var(--s900);}
+.ps-label{font-size:0.72rem;color:var(--text3);}
+.verified-badge{display:inline-flex;align-items:center;gap:5px;background:var(--em50);color:var(--em700);font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:20px;border:1px solid var(--em100);}
+
+/* ── FORMS ── */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow);}
+.form-title{font-weight:700;font-size:1rem;color:var(--s900);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:0.78rem;font-weight:600;color:var(--text2);margin-bottom:5px;display:block;}
+.form-input{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rsm);padding:0.62rem 0.9rem;color:var(--text);font-family:var(--font);font-size:0.88rem;transition:border-color 0.18s;}
+.form-input:focus{outline:none;border-color:var(--em);background:#fff;}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b87a3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.9rem center;background-color:var(--bg);}
+.form-hint{font-size:0.75rem;color:var(--text3);margin-top:4px;}
+.skills-input-wrap{position:relative;}
+.skills-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.skill-tag-rm{display:inline-flex;align-items:center;gap:5px;background:var(--em50);border:1px solid var(--em100);color:var(--em700);font-size:0.76rem;font-weight:600;padding:3px 10px;border-radius:6px;}
+.skill-tag-rm button{background:none;border:none;color:var(--em700);cursor:pointer;font-size:0.85rem;line-height:1;padding:0;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0.55rem 1.2rem;border-radius:40px;font-family:var(--font);font-size:0.86rem;font-weight:600;cursor:pointer;transition:all 0.18s;border:none;text-decoration:none;}
+.btn-primary{background:var(--s900);color:#fff;}
+.btn-primary:hover{background:var(--em);}
+.btn-em{background:var(--em);color:#fff;}
+.btn-em:hover{background:var(--em700);}
+.btn-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--s600);color:var(--s900);}
+.btn-danger{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;}
+.btn-danger:hover{background:#dc2626;color:#fff;}
+.btn-sm{padding:0.35rem 0.9rem;font-size:0.8rem;}
+
+/* ── MESSAGES ── */
+.msg-layout{display:grid;grid-template-columns:280px 1fr;gap:0;height:calc(100vh - 120px);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.msg-list{border-right:1px solid var(--border);overflow-y:auto;}
+.msg-list-head{padding:1rem 1.2rem;font-weight:700;font-size:0.88rem;border-bottom:1px solid var(--border);color:var(--s900);}
+.msg-convo{padding:0.9rem 1.2rem;cursor:pointer;transition:background 0.15s;border-bottom:1px solid var(--border);}
+.msg-convo:hover,.msg-convo.active{background:var(--s50);}
+.mc-top{display:flex;align-items:center;gap:10px;margin-bottom:3px;}
+.mc-av{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;color:#fff;flex-shrink:0;}
+.mc-name{font-weight:600;font-size:0.86rem;color:var(--s900);}
+.mc-time{font-size:0.72rem;color:var(--text3);margin-left:auto;}
+.mc-preview{font-size:0.78rem;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mc-unread{width:8px;height:8px;background:var(--em);border-radius:50%;flex-shrink:0;}
+.msg-area{display:flex;flex-direction:column;}
+.msg-area-head{padding:1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.msg-bubbles{flex:1;padding:1.4rem;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.bubble{max-width:70%;padding:0.75rem 1rem;border-radius:14px;font-size:0.86rem;line-height:1.55;}
+.bubble.sent{background:var(--s900);color:#fff;border-radius:14px 14px 4px 14px;margin-left:auto;}
+.bubble.recv{background:var(--s50);color:var(--text);border-radius:14px 14px 14px 4px;}
+.bubble-time{font-size:0.68rem;opacity:0.6;margin-top:4px;text-align:right;}
+.msg-input-row{padding:1rem 1.4rem;border-top:1px solid var(--border);display:flex;gap:8px;}
+.msg-input{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rsm);padding:0.6rem 1rem;font-family:var(--font);font-size:0.88rem;color:var(--text);transition:border-color 0.18s;}
+.msg-input:focus{outline:none;border-color:var(--em);}
+.msg-send-btn{background:var(--s900);color:#fff;border:none;border-radius:var(--rsm);padding:0.6rem 1.2rem;font-family:var(--font);font-weight:700;font-size:0.85rem;cursor:pointer;transition:background 0.18s;}
+.msg-send-btn:hover{background:var(--em);}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:4rem 2rem;}
+.empty-icon{font-size:3rem;margin-bottom:1rem;display:block;}
+.empty-title{font-weight:700;font-size:1rem;color:var(--s900);margin-bottom:0.4rem;}
+.empty-sub{font-size:0.86rem;color:var(--text3);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;padding:14px 22px;border-radius:10px;font-size:0.88rem;font-weight:600;box-shadow:var(--shadow-lg);background:var(--s900);color:#fff;animation:slideUp 0.3s ease;}
+.toast.success{background:var(--em);}
+.toast.error{background:var(--red);}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── POST JOB MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(15,28,46,0.5);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;}
+.overlay.open{display:flex;}
+.modal-box{background:#fff;border-radius:20px;padding:2.2rem;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:var(--shadow-lg);}
+.modal-box-title{font-weight:800;font-size:1.2rem;color:var(--s900);margin-bottom:0.3rem;}
+.modal-box-sub{font-size:0.84rem;color:var(--text3);margin-bottom:1.8rem;}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--rsm);width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:0.9rem;}
+.form-submit{width:100%;background:var(--s900);color:#fff;border:none;padding:0.8rem;border-radius:var(--rsm);font-family:var(--font);font-weight:800;font-size:0.95rem;cursor:pointer;transition:background 0.18s;margin-top:0.5rem;}
+.form-submit:hover{background:var(--em);}
+.error-box{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:var(--rsm);font-size:0.82rem;margin-bottom:1rem;display:none;}
+
+/* ── LOADING ── */
+.loading{display:flex;align-items:center;justify-content:center;padding:3rem;color:var(--text3);font-size:0.9rem;gap:10px;}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--em);border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .profile-grid,.msg-layout{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .content{padding:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <a href="taskfinity.html">Task<span>finity</span></a>
+  </div>
+  <div class="sb-user">
+    <div class="sb-av" id="sb-av">?</div>
+    <div>
+      <div class="sb-uname" id="sb-name">Loading...</div>
+      <div class="sb-urole" id="sb-role">—</div>
+    </div>
+  </div>
+
+  <!-- FREELANCER NAV -->
+  <nav class="sb-nav" id="nav-freelancer" style="display:none">
+    <span class="sb-section">Main</span>
+    <button class="sb-link active" onclick="showPage('overview')">
+      <span class="sb-icon">📊</span> Overview
+    </button>
+    <button class="sb-link" onclick="showPage('browse-jobs')">
+      <span class="sb-icon">🔍</span> Browse Jobs
+    </button>
+    <button class="sb-link" onclick="showPage('my-applications')">
+      <span class="sb-icon">📋</span> My Applications
+    </button>
+    <span class="sb-section">Account</span>
+    <button class="sb-link" onclick="showPage('messages')">
+      <span class="sb-icon">💬</span> Messages
+      <span class="sb-badge" id="unread-badge" style="display:none">0</span>
+    </button>
+    <button class="sb-link" onclick="showPage('profile')">
+      <span class="sb-icon">👤</span> My Profile
+    </button>
+  </nav>
+
+  <!-- CLIENT NAV -->
+  <nav class="sb-nav" id="nav-client" style="display:none">
+    <span class="sb-section">Main</span>
+    <button class="sb-link active" onclick="showPage('overview')">
+      <span class="sb-icon">📊</span> Overview
+    </button>
+    <button class="sb-link" onclick="showPage('post-job')">
+      <span class="sb-icon">➕</span> Post a Job
+    </button>
+    <button class="sb-link" onclick="showPage('my-jobs')">
+      <span class="sb-icon">💼</span> My Jobs
+    </button>
+    <button class="sb-link" onclick="showPage('browse-talent')">
+      <span class="sb-icon">🌍</span> Browse Talent
+    </button>
+    <span class="sb-section">Account</span>
+    <button class="sb-link" onclick="showPage('messages')">
+      <span class="sb-icon">💬</span> Messages
+      <span class="sb-badge" id="unread-badge-c" style="display:none">0</span>
+    </button>
+    <button class="sb-link" onclick="showPage('profile')">
+      <span class="sb-icon">👤</span> My Profile
+    </button>
+  </nav>
+
+  <div class="sb-bottom">
+    <button class="sb-link" onclick="handleLogout()">
+      <span class="sb-icon">🚪</span> Log Out
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-right">
+      <button class="notif-btn" title="Notifications">
+        🔔 <span class="notif-dot" id="notif-dot" style="display:none"></span>
+      </button>
+      <a href="taskfinity.html" class="btn btn-ghost btn-sm">← Back to site</a>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- OVERVIEW PAGE (both roles)            -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page active" id="page-overview">
+      <div id="overview-content">
+        <div class="loading"><div class="spinner"></div> Loading your dashboard...</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- FREELANCER: BROWSE JOBS               -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-browse-jobs">
+      <div class="sec-head">
+        <div class="sec-title">Browse Open Jobs</div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input class="form-input" id="job-search" placeholder="Search jobs..." style="flex:1;min-width:200px;" oninput="filterJobs()">
+          <select class="form-input form-select" id="job-type-filter" style="width:160px;" onchange="filterJobs()">
+            <option value="">All types</option>
+            <option value="fixed">Fixed price</option>
+            <option value="hourly">Hourly</option>
+          </select>
+        </div>
+      </div>
+      <div id="jobs-list"><div class="loading"><div class="spinner"></div> Loading jobs...</div></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- FREELANCER: MY APPLICATIONS           -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-my-applications">
+      <div class="sec-head">
+        <div class="sec-title">My Applications</div>
+      </div>
+      <div id="applications-list"><div class="loading"><div class="spinner"></div> Loading applications...</div></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- FREELANCER: PROFILE EDITOR            -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-profile">
+      <div id="profile-content"><div class="loading"><div class="spinner"></div> Loading profile...</div></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- CLIENT: POST A JOB                    -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-post-job">
+      <div class="sec-head"><div class="sec-title">Post a New Job</div></div>
+      <div class="form-card">
+        <div class="error-box" id="job-error"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Job Title</label>
+            <input class="form-input" id="job-title" placeholder="e.g. React Developer for E-commerce Platform">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Job Description</label>
+            <textarea class="form-input form-textarea" id="job-desc" placeholder="Describe the project, requirements, deliverables and timeline in detail..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Type</label>
+            <select class="form-input form-select" id="job-budget-type">
+              <option value="fixed">Fixed Price</option>
+              <option value="hourly">Hourly Rate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deadline</label>
+            <input class="form-input" id="job-deadline" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Min ($)</label>
+            <input class="form-input" id="job-budget-min" type="number" placeholder="500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Max ($)</label>
+            <input class="form-input" id="job-budget-max" type="number" placeholder="1500">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Required Skills</label>
+            <div class="skills-input-wrap">
+              <input class="form-input" id="job-skills-input" placeholder="Type a skill and press Enter (e.g. React)" onkeydown="addJobSkill(event)">
+              <div class="form-hint">Press Enter after each skill</div>
+              <div class="skills-tags" id="job-skills-tags"></div>
+            </div>
+          </div>
+        </div>
+        <button class="form-submit" id="post-job-btn" onclick="submitJob()">Post Job →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- CLIENT: MY JOBS                       -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-my-jobs">
+      <div class="sec-head">
+        <div class="sec-title">My Posted Jobs</div>
+        <button class="btn btn-em btn-sm" onclick="showPage('post-job')">+ Post New Job</button>
+      </div>
+      <div id="my-jobs-list"><div class="loading"><div class="spinner"></div> Loading your jobs...</div></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- CLIENT: BROWSE TALENT                 -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-browse-talent">
+      <div class="sec-head"><div class="sec-title">Browse Freelancers</div></div>
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input class="form-input" id="talent-search" placeholder="Search by name or skill..." style="flex:1;min-width:200px;" oninput="filterTalent()">
+          <input class="form-input" id="talent-country" placeholder="Filter by country..." style="width:200px;" oninput="filterTalent()">
+        </div>
+      </div>
+      <div id="talent-grid" class="f-grid"><div class="loading"><div class="spinner"></div> Loading freelancers...</div></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- MESSAGES (both roles)                 -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="page" id="page-messages">
+      <div class="msg-layout">
+        <div class="msg-list">
+          <div class="msg-list-head">💬 Conversations</div>
+          <div id="conversations-list">
+            <div style="padding:2rem;text-align:center;font-size:0.84rem;color:var(--text3);">No conversations yet.<br>Hire or apply to start chatting.</div>
+          </div>
+        </div>
+        <div class="msg-area" id="msg-area">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text3);gap:0.5rem;">
+            <span style="font-size:2.5rem;">💬</span>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--s900);">Select a conversation</div>
+            <div style="font-size:0.82rem;">Choose someone from the list to start chatting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- APPLY MODAL -->
+<div class="overlay" id="applyOverlay" onclick="closeOverlayBg(event,'applyOverlay')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOverlay('applyOverlay')">✕</button>
+    <div class="modal-box-title">Apply for this Job</div>
+    <div class="modal-box-sub" id="apply-job-title-display">—</div>
+    <div class="error-box" id="apply-error"></div>
+    <input type="hidden" id="apply-job-id">
+    <div class="form-group">
+      <label class="form-label">Your Cover Letter</label>
+      <textarea class="form-input form-textarea" id="apply-cover" style="min-height:140px;" placeholder="Introduce yourself, explain why you're the right fit, and outline your approach..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Proposed Rate ($)</label>
+      <input class="form-input" id="apply-rate" type="number" placeholder="e.g. 25 (hourly) or 800 (fixed)">
+      <div class="form-hint">Leave blank to match the job's listed budget</div>
+    </div>
+    <button class="form-submit" id="apply-btn" onclick="submitApplication()">Submit Application →</button>
+  </div>
+</div>
+
+<!-- VIEW APPLICATIONS MODAL -->
+<div class="overlay" id="appsOverlay" onclick="closeOverlayBg(event,'appsOverlay')">
+  <div class="modal-box" style="max-width:700px;">
+    <button class="modal-close" onclick="closeOverlay('appsOverlay')">✕</button>
+    <div class="modal-box-title">Applications</div>
+    <div class="modal-box-sub" id="apps-job-title">—</div>
+    <div id="apps-list"><div class="loading"><div class="spinner"></div></div></div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+const getToken = () => localStorage.getItem('tf_token');
+const getUser  = () => JSON.parse(localStorage.getItem('tf_user') || 'null');
+const clearSession = () => { localStorage.removeItem('tf_token'); localStorage.removeItem('tf_user'); };
+
+// ── API ────────────────────────────────────────────────────
+async function api(path, opts = {}) {
+  const token = getToken();
+  const res = await fetch(API + path, {
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    ...opts
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+// ── UTILS ──────────────────────────────────────────────────
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function initials(n){ return (n||'?').split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2); }
+function timeAgo(d){
+  const m = Math.floor((Date.now()-new Date(d))/60000);
+  if(m<1) return 'just now'; if(m<60) return m+'m ago';
+  const h=Math.floor(m/60); if(h<24) return h+'h ago';
+  return Math.floor(h/24)+'d ago';
+}
+function fmtBudget(j){
+  if(j.budget_type==='hourly') return `$${j.budget_min||'?'}/hr`;
+  if(j.budget_min&&j.budget_max) return `$${j.budget_min}–$${j.budget_max}`;
+  if(j.budget_min) return `$${j.budget_min}+`;
+  return 'Negotiable';
+}
+const avatarColors = [
+  'linear-gradient(135deg,#16a378,#0e5a42)',
+  'linear-gradient(135deg,#c8922a,#8a5f10)',
+  'linear-gradient(135deg,#5b7af0,#2d4cc2)',
+  'linear-gradient(135deg,#e04f4f,#9c2020)',
+  'linear-gradient(135deg,#1ab8c4,#0d7a85)',
+  'linear-gradient(135deg,#b060e0,#6e1fa8)',
+];
+function randColor(str){ let h=0; for(let c of str) h=(h<<5)-h+c.charCodeAt(0); return avatarColors[Math.abs(h)%avatarColors.length]; }
+
+function toast(msg, type='success'){
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ── NAVIGATION ─────────────────────────────────────────────
+const pageTitles = {
+  'overview':'Dashboard', 'browse-jobs':'Browse Jobs', 'my-applications':'My Applications',
+  'profile':'My Profile', 'post-job':'Post a Job', 'my-jobs':'My Jobs',
+  'browse-talent':'Browse Talent', 'messages':'Messages'
+};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  document.getElementById('topbar-title').textContent = pageTitles[id] || 'Dashboard';
+
+  // Highlight nav link
+  document.querySelectorAll('.sb-link').forEach(l => {
+    if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'"+id+"'")) {
+      l.classList.add('active');
+    }
+  });
+
+  // Load data for the page
+  const loaders = {
+    'browse-jobs':      loadBrowseJobs,
+    'my-applications':  loadMyApplications,
+    'my-jobs':          loadMyJobs,
+    'browse-talent':    loadBrowseTalent,
+    'messages':         loadConversations,
+    'profile':          loadProfile,
+  };
+  if (loaders[id]) loaders[id]();
+}
+
+// ── LOGOUT ─────────────────────────────────────────────────
+function handleLogout() {
+  clearSession();
+  window.location.href = 'taskfinity.html';
+}
+
+// ── INIT ───────────────────────────────────────────────────
+async function init() {
+  const user = getUser();
+  const token = getToken();
+  if (!user || !token) { window.location.href = 'taskfinity.html'; return; }
+
+  // Set sidebar user info
+  document.getElementById('sb-av').textContent = initials(user.full_name);
+  document.getElementById('sb-av').style.background = randColor(user.full_name);
+  document.getElementById('sb-name').textContent = user.full_name;
+  document.getElementById('sb-role').textContent = user.role;
+
+  // Show correct nav
+  document.getElementById('nav-' + user.role).style.display = 'flex';
+
+  // Load overview
+  loadOverview(user);
+
+  // Load unread count
+  try {
+    const unread = await api('/messages/unread/count');
+    const count = unread.unread_count;
+    if (count > 0) {
+      ['unread-badge','unread-badge-c'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el){ el.textContent = count; el.style.display = 'inline'; }
+      });
+      const dot = document.getElementById('notif-dot');
+      if(dot) dot.style.display = 'block';
+    }
+  } catch(e) {}
+}
+
+// ── OVERVIEW ───────────────────────────────────────────────
+async function loadOverview(user) {
+  const el = document.getElementById('overview-content');
+  if (!user) return;
+
+  if (user.role === 'freelancer') {
+    try {
+      const [meData, apps] = await Promise.all([
+        api('/auth/me'),
+        api('/freelancers/my-applications')
+      ]);
+      const pending  = apps.filter(a => a.status === 'pending').length;
+      const accepted = apps.filter(a => a.status === 'accepted').length;
+
+      el.innerHTML = `
+        <div style="margin-bottom:1.5rem;">
+          <div style="font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--s900);margin-bottom:4px;">
+            Good to see you, ${esc(user.full_name.split(' ')[0])} 👋
+          </div>
+          <div style="font-size:0.9rem;color:var(--text2);">Here's what's happening with your freelance work today.</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-label">Total Earned</div>
+            <div class="stat-value">$${parseFloat(meData.total_earned||0).toLocaleString()}</div>
+            <div class="stat-sub">All time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Applications</div>
+            <div class="stat-value">${apps.length}</div>
+            <div class="stat-sub">${pending} pending</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Accepted</div>
+            <div class="stat-value">${accepted}</div>
+            <div class="stat-sub stat-up">Active projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Rating</div>
+            <div class="stat-value">${meData.rating ? parseFloat(meData.rating).toFixed(1) : '—'}</div>
+            <div class="stat-sub">${meData.total_reviews||0} reviews</div>
+          </div>
+        </div>
+
+        ${meData.bio ? '' : `
+        <div class="card" style="border-left:4px solid var(--gold);margin-bottom:1.5rem;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.5rem;">⚡</span>
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;margin-bottom:2px;">Complete your profile to get hired faster</div>
+              <div style="font-size:0.82rem;color:var(--text3);">Add your bio, skills, hourly rate and portfolio to attract more clients.</div>
+            </div>
+            <button class="btn btn-em btn-sm" style="margin-left:auto;white-space:nowrap;" onclick="showPage('profile')">Update Profile →</button>
+          </div>
+        </div>`}
+
+        <div class="sec-head">
+          <div class="sec-title">Recent Applications</div>
+          <button class="sec-action" onclick="showPage('my-applications')">View all →</button>
+        </div>
+        ${apps.length === 0 ? `
+          <div class="empty">
+            <span class="empty-icon">📋</span>
+            <div class="empty-title">No applications yet</div>
+            <div class="empty-sub">Browse open jobs and start applying.</div>
+            <button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('browse-jobs')">Browse Jobs →</button>
+          </div>
+        ` : `
+          <div class="job-list">
+            ${apps.slice(0,4).map(a => `
+              <div class="job-item">
+                <div>
+                  <div class="ji-title">${esc(a.job_title)}</div>
+                  <div class="ji-meta">
+                    <span>👤 ${esc(a.client_name)}</span>
+                    <span>🕐 ${timeAgo(a.created_at)}</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="ji-status status-${a.status}">${a.status}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      `;
+    } catch(e) {
+      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+    }
+
+  } else if (user.role === 'client') {
+    try {
+      const jobs = await api('/jobs');
+      const myJobs = jobs.filter(j => j.client_id === user.id || true); // show all for now
+
+      el.innerHTML = `
+        <div style="margin-bottom:1.5rem;">
+          <div style="font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--s900);margin-bottom:4px;">
+            Welcome back, ${esc(user.full_name.split(' ')[0])} 👋
+          </div>
+          <div style="font-size:0.9rem;color:var(--text2);">Manage your projects and find great talent today.</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-label">Active Jobs</div>
+            <div class="stat-value">${jobs.length}</div>
+            <div class="stat-sub">Currently open</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Applications</div>
+            <div class="stat-value">${jobs.reduce((s,j)=>s+parseInt(j.application_count||0),0)}</div>
+            <div class="stat-sub">Across all jobs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Freelancers</div>
+            <div class="stat-value">4,800+</div>
+            <div class="stat-sub">Ready to hire</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
+          <button class="btn btn-em" onclick="showPage('post-job')">➕ Post a New Job</button>
+          <button class="btn btn-ghost" onclick="showPage('browse-talent')">🌍 Browse Talent</button>
+        </div>
+
+        <div class="sec-head">
+          <div class="sec-title">Latest Open Jobs</div>
+          <button class="sec-action" onclick="showPage('my-jobs')">View all →</button>
+        </div>
+        ${jobs.length === 0 ? `
+          <div class="empty">
+            <span class="empty-icon">💼</span>
+            <div class="empty-title">No jobs posted yet</div>
+            <div class="empty-sub">Post your first job to start receiving applications.</div>
+            <button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('post-job')">Post a Job →</button>
+          </div>
+        ` : `
+          <div class="job-list">
+            ${jobs.slice(0,4).map(j => `
+              <div class="job-item" onclick="viewApplications('${j.id}','${esc(j.title)}')">
+                <div>
+                  <div class="ji-title">${esc(j.title)}</div>
+                  <div class="ji-meta">
+                    <span>📅 ${timeAgo(j.created_at)}</span>
+                    <span>👥 ${j.application_count||0} applications</span>
+                  </div>
+                  <div class="ji-tags">
+                    ${(j.skills_required||[]).slice(0,4).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}
+                  </div>
+                </div>
+                <div>
+                  <div class="ji-budget">${fmtBudget(j)}</div>
+                  <div class="ji-type">${j.budget_type}</div>
+                  <span class="ji-status status-open">open</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      `;
+    } catch(e) {
+      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+    }
+  }
+}
+
+// ── BROWSE JOBS (Freelancer) ───────────────────────────────
+let allJobs = [];
+async function loadBrowseJobs() {
+  const el = document.getElementById('jobs-list');
+  try {
+    allJobs = await api('/jobs');
+    renderJobs(allJobs);
+  } catch(e) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load jobs</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+  }
+}
+function renderJobs(jobs) {
+  const el = document.getElementById('jobs-list');
+  if (!jobs.length) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No jobs found</div><div class="empty-sub">Try a different search or check back later.</div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="job-list">${jobs.map(j => `
+    <div class="job-item">
+      <div>
+        <div class="ji-title">${esc(j.title)}</div>
+        <div class="ji-meta">
+          <span>🏢 ${esc(j.client_name)}</span>
+          <span>🕐 ${timeAgo(j.created_at)}</span>
+          <span>👥 ${j.application_count||0} applicants</span>
+        </div>
+        <div class="ji-tags">${(j.skills_required||[]).slice(0,5).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}</div>
+      </div>
+      <div>
+        <div class="ji-budget">${fmtBudget(j)}</div>
+        <div class="ji-type">${j.budget_type}</div>
+        <button class="btn btn-em btn-sm" style="margin-top:8px;" onclick="openApplyModal('${j.id}','${esc(j.title)}')">Apply Now</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+function filterJobs() {
+  const q = document.getElementById('job-search').value.toLowerCase();
+  const t = document.getElementById('job-type-filter').value;
+  renderJobs(allJobs.filter(j =>
+    (!q || j.title.toLowerCase().includes(q) || (j.description||'').toLowerCase().includes(q)) &&
+    (!t || j.budget_type === t)
+  ));
+}
+
+// ── MY APPLICATIONS ────────────────────────────────────────
+async function loadMyApplications() {
+  const el = document.getElementById('applications-list');
+  try {
+    const apps = await api('/freelancers/my-applications');
+    if (!apps.length) {
+      el.innerHTML = `<div class="empty"><span class="empty-icon">📋</span><div class="empty-title">No applications yet</div><div class="empty-sub">Browse jobs and apply to get started.</div><button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('browse-jobs')">Browse Jobs →</button></div>`;
+      return;
+    }
+    el.innerHTML = `<div class="job-list">${apps.map(a => `
+      <div class="job-item">
+        <div>
+          <div class="ji-title">${esc(a.job_title)}</div>
+          <div class="ji-meta">
+            <span>👤 ${esc(a.client_name)}</span>
+            <span>🕐 Applied ${timeAgo(a.created_at)}</span>
+            ${a.proposed_rate ? `<span>💰 $${a.proposed_rate} proposed</span>` : ''}
+          </div>
+          <div style="font-size:0.82rem;color:var(--text2);margin-top:6px;max-width:500px;">${esc((a.cover_letter||'').substring(0,100))}...</div>
+        </div>
+        <div><span class="ji-status status-${a.status}">${a.status}</span></div>
+      </div>`).join('')}</div>`;
+  } catch(e) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+  }
+}
+
+// ── MY JOBS (Client) ───────────────────────────────────────
+async function loadMyJobs() {
+  const el = document.getElementById('my-jobs-list');
+  try {
+    const jobs = await api('/jobs');
+    const user = getUser();
+    const mine = jobs.filter(j => j.client_id === user.id);
+    if (!mine.length) {
+      el.innerHTML = `<div class="empty"><span class="empty-icon">💼</span><div class="empty-title">No jobs posted yet</div><div class="empty-sub">Post your first job to start receiving applications.</div><button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('post-job')">Post a Job →</button></div>`;
+      return;
+    }
+    el.innerHTML = `<div class="job-list">${mine.map(j => `
+      <div class="job-item" onclick="viewApplications('${j.id}','${esc(j.title)}')">
+        <div>
+          <div class="ji-title">${esc(j.title)}</div>
+          <div class="ji-meta">
+            <span>📅 ${timeAgo(j.created_at)}</span>
+            <span>👥 ${j.application_count||0} applications</span>
+          </div>
+          <div class="ji-tags">${(j.skills_required||[]).slice(0,4).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}</div>
+        </div>
+        <div>
+          <div class="ji-budget">${fmtBudget(j)}</div>
+          <div class="ji-type">${j.budget_type}</div>
+          <span class="ji-status status-${j.status}">${j.status}</span>
+        </div>
+      </div>`).join('')}</div>`;
+  } catch(e) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load</div></div>`;
+  }
+}
+
+// ── BROWSE TALENT (Client) ─────────────────────────────────
+let allTalent = [];
+async function loadBrowseTalent() {
+  const el = document.getElementById('talent-grid');
+  try {
+    allTalent = await api('/freelancers');
+    renderTalent(allTalent);
+  } catch(e) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load freelancers</div></div>`;
+  }
+}
+function renderTalent(list) {
+  const el = document.getElementById('talent-grid');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">🌍</span><div class="empty-title">No freelancers found</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map(f => `
+    <div class="fc-card">
+      <div class="fc-top">
+        <div class="fc-av" style="background:${randColor(f.full_name)}">${initials(f.full_name)}</div>
+        <div>
+          <div class="fc-name">${esc(f.full_name)}${f.is_verified?'<span style="color:var(--em);font-size:0.7rem;margin-left:4px;">✓</span>':''}</div>
+          <div class="fc-title">${esc(f.country||'Freelancer')}</div>
+        </div>
+        <div class="fc-rating">★ ${f.rating ? parseFloat(f.rating).toFixed(1) : 'New'}</div>
+      </div>
+      <div class="fc-bio">${esc((f.bio||'Available for new projects.').substring(0,90))}...</div>
+      <div class="fc-tags">${(f.skills||[]).slice(0,4).map(s=>`<span class="fc-tag">${esc(s)}</span>`).join('')}</div>
+      <div class="fc-foot">
+        <div class="fc-rate">${f.hourly_rate?'$'+f.hourly_rate:'—'} <span>/ hr</span></div>
+        <button class="hire-btn" onclick="startChat('${f.id}','${esc(f.full_name)}')">Message</button>
+      </div>
+    </div>`).join('');
+}
+function filterTalent() {
+  const q = document.getElementById('talent-search').value.toLowerCase();
+  const c = document.getElementById('talent-country').value.toLowerCase();
+  renderTalent(allTalent.filter(f =>
+    (!q || f.full_name.toLowerCase().includes(q) || (f.skills||[]).some(s=>s.toLowerCase().includes(q))) &&
+    (!c || (f.country||'').toLowerCase().includes(c))
+  ));
+}
+
+// ── PROFILE ────────────────────────────────────────────────
+let profileSkills = [];
+async function loadProfile() {
+  const el = document.getElementById('profile-content');
+  try {
+    const me = await api('/auth/me');
+    profileSkills = me.skills || [];
+    el.innerHTML = `
+      <div class="profile-grid">
+        <div>
+          <div class="profile-sidebar-card">
+            <div class="profile-av-big" style="background:${randColor(me.full_name)}">${initials(me.full_name)}</div>
+            <div class="profile-name">${esc(me.full_name)}</div>
+            <div class="profile-role">${me.role}</div>
+            ${me.is_verified ? '<div class="verified-badge">✓ Verified</div>' : ''}
+            ${me.role==='freelancer' ? `
+            <div class="profile-stat">
+              <div><div class="ps-num">$${parseFloat(me.total_earned||0).toLocaleString()}</div><div class="ps-label">Earned</div></div>
+              <div><div class="ps-num">${me.rating?parseFloat(me.rating).toFixed(1):'—'}</div><div class="ps-label">Rating</div></div>
+              <div><div class="ps-num">${me.total_reviews||0}</div><div class="ps-label">Reviews</div></div>
+            </div>` : ''}
+            <div style="font-size:0.78rem;color:var(--text3);margin-top:0.5rem;">Member since ${new Date(me.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</div>
+          </div>
+        </div>
+        <div>
+          <div class="form-card">
+            <div class="form-title">Edit Profile</div>
+            <div class="error-box" id="profile-error"></div>
+            <div id="profile-success" style="display:none;background:var(--em50);border:1px solid var(--em100);color:var(--em700);padding:10px 14px;border-radius:var(--rsm);font-size:0.82rem;margin-bottom:1rem;"></div>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label">Full Name</label>
+                <input class="form-input" id="p-name" value="${esc(me.full_name)}">
+              </div>
+              ${me.role==='freelancer' ? `
+              <div class="form-group full">
+                <label class="form-label">Bio</label>
+                <textarea class="form-input form-textarea" id="p-bio">${esc(me.bio||'')}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hourly Rate ($)</label>
+                <input class="form-input" id="p-rate" type="number" value="${me.hourly_rate||''}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Availability</label>
+                <select class="form-input form-select" id="p-availability">
+                  <option value="available" ${me.availability==='available'?'selected':''}>Available</option>
+                  <option value="busy" ${me.availability==='busy'?'selected':''}>Busy</option>
+                  <option value="unavailable" ${me.availability==='unavailable'?'selected':''}>Unavailable</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Country</label>
+                <input class="form-input" id="p-country" value="${esc(me.country||'')}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <input class="form-input" id="p-city" value="${esc(me.city||'')}">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Portfolio URL</label>
+                <input class="form-input" id="p-portfolio" type="url" value="${esc(me.portfolio_url||'')}" placeholder="https://yourportfolio.com">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Skills</label>
+                <input class="form-input" id="p-skills-input" placeholder="Type a skill and press Enter" onkeydown="addProfileSkill(event)">
+                <div class="form-hint">Press Enter after each skill</div>
+                <div class="skills-tags" id="p-skills-tags"></div>
+              </div>` : ''}
+            </div>
+            <button class="form-submit" id="profile-save-btn" onclick="saveProfile()">Save Changes →</button>
+          </div>
+        </div>
+      </div>`;
+    renderProfileSkills();
+  } catch(e) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load profile</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+  }
+}
+
+function renderProfileSkills() {
+  const el = document.getElementById('p-skills-tags');
+  if (!el) return;
+  el.innerHTML = profileSkills.map(s => `
+    <span class="skill-tag-rm">${esc(s)}<button onclick="removeProfileSkill('${esc(s)}')">×</button></span>`).join('');
+}
+function addProfileSkill(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const val = document.getElementById('p-skills-input').value.trim();
+  if (val && !profileSkills.includes(val)) { profileSkills.push(val); renderProfileSkills(); }
+  document.getElementById('p-skills-input').value = '';
+}
+function removeProfileSkill(s) { profileSkills = profileSkills.filter(x=>x!==s); renderProfileSkills(); }
+
+async function saveProfile() {
+  const btn = document.getElementById('profile-save-btn');
+  const errEl = document.getElementById('profile-error');
+  const sucEl = document.getElementById('profile-success');
+  errEl.style.display='none'; sucEl.style.display='none';
+  btn.disabled=true; btn.textContent='Saving...';
+  try {
+    const user = getUser();
+    const body = { full_name: document.getElementById('p-name').value.trim() };
+    if (user.role === 'freelancer') {
+      body.bio = document.getElementById('p-bio').value.trim();
+      body.hourly_rate = document.getElementById('p-rate').value || null;
+      body.availability = document.getElementById('p-availability').value;
+      body.country = document.getElementById('p-country').value.trim();
+      body.city = document.getElementById('p-city').value.trim();
+      body.portfolio_url = document.getElementById('p-portfolio').value.trim() || null;
+      body.skills = profileSkills;
+      await api('/freelancers/profile', { method:'PUT', body: JSON.stringify(body) });
+    }
+    // Update local user name
+    const u = getUser(); u.full_name = body.full_name; localStorage.setItem('tf_user', JSON.stringify(u));
+    document.getElementById('sb-name').textContent = body.full_name;
+    sucEl.textContent = '✓ Profile saved successfully!';
+    sucEl.style.display='block';
+    toast('Profile updated!');
+  } catch(e) {
+    errEl.textContent = e.message; errEl.style.display='block';
+  } finally {
+    btn.disabled=false; btn.textContent='Save Changes →';
+  }
+}
+
+// ── POST JOB ───────────────────────────────────────────────
+let jobSkills = [];
+function addJobSkill(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const val = document.getElementById('job-skills-input').value.trim();
+  if (val && !jobSkills.includes(val)) { jobSkills.push(val); renderJobSkills(); }
+  document.getElementById('job-skills-input').value = '';
+}
+function renderJobSkills() {
+  document.getElementById('job-skills-tags').innerHTML = jobSkills.map(s =>
+    `<span class="skill-tag-rm">${esc(s)}<button onclick="removeJobSkill('${esc(s)}')">×</button></span>`).join('');
+}
+function removeJobSkill(s) { jobSkills = jobSkills.filter(x=>x!==s); renderJobSkills(); }
+
+async function submitJob() {
+  const errEl = document.getElementById('job-error');
+  const btn = document.getElementById('post-job-btn');
+  errEl.style.display='none';
+  const title = document.getElementById('job-title').value.trim();
+  const desc  = document.getElementById('job-desc').value.trim();
+  const btype = document.getElementById('job-budget-type').value;
+  if (!title) { errEl.textContent='Job title is required.'; errEl.style.display='block'; return; }
+  if (!desc)  { errEl.textContent='Job description is required.'; errEl.style.display='block'; return; }
+  btn.disabled=true; btn.textContent='Posting...';
+  try {
+    await api('/jobs', { method:'POST', body: JSON.stringify({
+      title, description: desc,
+      budget_type: btype,
+      budget_min: document.getElementById('job-budget-min').value || null,
+      budget_max: document.getElementById('job-budget-max').value || null,
+      deadline: document.getElementById('job-deadline').value || null,
+      skills_required: jobSkills
+    })});
+    toast('Job posted successfully! 🎉');
+    // Reset form
+    ['job-title','job-desc','job-budget-min','job-budget-max','job-deadline'].forEach(id=>{ const e=document.getElementById(id); if(e)e.value=''; });
+    jobSkills=[]; renderJobSkills();
+    setTimeout(() => showPage('my-jobs'), 1000);
+  } catch(e) {
+    errEl.textContent = e.message; errEl.style.display='block';
+  } finally {
+    btn.disabled=false; btn.textContent='Post Job →';
+  }
+}
+
+// ── APPLY MODAL ────────────────────────────────────────────
+function openApplyModal(jobId, jobTitle) {
+  document.getElementById('apply-job-id').value = jobId;
+  document.getElementById('apply-job-title-display').textContent = jobTitle;
+  document.getElementById('apply-cover').value = '';
+  document.getElementById('apply-rate').value = '';
+  document.getElementById('apply-error').style.display = 'none';
+  document.getElementById('applyOverlay').classList.add('open');
+}
+async function submitApplication() {
+  const errEl = document.getElementById('apply-error');
+  const btn = document.getElementById('apply-btn');
+  errEl.style.display='none';
+  const cover = document.getElementById('apply-cover').value.trim();
+  const rate  = document.getElementById('apply-rate').value;
+  const jobId = document.getElementById('apply-job-id').value;
+  if (!cover) { errEl.textContent='Cover letter is required.'; errEl.style.display='block'; return; }
+  btn.disabled=true; btn.textContent='Submitting...';
+  try {
+    await api(`/jobs/${jobId}/apply`, { method:'POST', body: JSON.stringify({ cover_letter:cover, proposed_rate:rate||null })});
+    closeOverlay('applyOverlay');
+    toast('Application submitted! ✅');
+    loadBrowseJobs();
+  } catch(e) {
+    errEl.textContent = e.message; errEl.style.display='block';
+  } finally {
+    btn.disabled=false; btn.textContent='Submit Application →';
+  }
+}
+
+// ── VIEW APPLICATIONS (Client) ─────────────────────────────
+async function viewApplications(jobId, jobTitle) {
+  document.getElementById('apps-job-title').textContent = jobTitle;
+  document.getElementById('appsOverlay').classList.add('open');
+  const el = document.getElementById('apps-list');
+  el.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  try {
+    const apps = await api(`/jobs/${jobId}/applications`);
+    if (!apps.length) {
+      el.innerHTML = '<div class="empty"><span class="empty-icon">📭</span><div class="empty-title">No applications yet</div></div>';
+      return;
+    }
+    el.innerHTML = apps.map(a => `
+      <div class="card" style="margin-bottom:1rem;">
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:0.8rem;">
+          <div class="fc-av" style="background:${randColor(a.freelancer_name)};width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.9rem;color:#fff;flex-shrink:0;">${initials(a.freelancer_name)}</div>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:0.92rem;">${esc(a.freelancer_name)}</div>
+            <div style="font-size:0.78rem;color:var(--text3);">
+              ${a.country?'🌍 '+esc(a.country)+' · ':''}
+              ${a.rating?'★ '+parseFloat(a.rating).toFixed(1)+' · ':''}
+              Applied ${timeAgo(a.created_at)}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            ${a.proposed_rate?`<div style="font-weight:800;color:var(--em700);">$${a.proposed_rate}</div>`:''}
+            <span class="ji-status status-${a.status}">${a.status}</span>
+          </div>
+        </div>
+        <div style="font-size:0.84rem;color:var(--text2);line-height:1.6;margin-bottom:1rem;padding:0.8rem;background:var(--bg);border-radius:var(--rsm);">${esc(a.cover_letter)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${(a.skills||[]).slice(0,5).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}
+        </div>
+        ${a.status==='pending' ? `
+        <div style="display:flex;gap:8px;margin-top:1rem;">
+          <button class="btn btn-em btn-sm" onclick="respondToApp('${jobId}','${a.id}','accepted')">✓ Accept</button>
+          <button class="btn btn-danger btn-sm" onclick="respondToApp('${jobId}','${a.id}','rejected')">✕ Reject</button>
+          <button class="btn btn-ghost btn-sm" onclick="startChat('${a.freelancer_id}','${esc(a.freelancer_name)}')">💬 Message</button>
+        </div>` : ''}
+      </div>`).join('');
+  } catch(e) {
+    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">${esc(e.message)}</div></div>`;
+  }
+}
+async function respondToApp(jobId, appId, status) {
+  try {
+    await api(`/jobs/${jobId}/applications/${appId}`, { method:'PUT', body: JSON.stringify({status}) });
+    toast(status === 'accepted' ? 'Application accepted! 🎉' : 'Application rejected.');
+    viewApplications(jobId, document.getElementById('apps-job-title').textContent);
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+// ── MESSAGES ───────────────────────────────────────────────
+async function loadConversations() {
+  const el = document.getElementById('conversations-list');
+  try {
+    const convos = await api('/messages/conversations');
+    if (!convos.length) {
+      el.innerHTML = '<div style="padding:1.5rem;text-align:center;font-size:0.82rem;color:var(--text3);">No conversations yet.</div>';
+      return;
+    }
+    el.innerHTML = convos.map(c => `
+      <div class="msg-convo" onclick="openChat('${c.user_id}','${esc(c.full_name)}')">
+        <div class="mc-top">
+          <div class="mc-av" style="background:${randColor(c.full_name)}">${initials(c.full_name)}</div>
+          <div class="mc-name">${esc(c.full_name)}</div>
+          <div class="mc-time">${timeAgo(c.last_message_at)}</div>
+          ${parseInt(c.unread_count)>0?'<div class="mc-unread"></div>':''}
+        </div>
+        <div class="mc-preview">${esc(c.last_message||'')}</div>
+      </div>`).join('');
+  } catch(e) {}
+}
+
+let currentChatUser = null;
+async function openChat(userId, userName) {
+  currentChatUser = { id: userId, name: userName };
+  document.querySelectorAll('.msg-convo').forEach(c => c.classList.remove('active'));
+  event.currentTarget && event.currentTarget.classList.add('active');
+
+  const area = document.getElementById('msg-area');
+  area.innerHTML = `
+    <div class="msg-area-head">
+      <div class="mc-av" style="background:${randColor(userName)};width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;color:#fff;">${initials(userName)}</div>
+      <div style="font-weight:700;font-size:0.9rem;">${esc(userName)}</div>
+    </div>
+    <div class="msg-bubbles" id="bubbles"><div class="loading"><div class="spinner"></div></div></div>
+    <div class="msg-input-row">
+      <input class="msg-input" id="msg-text" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="msg-send-btn" onclick="sendMsg()">Send</button>
+    </div>`;
+
+  try {
+    const msgs = await api(`/messages/${userId}`);
+    const myId = getUser().id;
+    const bubbles = document.getElementById('bubbles');
+    if (!msgs.length) {
+      bubbles.innerHTML = '<div style="text-align:center;font-size:0.82rem;color:var(--text3);padding:2rem;">No messages yet. Say hello!</div>';
+    } else {
+      bubbles.innerHTML = msgs.map(m => `
+        <div class="bubble ${m.sender_id===myId?'sent':'recv'}">
+          ${esc(m.content)}
+          <div class="bubble-time">${timeAgo(m.created_at)}</div>
+        </div>`).join('');
+      bubbles.scrollTop = bubbles.scrollHeight;
+    }
+  } catch(e) {}
+}
+
+async function sendMsg() {
+  if (!currentChatUser) return;
+  const input = document.getElementById('msg-text');
+  const content = input.value.trim();
+  if (!content) return;
+  input.value = '';
+  try {
+    await api(`/messages/${currentChatUser.id}`, { method:'POST', body: JSON.stringify({content}) });
+    openChat(currentChatUser.id, currentChatUser.name);
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+function startChat(userId, userName) {
+  closeOverlay('appsOverlay');
+  showPage('messages');
+  setTimeout(() => openChat(userId, userName), 300);
+}
+
+// ── OVERLAY HELPERS ────────────────────────────────────────
+function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
+function closeOverlayBg(e, id) { if(e.target===document.getElementById(id)) closeOverlay(id); }
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') { closeOverlay('applyOverlay'); closeOverlay('appsOverlay'); }
+});
+
+// ── BOOT ───────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

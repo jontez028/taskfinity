@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskfinity — The Global Freelance Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f8f9fb;
+  --bg2:       #ffffff;
+  --bg3:       #f1f4f8;
+  --card:      #ffffff;
+  --slate-900: #0f1c2e;
+  --slate-800: #1a2d45;
+  --slate-700: #253d5c;
+  --slate-600: #3a5270;
+  --slate-400: #6b87a3;
+  --slate-200: #c8d8e8;
+  --slate-100: #e4edf6;
+  --slate-50:  #f1f6fb;
+  --em-700:    #0e7a5a;
+  --em-600:    #128a66;
+  --em:        #16a378;
+  --em-400:    #22c997;
+  --em-100:    #d0f5ea;
+  --em-50:     #eafaf4;
+  --gold:      #c8922a;
+  --gold-bg:   #fdf4e3;
+  --text:      #0f1c2e;
+  --text2:     #3a5270;
+  --text3:     #6b87a3;
+  --border:    #dce6f0;
+  --border2:   #c0d4e8;
+  --radius:    14px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 4px rgba(15,28,46,0.06), 0 1px 2px rgba(15,28,46,0.04);
+  --shadow:    0 4px 16px rgba(15,28,46,0.08), 0 1px 4px rgba(15,28,46,0.05);
+  --shadow-lg: 0 12px 40px rgba(15,28,46,0.10), 0 2px 8px rgba(15,28,46,0.06);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:66px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.logo{font-family:var(--font);font-size:1.35rem;font-weight:800;color:var(--slate-900);letter-spacing:-0.5px;text-decoration:none;}
+.logo span{color:var(--em);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.18s;}
+.nav-links a:hover{color:var(--slate-900);}
+.nav-btns{display:flex;gap:10px;flex-shrink:0;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0.52rem 1.25rem;border-radius:40px;font-family:var(--font);font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.18s;border:none;text-decoration:none;white-space:nowrap;}
+.btn-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--slate-600);color:var(--slate-900);}
+.btn-primary{background:var(--em);color:#fff;}
+.btn-primary:hover{background:var(--em-700);box-shadow:0 4px 14px rgba(22,163,120,0.3);}
+.btn-lg{padding:0.75rem 2rem;font-size:0.95rem;}
+.btn-outline{background:transparent;border:1.5px solid var(--border2);color:var(--text);}
+.btn-outline:hover{border-color:var(--em);color:var(--em-700);}
+.btn-slate{background:var(--slate-900);color:#fff;}
+.btn-slate:hover{background:var(--slate-800);}
+
+/* SECTIONS */
+section{padding:6rem 2rem;}
+.container{max-width:1200px;margin:0 auto;}
+.section-label{font-size:0.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--em);margin-bottom:0.8rem;}
+.section-title{font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:var(--slate-900);line-height:1.18;letter-spacing:-0.3px;}
+.section-sub{font-size:1rem;color:var(--text2);max-width:540px;margin-top:0.8rem;line-height:1.75;}
+
+/* HERO */
+#hero{min-height:100vh;padding-top:90px;display:flex;align-items:center;position:relative;background:linear-gradient(160deg,#f8fbff 0%,#f0f8f4 100%);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--em-50);border:1px solid var(--em-100);border-radius:40px;padding:0.3rem 1rem;font-size:0.8rem;color:var(--em-700);font-weight:600;margin-bottom:1.4rem;}
+.hero-eyebrow-dot{width:7px;height:7px;background:var(--em);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero-title{font-family:var(--font-serif);font-size:clamp(2.6rem,4.5vw,3.8rem);font-weight:700;line-height:1.1;letter-spacing:-0.5px;margin-bottom:1.4rem;color:var(--slate-900);}
+.hero-title .accent{color:var(--em);font-style:italic;}
+.hero-desc{font-size:1.05rem;color:var(--text2);max-width:460px;line-height:1.78;margin-bottom:2.2rem;}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.8rem;}
+.hero-stats{display:flex;gap:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
+.stat-num{font-family:var(--font);font-size:1.6rem;font-weight:800;color:var(--slate-900);}
+.stat-label{font-size:0.8rem;color:var(--text3);margin-top:1px;}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;padding:24px;}
+.hv-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.5rem;box-shadow:var(--shadow-lg);}
+.hv-header{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;}
+.hv-avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;}
+.hv-name{font-weight:700;font-size:0.95rem;color:var(--slate-900);}
+.hv-role{font-size:0.78rem;color:var(--text3);}
+.hv-badge{margin-left:auto;background:var(--em-50);color:var(--em-700);font-size:0.72rem;padding:3px 10px;border-radius:20px;font-weight:700;border:1px solid var(--em-100);}
+.hv-skills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem;}
+.skill-pill{background:var(--slate-50);border:1px solid var(--slate-100);color:var(--slate-600);font-size:0.76rem;padding:4px 10px;border-radius:6px;font-weight:500;}
+.hv-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+.hv-rate{font-family:var(--font);font-size:1.5rem;font-weight:800;color:var(--slate-900);}
+.hv-rate span{font-size:0.8rem;font-weight:400;color:var(--text3);}
+.hv-stars{color:#e8a020;font-size:0.82rem;font-weight:700;}
+.hv-rc{font-size:0.75rem;color:var(--text3);margin-left:4px;}
+.fc{position:absolute;background:#fff;border:1px solid var(--border);border-radius:12px;padding:0.7rem 1rem;box-shadow:var(--shadow);}
+.fc-top{top:-18px;right:8px;display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text2);font-weight:500;}
+.fc-dot{width:8px;height:8px;background:var(--em);border-radius:50%;}
+.fc-bot{bottom:-18px;left:8px;}
+.fc-big{font-weight:800;font-size:1.25rem;color:var(--em-700);}
+.fc-sm{font-size:0.74rem;color:var(--text3);}
+
+/* TRUST LOGOS */
+.trust-bar{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 2rem;}
+.trust-bar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;}
+.trust-bar-label{font-size:0.78rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap;}
+.trust-logos{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;}
+.trust-logo{font-family:var(--font);font-size:0.88rem;font-weight:700;color:var(--slate-200);letter-spacing:-0.3px;}
+
+/* CATEGORIES */
+#categories{background:#fff;}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2.5rem;}
+.cat-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.2rem;text-align:center;cursor:pointer;transition:all 0.22s;text-decoration:none;display:block;}
+.cat-card:hover{border-color:var(--em);background:var(--em-50);transform:translateY(-3px);box-shadow:var(--shadow);}
+.cat-icon{font-size:1.8rem;margin-bottom:0.7rem;display:block;}
+.cat-name{font-weight:600;font-size:0.88rem;color:var(--slate-900);margin-bottom:3px;}
+.cat-count{font-size:0.75rem;color:var(--text3);}
+
+/* FREELANCERS */
+.freelancers-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;}
+.filter-btn{background:#fff;border:1.5px solid var(--border);color:var(--text2);padding:6px 16px;border-radius:30px;font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.18s;font-family:var(--font);}
+.filter-btn.active,.filter-btn:hover{border-color:var(--em);color:var(--em-700);background:var(--em-50);}
+.freelancers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;}
+.f-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.22s;cursor:pointer;}
+.f-card:hover{border-color:var(--border2);box-shadow:var(--shadow);transform:translateY(-2px);}
+.f-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:0.9rem;}
+.f-av{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;}
+.f-name{font-weight:700;font-size:0.93rem;color:var(--slate-900);}
+.f-title{font-size:0.8rem;color:var(--text3);margin-top:1px;}
+.f-loc{font-size:0.76rem;color:var(--text3);margin-top:1px;}
+.f-rating{font-size:0.8rem;color:#c8922a;font-weight:700;margin-left:auto;white-space:nowrap;}
+.f-bio{font-size:0.86rem;color:var(--text2);margin-bottom:0.9rem;line-height:1.55;}
+.f-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.1rem;}
+.f-tag{background:var(--slate-50);border:1px solid var(--slate-100);color:var(--slate-600);font-size:0.74rem;padding:3px 9px;border-radius:5px;font-weight:500;}
+.f-foot{display:flex;align-items:center;justify-content:space-between;}
+.f-rate{font-weight:800;font-size:1.05rem;color:var(--slate-900);}
+.f-rate span{font-size:0.75rem;font-weight:400;color:var(--text3);}
+.f-hire{background:var(--em-50);border:1.5px solid var(--em-100);color:var(--em-700);font-size:0.8rem;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer;font-family:var(--font);transition:all 0.18s;}
+.f-hire:hover{background:var(--em);color:#fff;border-color:var(--em);}
+.badge-v{background:var(--em-50);color:var(--em-700);font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid var(--em-100);margin-left:5px;vertical-align:middle;}
+
+/* HOW IT WORKS */
+#how{background:var(--slate-900);}
+#how .section-label{color:var(--em-400);}
+#how .section-title{color:#fff;}
+#how .section-sub{color:var(--slate-400);}
+.how-tabs{display:flex;gap:0;margin-top:2rem;margin-bottom:3rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:40px;padding:4px;width:fit-content;}
+.how-tab{padding:8px 26px;border-radius:40px;cursor:pointer;font-size:0.88rem;font-weight:600;transition:all 0.2s;color:var(--slate-400);border:none;background:transparent;font-family:var(--font);}
+.how-tab.active{background:var(--em);color:#fff;}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;}
+.how-step{position:relative;padding-left:1rem;border-left:2px solid rgba(255,255,255,0.08);}
+.how-num{font-family:var(--font);font-size:0.75rem;font-weight:700;letter-spacing:2px;color:var(--em-400);margin-bottom:1rem;}
+.how-icon{font-size:1.6rem;margin-bottom:0.8rem;display:block;}
+.how-stitle{font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#fff;}
+.how-desc{font-size:0.86rem;color:var(--slate-400);line-height:1.65;}
+
+/* JOBS */
+#jobs{background:#fff;}
+.jobs-grid{display:grid;gap:1px;margin-top:2rem;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.job-card{background:#fff;padding:1.4rem 1.6rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;transition:background 0.18s;cursor:pointer;border-bottom:1px solid var(--border);}
+.job-card:last-child{border-bottom:none;}
+.job-card:hover{background:var(--bg3);}
+.job-title{font-weight:700;font-size:0.97rem;color:var(--slate-900);margin-bottom:5px;}
+.job-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px;}
+.jm{font-size:0.78rem;color:var(--text3);}
+.job-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.j-tag{background:var(--slate-50);border:1px solid var(--slate-100);color:var(--slate-600);font-size:0.73rem;padding:3px 9px;border-radius:5px;font-weight:500;}
+.job-right{text-align:right;min-width:120px;}
+.job-budget{font-weight:800;font-size:1.05rem;color:var(--em-700);}
+.job-type{font-size:0.76rem;color:var(--text3);margin-top:2px;}
+.job-apply{background:var(--slate-900);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-family:var(--font);font-size:0.82rem;font-weight:600;cursor:pointer;margin-top:10px;transition:all 0.18s;}
+.job-apply:hover{background:var(--em);}
+.badge-active{background:var(--em-50);color:var(--em-700);font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:5px;border:1px solid var(--em-100);}
+.badge-ongoing{background:var(--gold-bg);color:var(--gold);font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:5px;border:1px solid #f0d89a;}
+
+/* TRUST / ESCROW */
+#trust{background:var(--bg);}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.trust-feats{display:grid;gap:1.4rem;margin-top:2rem;}
+.t-feat{display:flex;gap:14px;align-items:flex-start;}
+.t-icon{width:40px;height:40px;background:var(--em-50);border:1.5px solid var(--em-100);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.t-title{font-weight:700;font-size:0.92rem;color:var(--slate-900);margin-bottom:3px;}
+.t-desc{font-size:0.84rem;color:var(--text2);line-height:1.55;}
+.escrow-box{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);}
+.escrow-title{font-weight:700;font-size:0.95rem;color:var(--slate-900);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.e-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:1.4rem;position:relative;}
+.e-step::after{content:'';position:absolute;left:15px;top:36px;width:2px;height:calc(100% - 8px);background:var(--border);}
+.e-step:last-child::after{display:none;}
+.e-step:last-child{margin-bottom:0;}
+.e-num{width:32px;height:32px;border-radius:50%;background:var(--em-50);border:2px solid var(--em);color:var(--em-700);font-weight:800;font-size:0.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.e-title{font-weight:600;font-size:0.88rem;color:var(--slate-900);}
+.e-desc{font-size:0.78rem;color:var(--text3);margin-top:2px;}
+.pay-methods{display:flex;gap:8px;margin-top:1.5rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1px solid var(--border);}
+.pm{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 14px;font-size:0.8rem;font-weight:600;color:var(--text2);}
+
+/* AI */
+#ai{background:#fff;}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem;}
+.ai-feats{display:grid;gap:1rem;}
+.ai-feat{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;display:flex;gap:14px;align-items:flex-start;transition:all 0.2s;cursor:pointer;}
+.ai-feat:hover{border-color:var(--em-100);background:var(--em-50);}
+.ai-fi{font-size:1.4rem;flex-shrink:0;}
+.ai-ft{font-weight:700;font-size:0.9rem;color:var(--slate-900);margin-bottom:3px;}
+.ai-fd{font-size:0.83rem;color:var(--text2);line-height:1.55;}
+.soon-badge{display:inline-block;background:var(--slate-100);color:var(--slate-600);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:6px;vertical-align:middle;}
+.ai-demo-box{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.8rem;}
+.ai-demo-label{font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--em);margin-bottom:0.4rem;}
+.ai-demo-title{font-weight:700;font-size:1rem;color:var(--slate-900);margin-bottom:1.3rem;}
+.ai-ta{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;color:var(--text);font-family:var(--font);font-size:0.86rem;line-height:1.6;resize:vertical;min-height:90px;transition:border-color 0.18s;}
+.ai-ta:focus{outline:none;border-color:var(--em);}
+.ai-btn{margin-top:10px;background:var(--slate-900);color:#fff;border:none;padding:10px 20px;border-radius:var(--radius-sm);font-family:var(--font);font-weight:700;font-size:0.88rem;cursor:pointer;transition:all 0.18s;width:100%;}
+.ai-btn:hover{background:var(--em);}
+.ai-out{margin-top:1rem;background:#fff;border:1.5px solid var(--em-100);border-radius:var(--radius-sm);padding:1rem;font-size:0.83rem;color:var(--text2);line-height:1.7;display:none;}
+.ai-out.show{display:block;}
+
+/* PRICING */
+#pricing{background:var(--bg);}
+.pricing-wrap{text-align:center;max-width:560px;margin:0 auto 3rem;}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.p-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:2rem;position:relative;}
+.p-card.featured{border-color:var(--em);box-shadow:0 0 0 4px var(--em-50);}
+.p-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--em);color:#fff;font-size:0.72rem;font-weight:800;padding:4px 18px;border-radius:20px;white-space:nowrap;letter-spacing:0.5px;}
+.p-tier{font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--em);margin-bottom:4px;}
+.p-title{font-family:var(--font);font-size:1.25rem;font-weight:800;color:var(--slate-900);margin-bottom:4px;}
+.p-desc{font-size:0.84rem;color:var(--text2);margin-bottom:1.4rem;}
+.p-price{font-family:var(--font);font-size:2.8rem;font-weight:800;color:var(--slate-900);line-height:1;margin-bottom:3px;}
+.p-price span{font-size:0.9rem;font-weight:400;color:var(--text3);}
+.p-features{list-style:none;margin:1.5rem 0;display:grid;gap:9px;}
+.p-features li{display:flex;align-items:flex-start;gap:9px;font-size:0.86rem;color:var(--text2);}
+.p-check{color:var(--em);font-weight:800;flex-shrink:0;}
+
+/* STORIES */
+#stories{background:#fff;}
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2.5rem;}
+.s-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.8rem;}
+.s-q{font-family:var(--font-serif);font-size:2.5rem;color:var(--em);line-height:1;margin-bottom:0.7rem;}
+.s-text{font-size:0.93rem;color:var(--text2);line-height:1.72;margin-bottom:1.4rem;font-style:italic;}
+.s-author{display:flex;align-items:center;gap:12px;}
+.s-av{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.88rem;color:#fff;flex-shrink:0;}
+.s-name{font-weight:700;font-size:0.88rem;color:var(--slate-900);}
+.s-role{font-size:0.75rem;color:var(--text3);}
+.s-earned{font-weight:800;font-size:0.92rem;color:var(--em-700);margin-left:auto;background:var(--em-50);padding:4px 12px;border-radius:20px;border:1px solid var(--em-100);}
+
+/* CTA */
+#cta{background:var(--slate-900);}
+.cta-inner{text-align:center;max-width:640px;margin:0 auto;}
+.cta-title{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:#fff;margin-bottom:1rem;letter-spacing:-0.3px;}
+.cta-title em{color:var(--em-400);font-style:italic;}
+.cta-sub{color:var(--slate-400);font-size:1rem;margin-bottom:2.5rem;line-height:1.75;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);padding:4.5rem 2rem 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto;}
+.f-brand .logo{font-size:1.25rem;display:block;margin-bottom:1rem;text-decoration:none;font-weight:800;color:#fff;}
+.f-brand .logo span{color:var(--em-400);}
+.f-desc{font-size:0.85rem;color:var(--slate-400);line-height:1.72;max-width:260px;}
+.f-col h4{font-weight:700;font-size:0.85rem;color:#fff;margin-bottom:1rem;}
+.f-links{list-style:none;display:grid;gap:8px;}
+.f-links a{color:var(--slate-400);text-decoration:none;font-size:0.83rem;transition:color 0.18s;}
+.f-links a:hover{color:var(--em-400);}
+.footer-bottom{max-width:1200px;margin:3rem auto 0;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.f-copy{font-size:0.8rem;color:var(--slate-400);}
+.f-soc{display:flex;gap:8px;}
+.soc-btn{width:34px;height:34px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--slate-400);font-size:0.85rem;text-decoration:none;transition:all 0.18s;cursor:pointer;}
+.soc-btn:hover{border-color:var(--em);color:var(--em-400);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,28,46,0.55);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:20px;padding:2.5rem;width:100%;max-width:460px;position:relative;box-shadow:var(--shadow-lg);}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:0.9rem;}
+.modal-title{font-family:var(--font);font-size:1.5rem;font-weight:800;color:var(--slate-900);margin-bottom:3px;}
+.modal-sub{font-size:0.85rem;color:var(--text2);margin-bottom:1.8rem;}
+.m-tabs{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.8rem;}
+.m-tab{flex:1;padding:9px;text-align:center;cursor:pointer;font-size:0.86rem;font-weight:600;color:var(--text2);border:none;background:transparent;font-family:var(--font);transition:all 0.18s;}
+.m-tab.active{background:var(--slate-900);color:#fff;}
+.fg{margin-bottom:1.1rem;}
+.fl{font-size:0.8rem;font-weight:600;color:var(--text2);margin-bottom:5px;display:block;}
+.fi{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:0.62rem 0.9rem;color:var(--text);font-family:var(--font);font-size:0.88rem;transition:border-color 0.18s;}
+.fi:focus{outline:none;border-color:var(--em);}
+.fs-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b87a3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.9rem center;}
+.f-submit{width:100%;background:var(--slate-900);color:#fff;border:none;padding:0.75rem;border-radius:var(--radius-sm);font-family:var(--font);font-weight:800;font-size:0.95rem;cursor:pointer;transition:all 0.18s;margin-top:4px;}
+.f-submit:hover{background:var(--em);}
+.f-div{text-align:center;font-size:0.8rem;color:var(--text3);margin:1rem 0;}
+.f-div a{color:var(--em-700);text-decoration:none;font-weight:600;}
+
+@media(max-width:900px){.hero-grid,.trust-grid,.ai-grid{grid-template-columns:1fr;}.hero-visual{display:none;}.footer-grid{grid-template-columns:1fr 1fr;}nav .nav-links{display:none;}}
+@media(max-width:600px){section{padding:4rem 1.2rem;}.footer-grid{grid-template-columns:1fr;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp 0.65s ease both;}
+.d1{animation-delay:0.1s;}.d2{animation-delay:0.2s;}.d3{animation-delay:0.3s;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">Task<span>finity</span></a>
+    <ul class="nav-links">
+      <li><a href="#freelancers">Browse Talent</a></li>
+      <li><a href="#jobs">Find Jobs</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#stories">Stories</a></li>
+    </ul>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="openModal('login')">Log In</button>
+      <button class="btn btn-primary" onclick="openModal('signup')">Get Started Free</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow fu"><span class="hero-eyebrow-dot"></span>Trusted by 4,800+ professionals worldwide</div>
+        <h1 class="hero-title fu d1">Where great work<br>meets <span class="accent">global talent.</span></h1>
+        <p class="hero-desc fu d2">Taskfinity connects businesses with skilled freelancers from every corner of the world. Secure payments, verified talent, real results — for everyone.</p>
+        <div class="hero-ctas fu d3">
+          <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Hire Talent Now</button>
+          <button class="btn btn-outline btn-lg" onclick="openModal('signup')">Start Earning →</button>
+        </div>
+        <div class="hero-stats fu d3">
+          <div><div class="stat-num">4,800+</div><div class="stat-label">Freelancers</div></div>
+          <div><div class="stat-num">120+</div><div class="stat-label">Countries</div></div>
+          <div><div class="stat-num">$4.2M</div><div class="stat-label">Total Paid Out</div></div>
+          <div><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+        </div>
+      </div>
+      <div class="hero-visual fu d2">
+        <div style="position:relative;padding:20px;">
+          <div class="fc fc-top"><span class="fc-dot"></span>Amara K. just got hired</div>
+          <div class="hv-card">
+            <div class="hv-header">
+              <div class="hv-avatar" style="background:linear-gradient(135deg,#16a378,#0e7a5a);border-radius:12px;">TN</div>
+              <div>
+                <div class="hv-name">Taiwo Nwosu</div>
+                <div class="hv-role">Full-Stack Developer · Lagos, NG</div>
+              </div>
+              <div class="hv-badge">✓ Verified</div>
+            </div>
+            <div class="hv-skills">
+              <span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">AWS</span><span class="skill-pill">TypeScript</span>
+            </div>
+            <div class="hv-bottom">
+              <div><div class="hv-rate">$28 <span>/ hr</span></div></div>
+              <div style="text-align:right"><div class="hv-stars">★★★★★ <span class="hv-rc">(142)</span></div><div style="font-size:0.74rem;color:var(--text3);margin-top:2px;">Top Rated</div></div>
+            </div>
+          </div>
+          <div class="fc fc-bot">
+            <div class="fc-big">$1,840</div>
+            <div class="fc-sm">Earned this month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span class="trust-bar-label">Trusted by teams at</span>
+    <div class="trust-logos">
+      <span class="trust-logo">STRIPE</span>
+      <span class="trust-logo">NOTION</span>
+      <span class="trust-logo">SHOPIFY</span>
+      <span class="trust-logo">ATLASSIAN</span>
+      <span class="trust-logo">HUBSPOT</span>
+      <span class="trust-logo">TYPEFORM</span>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="section-label">Explore skills</div>
+    <h2 class="section-title">Every skill. Every timezone.</h2>
+    <p class="section-sub">From creative to technical — find the right expertise for your project, wherever you are in the world.</p>
+    <div class="cats-grid">
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Design')"><span class="cat-icon">🎨</span><div class="cat-name">Design & Creative</div><div class="cat-count">820 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Development')"><span class="cat-icon">💻</span><div class="cat-name">Web Development</div><div class="cat-count">1,240 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Writing')"><span class="cat-icon">✍️</span><div class="cat-name">Writing & Content</div><div class="cat-count">640 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Marketing')"><span class="cat-icon">📈</span><div class="cat-name">Digital Marketing</div><div class="cat-count">430 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Video')"><span class="cat-icon">🎬</span><div class="cat-name">Video & Animation</div><div class="cat-count">310 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Data')"><span class="cat-icon">📊</span><div class="cat-name">Data & Analytics</div><div class="cat-count">290 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Mobile')"><span class="cat-icon">📱</span><div class="cat-name">Mobile Apps</div><div class="cat-count">380 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Finance')"><span class="cat-icon">💼</span><div class="cat-name">Business & Finance</div><div class="cat-count">210 freelancers</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FREELANCERS -->
+<section id="freelancers" style="background:var(--bg);">
+  <div class="container">
+    <div class="freelancers-header">
+      <div><div class="section-label">Top talent</div><h2 class="section-title">Featured Freelancers</h2></div>
+      <button class="btn btn-outline" onclick="openModal('signup')">Browse All 4,800+ →</button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter(this,'All')">All Skills</button>
+      <button class="filter-btn" onclick="setFilter(this,'Design')">Design</button>
+      <button class="filter-btn" onclick="setFilter(this,'Development')">Development</button>
+      <button class="filter-btn" onclick="setFilter(this,'Writing')">Writing</button>
+      <button class="filter-btn" onclick="setFilter(this,'Marketing')">Marketing</button>
+      <button class="filter-btn" onclick="setFilter(this,'Video')">Video</button>
+    </div>
+    <div class="freelancers-grid" id="fGrid">
+
+      <div class="f-card" data-cat="Development">
+        <div class="f-top">
+          <div class="f-av" style="background:linear-gradient(135deg,#16a378,#0e5a42)">TN</div>
+          <div class="f-info"><div class="f-name">Taiwo Nwosu<span class="badge-v">✓</span></div><div class="f-title">Full-Stack Developer</div><div class="f-loc">🇳🇬 Lagos, Nigeria</div></div>
+          <div class="f-rating">★ 4.9</div>
+        </div>
+        <div class="f-bio">5 years building scalable web apps. Specialist in React, Node.js and AWS cloud infrastructure.</div>
+        <div class="f-tags"><span class="f-tag">React</span><span class="f-tag">Node.js</span><span class="f-tag">AWS</span><span class="f-tag">TypeScript</span></div>
+        <div class="f-foot"><div class="f-rate">$28 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
+      </div>
+
+      <div class="f-card" data-cat="Design">
+        <div class="f-top">
+          <div class="f-av" style="background:linear-gradient(135deg,#c8922a,#8a5f10)">AK</div>
+          <div class="f-info"><div class="f-name">Amara Kamara<span class="badge-v">✓</span></div><div class="f-title">Brand & UI/UX Designer</div><div class="f-loc">🇬🇭 Accra, Ghana</div></div>
+          <div class="f-rating">★ 5.0</div>
+        </div>
+        <div class="f-bio">Award-winning designer with 7 years in brand identity, UI/UX, and motion graphics for global clients.</div>
+        <div class="f-tags"><span class="f-tag">Figma</span><span class="f-tag">Branding</span><span class="f-tag">UI/UX</span><span class="f-tag">Motion</span></div>
+        <div class="f-foot"><div class="f-rate">$35 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
+      </div>
+
+      <div class="f-card" data-cat="Writing">
+        <div class="f-top">
+          <div class="f-av" style="background:linear-gradient(135deg,#5b7af0,#2d4cc2)">ZM</div>
+          <div class="f-info"><div class="f-name">Zara Mwangi<span class="badge-v">✓</span></div><div class="f-title">Content Writer & Strategist</div><div class="f-loc">🇰🇪 Nairobi, Kenya</div></div>
+          <div class="f-rating">★ 4.8</div>
+        </div>
+        <div class="f-bio">SEO-focused writer with 4 years crafting high-converting content for SaaS, fintech, and health brands.</div>
+        <div class="f-tags"><span class="f-tag">SEO Writing</span><span class="f-tag">SaaS</span><span class="f-tag">Copywriting</span></div>
+        <div class="f-foot"><div class="f-rate">$18 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
+      </div>
+
+      <div class="f-card" data-cat="Marketing">
+        <div class="f-top">
+          <div class="f-av" style="background:linear-gradient(135deg,#e04f4f,#9c2020)">SR</div>
+          <div class="f-info"><div class="f-name">Sofia Reyes</div><div class="f-title">Digital Marketing Manager</div><div class="f-loc">🇲🇽 Mexico City, Mexico</div></div>
+          <div class="f-rating">★ 4.7</div>
+        </div>
+        <div class="f-bio">Growth marketer running paid ads across Facebook, Google and TikTok. Helped 20+ brands scale 3× in 12 months.</div>
+        <div class="f-tags"><span class="f-tag">Paid Ads</span><span class="f-tag">Growth</span><span class="f-tag">Analytics</span></div>
+        <div class="f-foot"><div class="f-rate">$22 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
+      </div>
+
+      <div class="f-card" data-cat="Development">
+        <div class="f-top">
+          <div class="f-av" style="background:linear-gradient(135deg,#1ab8c4,#0d7a85)">FO</div>
+          <div class="f-info"><div class="f-name">Fatima Ouédraogo<span class="badge-v">✓</span></div><div class="f-title">Mobile App Developer</div><div class="f-loc">🇧🇫 Ouagadougou, Burkina Faso</div></div>
+          <div class="f-rating">★ 4.9</div>
+        </div>
+        <div class="f-bio">Flutter & React Native developer. 30+ apps shipped to the App Store and Google Play for clients worldwide.</div>
+        <div class="f-tags"><span class="f-tag">Flutter</span><span class="f-tag">React Native</span><span class="f-tag">Firebase</span></div>
+        <div class="f-foot"><div class="f-rate">$30 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
+      </div>
+
+      <div class="f-card" data-cat="Video">
+        <div class="f-top">
+          <div class="f-av" style="background:linear-gradient(135deg,#b060e0,#6e1fa8)">LV</div>
+          <div class="f-info"><div class="f-name">Lena Vogel</div><div class="f-title">Video Editor & Animator</div><div class="f-loc">🇩🇪 Berlin, Germany</div></div>
+          <div class="f-rating">★ 4.8</div>
+        </div>
+        <div class="f-bio">Creative video editor and 2D/3D animator. Clients include agencies in London, Dubai and Singapore.</div>
+        <div class="f-tags"><span class="f-tag">Premiere Pro</span><span class="f-tag">After Effects</span><span class="f-tag">3D</span></div>
+        <div class="f-foot"><div class="f-rate">$25 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-label">Simple process</div>
+    <h2 class="section-title">How Taskfinity works</h2>
+    <p class="section-sub">Whether you're hiring or freelancing — getting started takes minutes.</p>
+    <div class="how-tabs">
+      <button class="how-tab active" onclick="switchTab(this,'client')">For Clients</button>
+      <button class="how-tab" onclick="switchTab(this,'freelancer')">For Freelancers</button>
+    </div>
+    <div id="stepsC" class="how-steps">
+      <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon">🔍</span><div class="how-stitle">Post a job or browse</div><div class="how-desc">Describe your project and budget — or search our talent pool filtered by skill, price, location and rating.</div></div>
+      <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon">🤝</span><div class="how-stitle">Review & hire</div><div class="how-desc">Review proposals and portfolios. Chat directly with candidates, then hire with a single click.</div></div>
+      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon">🔒</span><div class="how-stitle">Secure escrow payment</div><div class="how-desc">Deposit funds into escrow. Your money is fully protected — released only when you approve the work.</div></div>
+      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon">✅</span><div class="how-stitle">Approve & review</div><div class="how-desc">Review deliverables, approve the milestone, and leave a review. Simple repeatable for ongoing work.</div></div>
+    </div>
+    <div id="stepsF" class="how-steps" style="display:none">
+      <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon">👤</span><div class="how-stitle">Build your profile</div><div class="how-desc">Create a profile showcasing your skills, portfolio and rates. Our AI helps you optimize it for visibility.</div></div>
+      <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon">📋</span><div class="how-stitle">Apply to jobs</div><div class="how-desc">Browse listings and send proposals. Use our AI proposal generator to win more clients, faster.</div></div>
+      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon">💬</span><div class="how-stitle">Discuss & agree</div><div class="how-desc">Chat with clients, clarify scope, set milestones and agree on terms before you start.</div></div>
+      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon">💰</span><div class="how-stitle">Deliver & get paid</div><div class="how-desc">Submit work, get approval, and receive payment via MPESA, PayPal, or bank transfer — fast and secure.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+      <div><div class="section-label">Open roles</div><h2 class="section-title">Latest Job Listings</h2></div>
+      <button class="btn btn-slate" onclick="openModal('signup')">Post a Job →</button>
+    </div>
+    <div class="jobs-grid" id="jobsGrid">
+      <div class="job-card"><div><div class="job-title">React Developer for E-commerce Platform</div><div class="job-meta"><span class="jm">🏢 TechCorp USA</span><span class="jm">📍 Remote</span><span class="jm">🕐 2h ago</span><span class="badge-active">Active</span></div><div class="job-tags"><span class="j-tag">React</span><span class="j-tag">Redux</span><span class="j-tag">REST API</span><span class="j-tag">TypeScript</span></div></div><div class="job-right"><div class="job-budget">$800–$1,500</div><div class="job-type">Fixed price</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
+      <div class="job-card"><div><div class="job-title">Brand Identity Design for Fintech Startup</div><div class="job-meta"><span class="jm">🏢 Zenvest Ltd</span><span class="jm">📍 Remote</span><span class="jm">🕐 5h ago</span><span class="badge-active">Active</span></div><div class="job-tags"><span class="j-tag">Branding</span><span class="j-tag">Logo Design</span><span class="j-tag">Figma</span></div></div><div class="job-right"><div class="job-budget">$400–$700</div><div class="job-type">Fixed price</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
+      <div class="job-card"><div><div class="job-title">Long-term Content Writer — SaaS Blog (10 articles/month)</div><div class="job-meta"><span class="jm">🏢 GrowthLabs</span><span class="jm">📍 Remote</span><span class="jm">🕐 1d ago</span><span class="badge-ongoing">Ongoing</span></div><div class="job-tags"><span class="j-tag">SEO</span><span class="j-tag">SaaS</span><span class="j-tag">B2B Writing</span></div></div><div class="job-right"><div class="job-budget">$25/hr</div><div class="job-type">Hourly</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
+      <div class="job-card"><div><div class="job-title">Flutter Mobile App Developer — Health & Fitness App</div><div class="job-meta"><span class="jm">🏢 FitNation</span><span class="jm">📍 Remote</span><span class="jm">🕐 2d ago</span><span class="badge-active">Active</span></div><div class="job-tags"><span class="j-tag">Flutter</span><span class="j-tag">Firebase</span><span class="j-tag">iOS</span><span class="j-tag">Android</span></div></div><div class="job-right"><div class="job-budget">$2,000–$4,000</div><div class="job-type">Fixed price</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST & ESCROW -->
+<section id="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div>
+        <div class="section-label">Safe & secure</div>
+        <h2 class="section-title">Built on trust.<br>Protected by escrow.</h2>
+        <p class="section-sub">Every transaction on Taskfinity is backed by our escrow system — so clients only pay for approved results, and freelancers always get paid on time.</p>
+        <div class="trust-feats">
+          <div class="t-feat"><div class="t-icon">🔒</div><div><div class="t-title">Escrow Protection</div><div class="t-desc">Funds are held securely until you approve the work. Zero financial risk for both sides.</div></div></div>
+          <div class="t-feat"><div class="t-icon">✅</div><div><div class="t-title">Verified Profiles</div><div class="t-desc">Every freelancer is ID-verified and skill-assessed before appearing on the platform.</div></div></div>
+          <div class="t-feat"><div class="t-icon">⭐</div><div><div class="t-title">Ratings & Reviews</div><div class="t-desc">A transparent review system ensures you always know who you're working with.</div></div></div>
+          <div class="t-feat"><div class="t-icon">🛡️</div><div><div class="t-title">Dispute Resolution</div><div class="t-desc">A dedicated team mediates any project disputes quickly and fairly.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="escrow-box">
+          <div class="escrow-title">How Escrow Works</div>
+          <div class="e-step"><div class="e-num">1</div><div><div class="e-title">Client deposits funds</div><div class="e-desc">Money is held securely in Taskfinity escrow — not yet sent to the freelancer</div></div></div>
+          <div class="e-step"><div class="e-num">2</div><div><div class="e-title">Work begins</div><div class="e-desc">Freelancer starts work, knowing payment is guaranteed and protected</div></div></div>
+          <div class="e-step"><div class="e-num">3</div><div><div class="e-title">Work delivered & reviewed</div><div class="e-desc">Client reviews deliverables and requests any needed revisions</div></div></div>
+          <div class="e-step"><div class="e-num">4</div><div><div class="e-title">Funds released to freelancer</div><div class="e-desc">On approval, payment is instantly released to the freelancer's chosen method</div></div></div>
+          <div class="pay-methods">
+            <div class="pm">📱 MPESA</div><div class="pm">💳 PayPal</div><div class="pm">🌐 Bank Transfer</div><div class="pm">💳 Visa / Mastercard</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI FEATURES -->
+<section id="ai">
+  <div class="container">
+    <div class="section-label">Your competitive edge</div>
+    <h2 class="section-title">AI-powered tools built for you</h2>
+    <p class="section-sub">Taskfinity isn't just a marketplace — it's your career co-pilot.</p>
+    <div class="ai-grid">
+      <div class="ai-feats">
+        <div class="ai-feat"><div class="ai-fi">✍️</div><div><div class="ai-ft">AI Proposal Generator <span style="background:var(--em-50);color:var(--em-700);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:6px;border:1px solid var(--em-100);">Live</span></div><div class="ai-fd">Paste a job description and get a tailored, winning proposal in seconds. Stand out from hundreds of applicants.</div></div></div>
+        <div class="ai-feat"><div class="ai-fi">⚡</div><div><div class="ai-ft">Profile Optimizer <span style="background:var(--em-50);color:var(--em-700);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:6px;border:1px solid var(--em-100);">Live</span></div><div class="ai-fd">Our AI analyses your profile and gives specific suggestions to rank higher and attract better clients.</div></div></div>
+        <div class="ai-feat"><div class="ai-fi">🎯</div><div><div class="ai-ft">Smart Job Matching<span class="soon-badge">Coming Soon</span></div><div class="ai-fd">AI learns your skills and preferences to surface only the jobs you're most likely to win.</div></div></div>
+        <div class="ai-feat"><div class="ai-fi">🛡️</div><div><div class="ai-ft">Scam Detection<span class="soon-badge">Coming Soon</span></div><div class="ai-fd">Real-time fraud detection flags suspicious posts and client behaviour before you engage.</div></div></div>
+      </div>
+      <div class="ai-demo-box">
+        <div class="ai-demo-label">Try it live</div>
+        <div class="ai-demo-title">AI Proposal Generator</div>
+        <label style="font-size:0.8rem;color:var(--text2);display:block;margin-bottom:6px;">Paste a job description below</label>
+        <textarea class="ai-ta" id="jobDesc" placeholder="e.g. Looking for a React developer to build a dashboard for our SaaS app. Must know TypeScript and REST APIs. 3-week timeline..."></textarea>
+        <button class="ai-btn" onclick="generateProposal()">✨ Generate My Proposal</button>
+        <div class="ai-out" id="aiOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-wrap">
+      <div class="section-label">Transparent fees</div>
+      <h2 class="section-title">Simple, fair pricing</h2>
+      <p class="section-sub" style="margin:0.8rem auto 0;">We only earn when you earn. Start free — upgrade when you're ready to scale.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="p-card">
+        <div class="p-tier">Freelancer</div>
+        <div class="p-title">Basic</div>
+        <div class="p-desc">Get started and build your reputation</div>
+        <div class="p-price">Free</div>
+        <ul class="p-features">
+          <li><span class="p-check">✓</span>Public freelancer profile</li>
+          <li><span class="p-check">✓</span>Apply to up to 10 jobs/month</li>
+          <li><span class="p-check">✓</span>15% platform commission</li>
+          <li><span class="p-check">✓</span>Basic messaging</li>
+          <li><span class="p-check">✓</span>Standard support</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%" onclick="openModal('signup')">Start Free</button>
+      </div>
+      <div class="p-card featured">
+        <div class="p-badge">MOST POPULAR</div>
+        <div class="p-tier">Freelancer</div>
+        <div class="p-title">Pro</div>
+        <div class="p-desc">For serious freelancers ready to scale</div>
+        <div class="p-price">$9 <span>/ month</span></div>
+        <ul class="p-features">
+          <li><span class="p-check">✓</span>Priority profile placement</li>
+          <li><span class="p-check">✓</span>Unlimited job applications</li>
+          <li><span class="p-check">✓</span>10% platform commission</li>
+          <li><span class="p-check">✓</span>AI proposal generator</li>
+          <li><span class="p-check">✓</span>AI profile optimizer</li>
+          <li><span class="p-check">✓</span>Priority 24/7 support</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="openModal('signup')">Get Pro</button>
+      </div>
+      <div class="p-card">
+        <div class="p-tier">Client</div>
+        <div class="p-title">Hire</div>
+        <div class="p-desc">For businesses hiring top talent</div>
+        <div class="p-price">5% <span>service fee</span></div>
+        <ul class="p-features">
+          <li><span class="p-check">✓</span>Post unlimited jobs</li>
+          <li><span class="p-check">✓</span>Browse all freelancers</li>
+          <li><span class="p-check">✓</span>Escrow payment protection</li>
+          <li><span class="p-check">✓</span>Featured job listings available</li>
+          <li><span class="p-check">✓</span>Team collaboration tools</li>
+          <li><span class="p-check">✓</span>Invoice management</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%" onclick="openModal('signup')">Start Hiring</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div class="container">
+    <div class="section-label">Real people, real results</div>
+    <h2 class="section-title">Success stories</h2>
+    <div class="stories-grid">
+      <div class="s-card"><div class="s-q">"</div><div class="s-text">I went from earning $200/month locally to $2,800/month on Taskfinity. The escrow system gave my first international client the confidence to hire me. Life-changing.</div><div class="s-author"><div class="s-av" style="background:linear-gradient(135deg,#16a378,#0e5a42)">TN</div><div><div class="s-name">Taiwo Nwosu</div><div class="s-role">Developer · Lagos, Nigeria</div></div><div class="s-earned">$2,800/mo</div></div></div>
+      <div class="s-card"><div class="s-q">"</div><div class="s-text">As a client in London, I was sceptical at first. But finding Amara on Taskfinity was the best business decision I made. World-class design at a fraction of agency cost.</div><div class="s-author"><div class="s-av" style="background:linear-gradient(135deg,#253d5c,#0f1c2e)">JS</div><div><div class="s-name">James Spencer</div><div class="s-role">Startup Founder · London, UK</div></div><div class="s-earned">Saved 60%</div></div></div>
+      <div class="s-card"><div class="s-q">"</div><div class="s-text">The AI proposal tool is remarkable. My application win rate went from 5% to 38% in two weeks. I now have a waitlist of clients. Taskfinity genuinely changed my career trajectory.</div><div class="s-author"><div class="s-av" style="background:linear-gradient(135deg,#c8922a,#8a5f10)">ZM</div><div><div class="s-name">Zara Mwangi</div><div class="s-role">Content Writer · Nairobi, Kenya</div></div><div class="s-earned">38% win rate</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to build<br><em>something great?</em></h2>
+      <p class="cta-sub">Join 4,800+ freelancers and businesses already working smarter on Taskfinity. Free to start, for everyone.</p>
+      <div class="cta-btns">
+        <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Start Earning Free</button>
+        <button class="btn btn-ghost btn-lg" onclick="openModal('signup')">Post Your First Job</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <a class="logo" href="#">Task<span>finity</span></a>
+      <p class="f-desc">A global freelance platform connecting skilled professionals with businesses worldwide. Secure payments, verified talent, real results.</p>
+    </div>
+    <div class="f-col"><h4>For Freelancers</h4><ul class="f-links"><li><a href="#">Create Profile</a></li><li><a href="#">Browse Jobs</a></li><li><a href="#">AI Tools</a></li><li><a href="#">Earnings Guide</a></li><li><a href="#">Community</a></li></ul></div>
+    <div class="f-col"><h4>For Clients</h4><ul class="f-links"><li><a href="#">Post a Job</a></li><li><a href="#">Browse Talent</a></li><li><a href="#">Pricing</a></li><li><a href="#">Enterprise</a></li><li><a href="#">Hire Teams</a></li></ul></div>
+    <div class="f-col"><h4>Company</h4><ul class="f-links"><li><a href="#">About Us</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 Taskfinity. All rights reserved.</div>
+    <div class="f-soc">
+      <a class="soc-btn" href="#">𝕏</a>
+      <a class="soc-btn" href="#">in</a>
+      <a class="soc-btn" href="#">ig</a>
+      <a class="soc-btn" href="#">W</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Welcome to Taskfinity</div>
+    <div class="modal-sub">The global freelance platform — for everyone.</div>
+    <div class="m-tabs">
+      <button class="m-tab active" id="tabSignup" onclick="switchMTab('signup')">Sign Up</button>
+      <button class="m-tab" id="tabLogin" onclick="switchMTab('login')">Log In</button>
+    </div>
+    <div id="signupForm">
+      <div id="signup-error" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:8px;font-size:0.84rem;margin-bottom:1rem;"></div>
+      <div class="fg"><label class="fl">I am a...</label><select class="fi fs-select" id="userType"><option value="">Select your role</option><option value="freelancer">Freelancer — I want to earn</option><option value="client">Client — I want to hire</option></select></div>
+      <div class="fg"><label class="fl">Full Name</label><input class="fi" id="signup-name" type="text" placeholder="Your full name"></div>
+      <div class="fg"><label class="fl">Email Address</label><input class="fi" id="signup-email" type="email" placeholder="you@email.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" id="signup-password" type="password" placeholder="At least 6 characters"></div>
+      <button class="f-submit" id="signup-btn" onclick="handleSignup()">Create My Account →</button>
+      <div class="f-div">Already have an account? <a href="#" onclick="switchMTab('login')">Log in</a></div>
+    </div>
+    <div id="loginForm" style="display:none">
+      <div id="login-error" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:8px;font-size:0.84rem;margin-bottom:1rem;"></div>
+      <div class="fg"><label class="fl">Email Address</label><input class="fi" id="login-email" type="email" placeholder="you@email.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" id="login-password" type="password" placeholder="Your password"></div>
+      <button class="f-submit" id="login-btn" onclick="handleLogin()">Log In →</button>
+      <div class="f-div"><a href="#">Forgot password?</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ────────────────────────────────────────────────
+const API = 'http://localhost:5000/api';
+
+// ─── TOKEN / SESSION HELPERS ───────────────────────────────
+const getToken = () => localStorage.getItem('tf_token');
+const getUser  = () => JSON.parse(localStorage.getItem('tf_user') || 'null');
+const saveSession = (token, user) => {
+  localStorage.setItem('tf_token', token);
+  localStorage.setItem('tf_user', JSON.stringify(user));
+};
+const clearSession = () => {
+  localStorage.removeItem('tf_token');
+  localStorage.removeItem('tf_user');
+};
+
+// ─── API HELPER ────────────────────────────────────────────
+async function apiFetch(path, options = {}) {
+  const token = getToken();
+  const res = await fetch(API + path, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: 'Bearer ' + token } : {})
+    },
+    ...options
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Something went wrong');
+  return data;
+}
+
+// ─── UI HELPERS ────────────────────────────────────────────
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function hideError(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'none';
+}
+function setLoading(btnId, loading, defaultText) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.textContent = loading ? 'Please wait...' : defaultText;
+  btn.style.opacity = loading ? '0.7' : '1';
+}
+function showToast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = `
+    position:fixed;bottom:2rem;right:2rem;z-index:9999;
+    padding:14px 22px;border-radius:10px;font-size:0.9rem;font-weight:600;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    background:${type==='success'?'#16a378':'#dc2626'};color:#fff;
+    animation:slideUp 0.3s ease;
+  `;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// ─── AUTH STATE: update nav based on login ─────────────────
+function updateNav() {
+  const user = getUser();
+  const btns = document.querySelector('.nav-btns');
+  if (!btns) return;
+  if (user) {
+    btns.innerHTML = `
+      <span style="font-size:0.88rem;color:var(--text2);font-weight:500;">
+        Hi, ${user.full_name.split(' ')[0]} 👋
+      </span>
+      <a href="dashboard.html" class="btn btn-primary">Dashboard</a>
+      <button class="btn btn-ghost" onclick="handleLogout()">Log Out</button>
+    `;
+  } else {
+    btns.innerHTML = `
+      <button class="btn btn-ghost" onclick="openModal('login')">Log In</button>
+      <button class="btn btn-primary" onclick="openModal('signup')">Get Started Free</button>
+    `;
+  }
+}
+
+// ─── LOGOUT ────────────────────────────────────────────────
+function handleLogout() {
+  clearSession();
+  updateNav();
+  showToast('You have been logged out.');
+}
+
+// ─── MODAL CONTROLS ────────────────────────────────────────
+function openModal(t) {
+  document.getElementById('modalOverlay').classList.add('open');
+  switchMTab(t);
+  hideError('signup-error');
+  hideError('login-error');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+function closeModalBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+function switchMTab(t) {
+  document.getElementById('signupForm').style.display = t==='signup' ? 'block' : 'none';
+  document.getElementById('loginForm').style.display  = t==='login'  ? 'block' : 'none';
+  document.getElementById('tabSignup').classList.toggle('active', t==='signup');
+  document.getElementById('tabLogin').classList.toggle('active',  t==='login');
+}
+
+// ─── SIGN UP ───────────────────────────────────────────────
+async function handleSignup() {
+  hideError('signup-error');
+
+  const full_name = document.getElementById('signup-name').value.trim();
+  const email     = document.getElementById('signup-email').value.trim();
+  const password  = document.getElementById('signup-password').value;
+  const role      = document.getElementById('userType').value;
+
+  if (!role)      return showError('signup-error', 'Please select your role.');
+  if (!full_name) return showError('signup-error', 'Please enter your full name.');
+  if (!email)     return showError('signup-error', 'Please enter your email address.');
+  if (!password || password.length < 6)
+                  return showError('signup-error', 'Password must be at least 6 characters.');
+
+  setLoading('signup-btn', true, 'Create My Account →');
+
+  try {
+    const data = await apiFetch('/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify({ full_name, email, password, role })
+    });
+
+    saveSession(data.token, data.user);
+    closeModal();
+    updateNav();
+    showToast(`🎉 Welcome to Taskfinity, ${data.user.full_name.split(' ')[0]}!`);
+
+    // Redirect to dashboard after short delay
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 1500);
+
+  } catch (err) {
+    showError('signup-error', err.message);
+  } finally {
+    setLoading('signup-btn', false, 'Create My Account →');
+  }
+}
+
+// ─── LOG IN ────────────────────────────────────────────────
+async function handleLogin() {
+  hideError('login-error');
+
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  if (!email)    return showError('login-error', 'Please enter your email address.');
+  if (!password) return showError('login-error', 'Please enter your password.');
+
+  setLoading('login-btn', true, 'Log In →');
+
+  try {
+    const data = await apiFetch('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+
+    saveSession(data.token, data.user);
+    closeModal();
+    updateNav();
+    showToast(`Welcome back, ${data.user.full_name.split(' ')[0]}! 👋`);
+
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 1500);
+
+  } catch (err) {
+    showError('login-error', err.message);
+  } finally {
+    setLoading('login-btn', false, 'Log In →');
+  }
+}
+
+// ─── LOAD LIVE JOBS FROM API ───────────────────────────────
+async function loadJobs() {
+  try {
+    const jobs = await apiFetch('/jobs');
+    const grid = document.getElementById('jobsGrid');
+    if (!grid || jobs.length === 0) return;
+
+    grid.innerHTML = jobs.slice(0, 6).map(job => `
+      <div class="job-card">
+        <div>
+          <div class="job-title">${escHtml(job.title)}</div>
+          <div class="job-meta">
+            <span class="jm">🏢 ${escHtml(job.client_name)}</span>
+            <span class="jm">📍 Remote</span>
+            <span class="jm">🕐 ${timeAgo(job.created_at)}</span>
+            <span class="badge-active">Active</span>
+          </div>
+          <div class="job-tags">
+            ${(job.skills_required||[]).map(s=>`<span class="j-tag">${escHtml(s)}</span>`).join('')}
+          </div>
+        </div>
+        <div class="job-right">
+          <div class="job-budget">${formatBudget(job)}</div>
+          <div class="job-type">${job.budget_type === 'hourly' ? 'Hourly' : 'Fixed price'}</div>
+          <button class="job-apply" onclick="openModal('signup')">Apply Now</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    // API not reachable yet — static demo jobs remain visible
+    console.log('Jobs API not available, showing demo content.');
+  }
+}
+
+// ─── LOAD LIVE FREELANCERS FROM API ───────────────────────
+async function loadFreelancers() {
+  try {
+    const freelancers = await apiFetch('/freelancers');
+    if (freelancers.length === 0) return; // keep demo cards
+    const grid = document.getElementById('fGrid');
+    if (!grid) return;
+
+    const colors = [
+      'linear-gradient(135deg,#16a378,#0e5a42)',
+      'linear-gradient(135deg,#c8922a,#8a5f10)',
+      'linear-gradient(135deg,#5b7af0,#2d4cc2)',
+      'linear-gradient(135deg,#e04f4f,#9c2020)',
+      'linear-gradient(135deg,#1ab8c4,#0d7a85)',
+      'linear-gradient(135deg,#b060e0,#6e1fa8)',
+    ];
+
+    grid.innerHTML = freelancers.slice(0, 6).map((f, i) => `
+      <div class="f-card" data-cat="${(f.skills||[])[0]||'Other'}">
+        <div class="f-top">
+          <div class="f-av" style="background:${colors[i%colors.length]}">
+            ${initials(f.full_name)}
+          </div>
+          <div class="f-info">
+            <div class="f-name">${escHtml(f.full_name)}${f.is_verified?'<span class="badge-v">✓</span>':''}</div>
+            <div class="f-title">${escHtml(f.bio ? f.bio.substring(0,40)+'...' : 'Freelancer')}</div>
+            <div class="f-loc">${f.country ? '🌍 '+escHtml(f.country) : ''}</div>
+          </div>
+          <div class="f-rating">★ ${f.rating ? parseFloat(f.rating).toFixed(1) : 'New'}</div>
+        </div>
+        <div class="f-bio">${escHtml(f.bio || 'Available for new projects.')}</div>
+        <div class="f-tags">
+          ${(f.skills||[]).slice(0,4).map(s=>`<span class="f-tag">${escHtml(s)}</span>`).join('')}
+        </div>
+        <div class="f-foot">
+          <div class="f-rate">${f.hourly_rate ? '$'+f.hourly_rate : 'Negotiable'} <span>/ hr</span></div>
+          <button class="f-hire" onclick="openModal('signup')">Hire Me</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.log('Freelancers API not available, showing demo content.');
+  }
+}
+
+// ─── FILTER BUTTONS ────────────────────────────────────────
+function setFilter(el, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#fGrid .f-card').forEach(c => {
+    c.style.display = (cat==='All' || c.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+function filterCat(cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim()===cat);
+  });
+  document.querySelectorAll('#fGrid .f-card').forEach(c => {
+    c.style.display = c.dataset.cat===cat ? 'block' : 'none';
+  });
+}
+
+// ─── HOW IT WORKS TABS ─────────────────────────────────────
+function switchTab(el, t) {
+  document.querySelectorAll('.how-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('stepsC').style.display = t==='client'    ? 'grid' : 'none';
+  document.getElementById('stepsF').style.display = t==='freelancer' ? 'grid' : 'none';
+}
+
+// ─── AI PROPOSAL GENERATOR ─────────────────────────────────
+const proposals = [
+  `Hi,\n\nI came across your listing and I'm confident I'm exactly who you're looking for.\n\nWith 5+ years of hands-on experience in React, TypeScript, and REST API integration, I've delivered 30+ projects of similar scope. My approach: clean architecture review first, milestones agreed upfront, daily communication throughout.\n\nProposed plan:\n• Phase 1 (Days 1–5): Architecture + component setup\n• Phase 2 (Days 6–16): Core features + API integration\n• Phase 3 (Days 17–21): Testing, polish, deployment\n\nAvailable to start immediately.\n\nBest regards`,
+  `Hello,\n\nYour project caught my attention — it aligns closely with my core expertise.\n\nI've delivered strong results for 20+ similar clients and understand the requirements deeply. My process: thorough requirements review first, then structured daily development with clear updates. I believe in under-promising and over-delivering.\n\nLet's discuss further — I'd love to understand what success looks like for you.\n\nBest`
+];
+function generateProposal() {
+  const d = document.getElementById('jobDesc').value.trim();
+  if (!d) { showToast('Please paste a job description first.', 'error'); return; }
+  const o = document.getElementById('aiOut');
+  o.classList.add('show');
+  o.innerHTML = '<em style="color:var(--em);font-size:0.8rem;">✨ Generating your proposal...</em>';
+  setTimeout(() => {
+    const p = proposals[Math.floor(Math.random() * proposals.length)];
+    o.innerHTML = ''; let i = 0;
+    const iv = setInterval(() => {
+      o.innerHTML = p.slice(0, i).replace(/\n/g, '<br>');
+      i += 4;
+      if (i >= p.length) { o.innerHTML = p.replace(/\n/g, '<br>'); clearInterval(iv); }
+    }, 16);
+  }, 800);
+}
+
+// ─── UTILITY FUNCTIONS ─────────────────────────────────────
+function escHtml(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function initials(name) {
+  return (name||'?').split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+}
+function timeAgo(dateStr) {
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const mins = Math.floor(diff/60000);
+  if (mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins/60);
+  if (hrs < 24) return hrs + 'h ago';
+  return Math.floor(hrs/24) + 'd ago';
+}
+function formatBudget(job) {
+  if (job.budget_type === 'hourly') return `$${job.budget_min||'?'}/hr`;
+  if (job.budget_min && job.budget_max) return `$${job.budget_min}–$${job.budget_max}`;
+  if (job.budget_min) return `$${job.budget_min}+`;
+  return 'Negotiable';
+}
+
+// Add slide-up animation for toasts
+const style = document.createElement('style');
+style.textContent = '@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}';
+document.head.appendChild(style);
+
+// ─── INIT ──────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  updateNav();
+  loadJobs();
+  loadFreelancers();
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>

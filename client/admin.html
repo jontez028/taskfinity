@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Taskfinity</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4f8;--card:#fff;--s900:#0f1c2e;--s800:#1a2d45;--s600:#3a5270;--s400:#6b87a3;--s200:#c8d8e8;--s100:#e4edf6;--s50:#f1f6fb;--em:#16a378;--em700:#0e7a5a;--em100:#d0f5ea;--em50:#eafaf4;--gold:#c8922a;--gold-bg:#fdf4e3;--red:#dc2626;--red-bg:#fef2f2;--border:#dce6f0;--text:#0f1c2e;--text2:#3a5270;--text3:#6b87a3;--sidebar:230px;--font:'Plus Jakarta Sans',sans-serif;--shadow:0 2px 12px rgba(15,28,46,.07);--shadow-lg:0 8px 32px rgba(15,28,46,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;min-height:100vh;display:flex;}
+.sidebar{width:var(--sidebar);background:var(--s900);min-height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:50;}
+.sb-logo{padding:1.4rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo-text{font-size:1.1rem;font-weight:800;color:#fff;}
+.sb-logo span{color:#22c997;}
+.sb-badge{font-size:.6rem;font-weight:700;background:#dc2626;color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:1px;}
+.sb-nav{flex:1;padding:1rem .8rem;display:flex;flex-direction:column;gap:2px;}
+.sb-sec{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3a5270;padding:.8rem .6rem .3rem;}
+.sbl{display:flex;align-items:center;gap:10px;padding:.55rem .8rem;border-radius:7px;color:#9ab8c8;font-size:.83rem;font-weight:500;cursor:pointer;transition:all .18s;border:none;background:transparent;font-family:var(--font);width:100%;text-align:left;}
+.sbl:hover{background:rgba(255,255,255,.06);color:#fff;}
+.sbl.active{background:rgba(220,38,38,.15);color:#f87171;}
+.sbl .ic{font-size:.95rem;width:18px;text-align:center;flex-shrink:0;}
+.sbl .cnt{margin-left:auto;background:rgba(255,255,255,.1);color:#9ab8c8;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px;}
+.sb-bot{padding:1rem .8rem;border-top:1px solid rgba(255,255,255,.08);}
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+.tb-title{font-size:.95rem;font-weight:700;color:var(--s900);}
+.tb-right{display:flex;align-items:center;gap:12px;}
+.admin-pill{background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.5px;}
+.content{padding:1.8rem;}
+.page{display:none;animation:fi .25s ease;}
+.page.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1rem;margin-bottom:1.8rem;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;box-shadow:var(--shadow);}
+.sc.dark{background:var(--s900);border-color:var(--s800);}
+.sc.green{background:#052e16;border-color:#14532d;}
+.sl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:.5rem;}
+.sc.dark .sl,.sc.green .sl{color:rgba(255,255,255,.45);}
+.sv{font-size:1.9rem;font-weight:800;color:var(--s900);line-height:1;}
+.sc.dark .sv,.sc.green .sv{color:#fff;}
+.ss{font-size:.72rem;color:var(--text3);margin-top:3px;}
+.sc.dark .ss,.sc.green .ss{color:rgba(255,255,255,.38);}
+.tw{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.th{padding:1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.tt{font-weight:700;font-size:.9rem;color:var(--s900);}
+.ta{display:flex;gap:8px;align-items:center;}
+.si{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 12px;font-family:var(--font);font-size:.82rem;color:var(--text);width:220px;}
+.si:focus{outline:none;border-color:var(--em);}
+.fs{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-family:var(--font);font-size:.82rem;color:var(--text);cursor:pointer;}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--s50);padding:10px 14px;text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);border-bottom:1px solid var(--border);}
+td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:.83rem;color:var(--text2);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--s50);}
+.tn{font-weight:600;color:var(--s900);}
+.te{color:var(--text3);font-size:.78rem;}
+.av{width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:#fff;flex-shrink:0;vertical-align:middle;margin-right:8px;}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:5px;}
+.bg{background:var(--em50);color:var(--em700);border:1px solid var(--em100);}
+.br{background:var(--red-bg);color:var(--red);border:1px solid #fecaca;}
+.bo{background:var(--gold-bg);color:var(--gold);border:1px solid #f0d89a;}
+.bb{background:var(--s100);color:var(--s600);border:1px solid var(--s200);}
+.bx{background:var(--bg);color:var(--text3);border:1px solid var(--border);}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;font-family:var(--font);font-size:.76rem;font-weight:600;cursor:pointer;transition:all .18s;border:none;}
+.bv{background:var(--em50);color:var(--em700);border:1px solid var(--em100);}
+.bv:hover{background:var(--em);color:#fff;border-color:var(--em);}
+.bd{background:var(--red-bg);color:var(--red);border:1px solid #fecaca;}
+.bd:hover{background:var(--red);color:#fff;}
+.bp{background:var(--s900);color:#fff;}
+.bp:hover{background:var(--em);}
+.load{display:flex;align-items:center;justify-content:center;padding:3rem;color:var(--text3);gap:10px;font-size:.88rem;}
+.spin{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--em);border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.overlay{position:fixed;inset:0;background:rgba(15,28,46,.55);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;}
+.overlay.open{display:flex;}
+.mbox{background:#fff;border-radius:16px;padding:2rem;width:100%;max-width:440px;position:relative;box-shadow:var(--shadow-lg);}
+.mc{position:absolute;top:1rem;right:1rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;color:var(--text2);}
+.mt{font-weight:800;font-size:1.1rem;color:var(--s900);margin-bottom:.3rem;}
+.ms{font-size:.83rem;color:var(--text3);margin-bottom:1.5rem;}
+.cb{display:flex;gap:8px;margin-top:1rem;}
+.cb .btn{flex:1;justify-content:center;padding:10px;}
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;padding:12px 20px;border-radius:10px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow-lg);animation:su .3s ease;}
+@keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.toast.success{background:var(--em);color:#fff;}
+.toast.error{background:var(--red);color:#fff;}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.8rem;}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;box-shadow:var(--shadow);}
+.qct{font-weight:700;font-size:.88rem;color:var(--s900);margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-logo"><span class="sb-logo-text">Task<span>finity</span></span><span class="sb-badge">ADMIN</span></div>
+  <nav class="sb-nav">
+    <span class="sb-sec">Overview</span>
+    <button class="sbl active" onclick="showPage('overview')"><span class="ic">📊</span> Dashboard</button>
+    <span class="sb-sec">Manage</span>
+    <button class="sbl" onclick="showPage('users')"><span class="ic">👥</span> Users <span class="cnt" id="u-cnt">—</span></button>
+    <button class="sbl" onclick="showPage('jobs')"><span class="ic">💼</span> Jobs <span class="cnt" id="j-cnt">—</span></button>
+    <button class="sbl" onclick="showPage('payments')"><span class="ic">💳</span> Payments</button>
+    <span class="sb-sec">Links</span>
+    <button class="sbl" onclick="window.open('taskfinity.html','_blank')"><span class="ic">🌐</span> View Site</button>
+    <button class="sbl" onclick="window.open('dashboard.html','_blank')"><span class="ic">📋</span> User Dashboard</button>
+  </nav>
+  <div class="sb-bot"><button class="sbl" onclick="doLogout()"><span class="ic">🚪</span> Log Out</button></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="tb-title" id="pgtitle">Dashboard Overview</div>
+    <div class="tb-right">
+      <span id="adname" style="font-size:.82rem;color:var(--text2);font-weight:600;"></span>
+      <span class="admin-pill">ADMIN</span>
+      <a href="taskfinity.html" style="font-size:.8rem;color:var(--em);text-decoration:none;font-weight:600;">← Site</a>
+    </div>
+  </header>
+  <div class="content">
+
+    <div class="page active" id="page-overview">
+      <div id="ov-content"><div class="load"><div class="spin"></div> Loading...</div></div>
+    </div>
+
+    <div class="page" id="page-users">
+      <div class="tw">
+        <div class="th">
+          <div class="tt">All Users</div>
+          <div class="ta">
+            <input class="si" id="usearch" placeholder="Search name or email..." oninput="loadUsers(1)">
+            <select class="fs" id="urole" onchange="loadUsers(1)">
+              <option value="">All roles</option>
+              <option value="freelancer">Freelancers</option>
+              <option value="client">Clients</option>
+            </select>
+          </div>
+        </div>
+        <div id="ut-content"><div class="load"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-jobs">
+      <div class="tw">
+        <div class="th">
+          <div class="tt">All Jobs</div>
+          <div class="ta">
+            <input class="si" id="jsearch" placeholder="Search job title..." oninput="loadJobs()">
+            <select class="fs" id="jstatus" onchange="loadJobs()">
+              <option value="">All statuses</option>
+              <option value="open">Open</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div id="jt-content"><div class="load"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-payments">
+      <div class="tw">
+        <div class="th"><div class="tt">Payment History</div></div>
+        <div id="pt-content"><div class="load"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="overlay" id="delOverlay" onclick="if(event.target===this)closeConfirm()">
+  <div class="mbox">
+    <button class="mc" onclick="closeConfirm()">✕</button>
+    <div class="mt" id="del-title">Confirm Delete</div>
+    <div class="ms" id="del-msg">This cannot be undone.</div>
+    <div class="cb">
+      <button class="btn bp" onclick="closeConfirm()">Cancel</button>
+      <button class="btn bd" id="del-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API='http://localhost:5000/api';
+const gTok=()=>localStorage.getItem('tf_token');
+const gUser=()=>JSON.parse(localStorage.getItem('tf_user')||'null');
+const clr=()=>{localStorage.removeItem('tf_token');localStorage.removeItem('tf_user');};
+async function af(path,opts={}){
+  const r=await fetch(API+path,{headers:{'Content-Type':'application/json',...(gTok()?{Authorization:'Bearer '+gTok()}:{})}, ...opts});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Failed');return d;
+}
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ini=n=>(n||'?').split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
+const fDate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const fMon=n=>'$'+parseFloat(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cols=['linear-gradient(135deg,#16a378,#0e5a42)','linear-gradient(135deg,#c8922a,#8a5f10)','linear-gradient(135deg,#5b7af0,#2d4cc2)','linear-gradient(135deg,#e04f4f,#9c2020)','linear-gradient(135deg,#1ab8c4,#0d7a85)'];
+const rCol=s=>{let h=0;for(let c of(s||''))h=(h<<5)-h+c.charCodeAt(0);return cols[Math.abs(h)%cols.length];};
+function toast(msg,type='success'){const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3000);}
+const pgTitles={overview:'Dashboard Overview',users:'Manage Users',jobs:'Manage Jobs',payments:'Payment History'};
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sbl').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('pgtitle').textContent=pgTitles[id]||id;
+  document.querySelectorAll('.sbl').forEach(l=>{if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes("'"+id+"'"))l.classList.add('active');});
+  ({users:loadUsers,jobs:loadJobs,payments:loadPayments})[id]?.();
+}
+function doLogout(){clr();window.location.href='taskfinity.html';}
+async function init(){
+  const u=gUser();
+  if(!u)return window.location.href='taskfinity.html';
+  if(u.role!=='admin'){
+    alert('Admin access required.\n\nTo grant yourself admin, run this SQL in psql:\n\nUPDATE users SET role = \'admin\' WHERE email = \''+u.email+'\';');
+    return window.location.href='dashboard.html';
+  }
+  document.getElementById('adname').textContent=u.full_name;
+  loadOverview();
+}
+async function loadOverview(){
+  const el=document.getElementById('ov-content');
+  try{
+    const s=await af('/admin/stats');
+    document.getElementById('u-cnt').textContent=s.total_users;
+    document.getElementById('j-cnt').textContent=s.total_jobs;
+    el.innerHTML=`
+      <div class="stats-grid">
+        <div class="sc dark"><div class="sl">Total Users</div><div class="sv">${s.total_users.toLocaleString()}</div><div class="ss">+${s.new_this_month} this month</div></div>
+        <div class="sc"><div class="sl">Freelancers</div><div class="sv">${s.total_freelancers.toLocaleString()}</div><div class="ss">${s.total_clients} clients</div></div>
+        <div class="sc green"><div class="sl">Total Revenue</div><div class="sv">${fMon(s.total_revenue)}</div><div class="ss">${s.total_payments} payments</div></div>
+        <div class="sc"><div class="sl">In Escrow</div><div class="sv">${fMon(s.escrow_held)}</div><div class="ss">Active contracts</div></div>
+        <div class="sc"><div class="sl">Total Jobs</div><div class="sv">${s.total_jobs.toLocaleString()}</div><div class="ss">${s.open_jobs} open now</div></div>
+        <div class="sc"><div class="sl">Applications</div><div class="sv">${s.total_applications.toLocaleString()}</div><div class="ss">${s.total_messages} messages</div></div>
+      </div>
+      <div class="qgrid">
+        <div class="qcard">
+          <div class="qct">Platform Health</div>
+          ${[
+            {l:'Freelancer:Client ratio',v:s.total_clients?Math.round(s.total_freelancers/Math.max(s.total_clients,1)*10)/10+':1':'—',c:'var(--em)'},
+            {l:'Avg applications per job',v:s.total_jobs?Math.round(s.total_applications/Math.max(s.total_jobs,1)):'—',c:'var(--gold)'},
+            {l:'Payment conversion',v:s.total_jobs?Math.round(s.total_payments/Math.max(s.total_jobs,1)*100)+'%':'—',c:'#5b7af0'},
+          ].map(m=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--bg);border-radius:7px;margin-bottom:6px;"><span style="font-size:.82rem;color:var(--text2);">${m.l}</span><span style="font-weight:800;font-size:1rem;color:${m.c};">${m.v}</span></div>`).join('')}
+        </div>
+        <div class="qcard">
+          <div class="qct">Quick Actions</div>
+          <div style="display:grid;gap:7px;">
+            <button class="btn bp" style="width:100%;justify-content:center;padding:10px;" onclick="showPage('users')">👥 Manage Users →</button>
+            <button class="btn" style="width:100%;justify-content:center;padding:10px;background:var(--gold);color:#fff;" onclick="showPage('jobs')">💼 Review Jobs →</button>
+            <button class="btn" style="width:100%;justify-content:center;padding:10px;background:var(--em);color:#fff;" onclick="showPage('payments')">💳 View Payments →</button>
+          </div>
+        </div>
+      </div>
+      <div class="tw"><div class="th"><div class="tt">Recent Users</div><button class="btn bb" onclick="showPage('users')">View all →</button></div><div id="ru"></div></div>`;
+    const ru=await af('/admin/users?limit=5');
+    document.getElementById('ru').innerHTML=renderUsers(ru.users,true);
+  }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">⚠️ ${esc(e.message)}<br><small>Make sure server is running and you are logged in as admin.</small></div>`;}
+}
+let uPage=1;
+async function loadUsers(page=1){
+  uPage=page;
+  const search=document.getElementById('usearch')?.value||'';
+  const role=document.getElementById('urole')?.value||'';
+  const el=document.getElementById('ut-content');
+  el.innerHTML='<div class="load"><div class="spin"></div></div>';
+  try{
+    const p=new URLSearchParams({page,limit:15,...(search&&{search}),...(role&&{role})});
+    const d=await af('/admin/users?'+p);
+    el.innerHTML=renderUsers(d.users,true);
+  }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">${esc(e.message)}</div>`;}
+}
+function renderUsers(users,actions=false){
+  if(!users?.length)return'<div class="load">No users found.</div>';
+  return`<div style="overflow-x:auto;"><table><thead><tr><th>User</th><th>Role</th><th>Country</th><th>Rating</th><th>Earned</th><th>Joined</th><th>Verified</th>${actions?'<th>Actions</th>':''}</tr></thead><tbody>
+  ${users.map(u=>`<tr>
+    <td><div style="display:flex;align-items:center;"><div class="av" style="background:${rCol(u.full_name)}">${ini(u.full_name)}</div><div><div class="tn">${esc(u.full_name)}</div><div class="te">${esc(u.email)}</div></div></div></td>
+    <td><span class="badge ${u.role==='admin'?'br':u.role==='client'?'bb':'bg'}">${u.role}</span></td>
+    <td>${esc(u.country||'—')}</td>
+    <td>${u.rating?'★ '+parseFloat(u.rating).toFixed(1):'—'}</td>
+    <td>${u.total_earned?fMon(u.total_earned):'—'}</td>
+    <td>${fDate(u.created_at)}</td>
+    <td><span class="badge ${u.is_verified?'bg':'bx'}">${u.is_verified?'Yes':'No'}</span></td>
+    ${actions?`<td style="white-space:nowrap;"><div style="display:flex;gap:4px;">
+      <button class="btn bv" onclick="toggleVerify('${u.id}',${!u.is_verified})">${u.is_verified?'Unverify':'Verify'}</button>
+      <button class="btn bd" onclick="confirmDel('user','${u.id}','${esc(u.full_name)}')">Delete</button>
+    </div></td>`:''}
+  </tr>`).join('')}</tbody></table></div>`;
+}
+async function toggleVerify(id,v){
+  try{await af('/admin/users/'+id+'/verify',{method:'PUT',body:JSON.stringify({verified:v})});toast(v?'User verified ✓':'User unverified');loadUsers(uPage);}
+  catch(e){toast(e.message,'error');}
+}
+async function loadJobs(){
+  const search=document.getElementById('jsearch')?.value||'';
+  const status=document.getElementById('jstatus')?.value||'';
+  const el=document.getElementById('jt-content');
+  el.innerHTML='<div class="load"><div class="spin"></div></div>';
+  try{
+    const p=new URLSearchParams({limit:50,...(search&&{search}),...(status&&{status})});
+    const d=await af('/admin/jobs?'+p);
+    if(!d.jobs?.length){el.innerHTML='<div class="load">No jobs found.</div>';return;}
+    el.innerHTML=`<div style="overflow-x:auto;"><table><thead><tr><th>Title</th><th>Client</th><th>Budget</th><th>Status</th><th>Apps</th><th>Posted</th><th>Actions</th></tr></thead><tbody>
+    ${d.jobs.map(j=>`<tr>
+      <td><div class="tn">${esc(j.title)}</div><div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:2px;">${(j.skills_required||[]).slice(0,3).map(s=>`<span class="badge bx">${esc(s)}</span>`).join('')}</div></td>
+      <td><div class="tn">${esc(j.client_name)}</div><div class="te">${esc(j.client_email)}</div></td>
+      <td>${j.budget_min&&j.budget_max?`$${j.budget_min}–$${j.budget_max}`:j.budget_min?`$${j.budget_min}+`:'—'}</td>
+      <td><span class="badge ${j.status==='open'?'bg':j.status==='in_progress'?'bo':j.status==='completed'?'bb':'br'}">${j.status}</span></td>
+      <td style="text-align:center;">${j.application_count||0}</td>
+      <td>${fDate(j.created_at)}</td>
+      <td><button class="btn bd" onclick="confirmDel('job','${j.id}','${esc(j.title)}')">Delete</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+  }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">${esc(e.message)}</div>`;}
+}
+async function loadPayments(){
+  const el=document.getElementById('pt-content');
+  el.innerHTML='<div class="load"><div class="spin"></div></div>';
+  try{
+    const p=await af('/admin/payments');
+    if(!p?.length){el.innerHTML='<div class="load">No payments yet.</div>';return;}
+    const total=p.reduce((s,x)=>s+parseFloat(x.amount||0),0);
+    const released=p.filter(x=>x.status==='released').reduce((s,x)=>s+parseFloat(x.amount||0),0);
+    el.innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1rem 1.4rem;border-bottom:1px solid var(--border);">
+        <div><div style="font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Total Volume</div><div style="font-size:1.4rem;font-weight:800;color:var(--s900);">${fMon(total)}</div></div>
+        <div><div style="font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Released</div><div style="font-size:1.4rem;font-weight:800;color:var(--em);">${fMon(released)}</div></div>
+        <div><div style="font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Transactions</div><div style="font-size:1.4rem;font-weight:800;color:var(--s900);">${p.length}</div></div>
+      </div>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Client</th><th>Freelancer</th><th>Project</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody>
+      ${p.map(x=>`<tr>
+        <td class="tn">${esc(x.client_name)}</td>
+        <td class="tn">${esc(x.freelancer_name)}</td>
+        <td>${esc(x.job_title||'—')}</td>
+        <td style="font-weight:800;color:var(--em700);">${fMon(x.amount)}</td>
+        <td><span class="badge bb">${x.payment_method||'—'}</span></td>
+        <td><span class="badge ${x.status==='released'?'bg':x.status==='escrow'?'bo':'br'}">${x.status}</span></td>
+        <td>${fDate(x.created_at)}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+  }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">${esc(e.message)}</div>`;}
+}
+let pendingDel=null;
+function confirmDel(type,id,name){
+  pendingDel={type,id};
+  document.getElementById('del-title').textContent='Delete '+type+'?';
+  document.getElementById('del-msg').textContent='Permanently delete "'+name+'". This cannot be undone.';
+  document.getElementById('delOverlay').classList.add('open');
+  document.getElementById('del-btn').onclick=execDel;
+}
+async function execDel(){
+  if(!pendingDel)return;
+  const{type,id}=pendingDel;closeConfirm();
+  try{
+    await af('/admin/'+type+'s/'+id,{method:'DELETE'});
+    toast(type+' deleted.');
+    if(type==='user')loadUsers(uPage);
+    if(type==='job')loadJobs();
+  }catch(e){toast(e.message,'error');}
+}
+function closeConfirm(){document.getElementById('delOverlay').classList.remove('open');pendingDel=null;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeConfirm();});
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
