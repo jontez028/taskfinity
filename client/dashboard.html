@@ -410,6 +410,19 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
               <div class="skills-tags" id="job-skills-tags"></div>
             </div>
           </div>
+          <div class="form-group full">
+            <label class="form-label">Attach Document (optional)</label>
+            <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;cursor:pointer;transition:all 0.2s;" id="upload-zone" onclick="document.getElementById('job-file-input').click()" ondragover="event.preventDefault();this.style.borderColor='var(--em)'" ondragleave="this.style.borderColor='var(--border)'" ondrop="handleFileDrop(event)">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">📄</div>
+              <div style="font-size:0.88rem;font-weight:600;color:var(--text2);">Click to upload or drag & drop</div>
+              <div style="font-size:0.78rem;color:var(--text3);margin-top:3px;">PDF, DOC, DOCX up to 5MB</div>
+              <input type="file" id="job-file-input" style="display:none;" accept=".pdf,.doc,.docx,.png,.jpg" onchange="handleJobFile(this)">
+            </div>
+            <div id="file-preview" style="display:none;margin-top:8px;background:var(--em50);border:1px solid var(--em100);border-radius:var(--rsm);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.85rem;color:var(--em700);font-weight:600;" id="file-name-display"></span>
+              <button onclick="clearJobFile()" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:1rem;">✕</button>
+            </div>
+          </div>
         </div>
         <button class="form-submit" id="post-job-btn" onclick="submitJob()">Post Job →</button>
       </div>
@@ -597,6 +610,9 @@ async function init() {
   document.getElementById('sb-av').style.background = randColor(user.full_name);
   document.getElementById('sb-name').textContent = user.full_name;
   document.getElementById('sb-role').textContent = user.role;
+
+  // Redirect admin to admin panel
+  if (user.role === 'admin') { window.location.href = 'admin.html'; return; }
 
   // Show correct nav
   document.getElementById('nav-' + user.role).style.display = 'flex';
@@ -1222,9 +1238,19 @@ async function openChat(userId, userName) {
       <div style="font-weight:700;font-size:0.9rem;">${esc(userName)}</div>
     </div>
     <div class="msg-bubbles" id="bubbles"><div class="loading"><div class="spinner"></div></div></div>
-    <div class="msg-input-row">
-      <input class="msg-input" id="msg-text" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
-      <button class="msg-send-btn" onclick="sendMsg()">Send</button>
+    <div class="msg-input-row" style="flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input class="msg-input" id="msg-text" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()" style="flex:1;">
+        <label style="background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rsm);padding:0.6rem 0.8rem;cursor:pointer;font-size:0.82rem;color:var(--text2);white-space:nowrap;" title="Attach file">
+          📎
+          <input type="file" id="msg-file" style="display:none;" onchange="handleMsgFile(this)" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+        </label>
+        <button class="msg-send-btn" onclick="sendMsg()">Send</button>
+      </div>
+      <div id="msg-file-preview" style="display:none;font-size:0.78rem;color:var(--em700);background:var(--em50);padding:6px 10px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+        <span id="msg-file-name"></span>
+        <button onclick="clearMsgFile()" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:0.9rem;">✕</button>
+      </div>
     </div>`;
 
   try {
@@ -1268,6 +1294,170 @@ function closeOverlayBg(e, id) { if(e.target===document.getElementById(id)) clos
 document.addEventListener('keydown', e => {
   if(e.key==='Escape') { closeOverlay('applyOverlay'); closeOverlay('appsOverlay'); }
 });
+
+// ── FILE UPLOAD HELPERS ───────────────────────────────────
+let jobFileData = null;
+let msgFileData = null;
+
+function handleJobFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    jobFileData = { base64: e.target.result.split(',')[1], name: file.name, size: file.size };
+    document.getElementById('file-name-display').textContent = '📄 ' + file.name;
+    document.getElementById('file-preview').style.display = 'flex';
+    document.getElementById('upload-zone').style.borderColor = 'var(--em)';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleFileDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').style.borderColor = 'var(--border)';
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  const input = document.getElementById('job-file-input');
+  const dt = new DataTransfer();
+  dt.items.add(file);
+  input.files = dt.files;
+  handleJobFile(input);
+}
+
+function clearJobFile() {
+  jobFileData = null;
+  document.getElementById('job-file-input').value = '';
+  document.getElementById('file-preview').style.display = 'none';
+  document.getElementById('upload-zone').style.borderColor = 'var(--border)';
+}
+
+function handleMsgFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    msgFileData = { base64: e.target.result.split(',')[1], name: file.name };
+    document.getElementById('msg-file-name').textContent = '📎 ' + file.name;
+    document.getElementById('msg-file-preview').style.display = 'flex';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearMsgFile() {
+  msgFileData = null;
+  document.getElementById('msg-file').value = '';
+  document.getElementById('msg-file-preview').style.display = 'none';
+}
+
+// Upload file to Cloudinary via API
+async function uploadFileToCloud(fileData, type) {
+  try {
+    const result = await api('/upload/file', {
+      method: 'POST',
+      body: JSON.stringify({ file: fileData.base64, filename: fileData.name, type })
+    });
+    return result.url;
+  } catch(e) {
+    console.log('Upload failed, sending without attachment:', e.message);
+    return null;
+  }
+}
+
+// ── OVERRIDE sendMsg to support files ─────────────────────
+const _origSendMsg = sendMsg;
+async function sendMsg() {
+  if (!currentChatUser) return;
+  const input = document.getElementById('msg-text');
+  let content = input.value.trim();
+  
+  if (!content && !msgFileData) return;
+  
+  // If there's a file, upload it first
+  if (msgFileData) {
+    const url = await uploadFileToCloud(msgFileData, 'messages');
+    if (url) {
+      content = content ? content + '
+📎 ' + url : '📎 ' + msgFileData.name + ': ' + url;
+    }
+    clearMsgFile();
+  }
+  
+  if (!content) return;
+  input.value = '';
+  
+  try {
+    await api('/messages/' + currentChatUser.id, { method:'POST', body: JSON.stringify({content}) });
+    // Refresh messages
+    const msgs = await api('/messages/' + currentChatUser.id);
+    const myId = getUser().id;
+    const bubbles = document.getElementById('bubbles');
+    if (bubbles) {
+      bubbles.innerHTML = msgs.map(m => {
+        const isFile = m.content.includes('📎') && m.content.includes('http');
+        const parts = m.content.split('\n');
+        const html = parts.map(p => {
+          if (p.startsWith('📎') && p.includes('http')) {
+            const url = p.split(': ').pop();
+            const name = p.split(': ')[0].replace('📎 ','');
+            return '<a href="'+url+'" target="_blank" style="color:'+(m.sender_id===myId?'#a7f3d0':'var(--em)')+';">📎 '+name+'</a>';
+          }
+          return p;
+        }).join('<br>');
+        return '<div class="bubble '+(m.sender_id===myId?'sent':'recv')+'">'+html+'<div class="bubble-time">'+timeAgo(m.created_at)+'</div></div>';
+      }).join('');
+      bubbles.scrollTop = bubbles.scrollHeight;
+    }
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+// ── OVERRIDE submitJob to support file uploads ─────────────
+const _origSubmitJob = submitJob;
+async function submitJob() {
+  const errEl = document.getElementById('job-error');
+  const btn = document.getElementById('post-job-btn');
+  errEl.style.display='none';
+  const title = document.getElementById('job-title').value.trim();
+  const desc  = document.getElementById('job-desc').value.trim();
+  const btype = document.getElementById('job-budget-type').value;
+  if (!title) { errEl.textContent='Job title is required.'; errEl.style.display='block'; return; }
+  if (!desc)  { errEl.textContent='Job description is required.'; errEl.style.display='block'; return; }
+  btn.disabled=true; btn.textContent='Posting...';
+  
+  try {
+    // Upload file if attached
+    let fileUrl = null;
+    if (jobFileData) {
+      btn.textContent = 'Uploading document...';
+      fileUrl = await uploadFileToCloud(jobFileData, 'jobs');
+    }
+    
+    // Add file URL to description if uploaded
+    const fullDesc = fileUrl 
+      ? desc + '
+
+📎 Attached document: ' + fileUrl 
+      : desc;
+    
+    await api('/jobs', { method:'POST', body: JSON.stringify({
+      title,
+      description: fullDesc,
+      budget_type: btype,
+      budget_min: document.getElementById('job-budget-min').value || null,
+      budget_max: document.getElementById('job-budget-max').value || null,
+      deadline: document.getElementById('job-deadline').value || null,
+      skills_required: jobSkills
+    })});
+    
+    toast('Job posted successfully! 🎉');
+    ['job-title','job-desc','job-budget-min','job-budget-max','job-deadline'].forEach(id=>{ const e=document.getElementById(id); if(e)e.value=''; });
+    jobSkills=[]; renderJobSkills(); clearJobFile();
+    setTimeout(() => showPage('my-jobs'), 1000);
+  } catch(e) {
+    errEl.textContent = e.message; errEl.style.display='block';
+  } finally {
+    btn.disabled=false; btn.textContent='Post Job →';
+  }
+}
 
 // ── BOOT ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', init);
