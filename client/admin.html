@@ -179,7 +179,7 @@ tr:hover td{background:var(--s50);}
 </div>
 
 <script>
-const API='http://localhost:5000/api';
+const API='https://taskfinity-production.up.railway.app/api';
 const gTok=()=>localStorage.getItem('tf_token');
 const gUser=()=>JSON.parse(localStorage.getItem('tf_user')||'null');
 const clr=()=>{localStorage.removeItem('tf_token');localStorage.removeItem('tf_user');};

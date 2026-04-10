@@ -1,7 +1,7 @@
 {
   "name": "taskfinity-server",
-  "version": "3.1.0",
-  "description": "Taskfinity backend API",
+  "version": "3.0.0",
+  "description": "Taskfinity backend API — payments, email, auth, security",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -12,7 +12,6 @@
     "@sendgrid/mail": "^8.1.0",
     "axios": "^1.6.2",
     "bcryptjs": "^2.4.3",
-    "cloudinary": "^1.41.3",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",

@@ -605,20 +605,35 @@ async function init() {
   const token = getToken();
   if (!user || !token) { window.location.href = 'taskfinity.html'; return; }
 
+  // Verify token is still valid by calling /auth/me
+  let freshUser = user;
+  try {
+    const me = await api('/auth/me');
+    // Update stored user with fresh data
+    freshUser = { ...user, ...me };
+    localStorage.setItem('tf_user', JSON.stringify(freshUser));
+  } catch(e) {
+    // Token expired or invalid — redirect to login
+    clearSession();
+    window.location.href = 'taskfinity.html';
+    return;
+  }
+
   // Set sidebar user info
-  document.getElementById('sb-av').textContent = initials(user.full_name);
-  document.getElementById('sb-av').style.background = randColor(user.full_name);
-  document.getElementById('sb-name').textContent = user.full_name;
-  document.getElementById('sb-role').textContent = user.role;
+  document.getElementById('sb-av').textContent = initials(freshUser.full_name);
+  document.getElementById('sb-av').style.background = randColor(freshUser.full_name);
+  document.getElementById('sb-name').textContent = freshUser.full_name;
+  document.getElementById('sb-role').textContent = freshUser.role;
 
   // Redirect admin to admin panel
-  if (user.role === 'admin') { window.location.href = 'admin.html'; return; }
+  if (freshUser.role === 'admin') { window.location.href = 'admin.html'; return; }
 
-  // Show correct nav
-  document.getElementById('nav-' + user.role).style.display = 'flex';
+  // Show correct nav — freelancer or client only
+  const navEl = document.getElementById('nav-' + freshUser.role);
+  if (navEl) navEl.style.display = 'flex';
 
   // Load overview
-  loadOverview(user);
+  loadOverview(freshUser);
 
   // Load unread count
   try {
@@ -722,7 +737,7 @@ async function loadOverview(user) {
         `}
       `;
     } catch(e) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div><div style="margin-top:1rem;"><button class="btn btn-em" onclick="init()">Retry</button> <button class="btn btn-ghost" onclick="handleLogout()">Log Out & Try Again</button></div></div>`;
     }
 
   } else if (user.role === 'client') {
@@ -796,7 +811,7 @@ async function loadOverview(user) {
         `}
       `;
     } catch(e) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div><div style="margin-top:1rem;"><button class="btn btn-em" onclick="init()">Retry</button> <button class="btn btn-ghost" onclick="handleLogout()">Log Out & Try Again</button></div></div>`;
     }
   }
 }
