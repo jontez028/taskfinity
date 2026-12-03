@@ -8,6 +8,7 @@ const { sanitizeBody } = require('./middleware/sanitize');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Stripe webhook needs raw body BEFORE json parser
 app.use('/api/payments/stripe/webhook', express.raw({ type: 'application/json' }));
