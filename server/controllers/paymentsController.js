@@ -1,8 +1,12 @@
 const pool = require('../config/db');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const paypal = require('@paypal/checkout-server-sdk');
 const axios = require('axios');
 require('dotenv').config();
+
+function getStripe() {
+  if (!process.env.STRIPE_SECRET_KEY) return null;
+  return require('stripe')(process.env.STRIPE_SECRET_KEY);
+}
 
 // ─── PAYPAL CLIENT SETUP ───────────────────────────────────
 function getPayPalClient() {
@@ -31,6 +35,11 @@ async function getMpesaToken() {
 // ═══════════════════════════════════════════════════════════
 exports.stripeCreateIntent = async (req, res, next) => {
   const { contract_id, amount } = req.body;
+
+  const stripe = getStripe();
+  if (!stripe) {
+    return res.status(503).json({ error: 'Stripe payments are not configured.' });
+  }
 
   if (!contract_id || !amount) {
     return res.status(400).json({ error: 'contract_id and amount are required.' });
@@ -88,6 +97,11 @@ exports.stripeCreateIntent = async (req, res, next) => {
 // POST /api/payments/stripe/webhook
 // ═══════════════════════════════════════════════════════════
 exports.stripeWebhook = async (req, res) => {
+  const stripe = getStripe();
+  if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) {
+    return res.status(503).json({ error: 'Stripe webhooks are not configured.' });
+  }
+
   const sig = req.headers['stripe-signature'];
   let event;
 
