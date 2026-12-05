@@ -8,11 +8,16 @@ require('dotenv').config();
 exports.requestReset = async (req, res, next) => {
   const { email } = req.body;
   try {
+    if (!emailService.isPasswordResetConfigured()) {
+      return res.status(503).json({ error: 'Password reset email is temporarily unavailable.' });
+    }
+
     const result = await pool.query('SELECT id, full_name, email FROM users WHERE email = $1', [email.toLowerCase()]);
     
     // Always respond success — never reveal if email exists (security)
+    const responseMessage = 'If that email exists, a reset link will be sent.';
     if (result.rows.length === 0) {
-      return res.json({ message: 'If that email exists, a reset link has been sent.' });
+      return res.json({ message: responseMessage });
     }
 
     const user = result.rows[0];
@@ -32,8 +37,12 @@ exports.requestReset = async (req, res, next) => {
     // Send reset email
     await emailService.sendPasswordResetEmail(user, token);
 
-    res.json({ message: 'If that email exists, a reset link has been sent.' });
+    res.json({ message: responseMessage });
+
   } catch (err) {
+    if (err.code === 'EMAIL_DELIVERY_FAILED') {
+      return res.json({ message: 'If that email exists, a reset link will be sent.' });
+    }
     next(err);
   }
 };

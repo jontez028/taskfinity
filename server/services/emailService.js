@@ -6,6 +6,8 @@ sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@taskfinity.com';
 const FROM_NAME  = 'Taskfinity';
 
+exports.isPasswordResetConfigured = () => Boolean(process.env.SENDGRID_API_KEY && process.env.CLIENT_URL);
+
 // ─── BASE TEMPLATE ─────────────────────────────────────────
 function baseTemplate(content) {
   return `
@@ -47,8 +49,13 @@ function baseTemplate(content) {
 }
 
 // ─── SEND HELPER ───────────────────────────────────────────
-async function sendEmail(to, subject, htmlContent) {
+async function sendEmail(to, subject, htmlContent, { required = false } = {}) {
   if (!process.env.SENDGRID_API_KEY) {
+    if (required) {
+      const error = new Error('Email delivery is not configured on the server.');
+      error.status = 503;
+      throw error;
+    }
     console.log(`📧 [DEV] Email skipped (no SENDGRID_API_KEY): ${subject} → ${to}`);
     return;
   }
@@ -62,6 +69,12 @@ async function sendEmail(to, subject, htmlContent) {
     console.log(`✅ Email sent: ${subject} → ${to}`);
   } catch (err) {
     console.error(`❌ Email failed: ${err.message}`);
+    if (required) {
+      const error = new Error('The email service could not send the reset link. Please try again later.');
+      error.status = 502;
+      error.code = 'EMAIL_DELIVERY_FAILED';
+      throw error;
+    }
   }
 }
 
@@ -239,27 +252,6 @@ exports.sendEscrowFundedEmail = async (freelancer, client, amount, jobTitle) => 
   await sendEmail(freelancer.email, `Escrow funded for "${jobTitle}" — start working!`, baseTemplate(content));
 };
 
-// 8. Password reset email
-exports.sendPasswordResetEmail = async (user, resetToken) => {
-  const resetUrl = `${process.env.CLIENT_URL}/reset-password.html?token=${resetToken}`;
-  const content = `
-    <div class="title">Reset your password</div>
-    <p class="text">
-      We received a request to reset the password for your Taskfinity account.
-      Click the button below to choose a new password.
-    </p>
-    <a href="${resetUrl}" class="btn">Reset My Password →</a>
-    <div class="card">
-      <div class="card-label">This link expires in</div>
-      <div class="card-value">1 hour</div>
-    </div>
-    <p class="text" style="font-size:0.85rem;color:#6b87a3;">
-      If you didn't request a password reset, you can safely ignore this email.
-      Your password will not be changed.
-    </p>`;
-  await sendEmail(user.email, 'Reset your Taskfinity password', baseTemplate(content));
-};
-
 // 9. Password changed confirmation
 exports.sendPasswordChangedEmail = async (user) => {
   const content = `
@@ -296,5 +288,5 @@ exports.sendPasswordResetEmail = async (user, token) => {
       <div class="card-label">Or copy this link</div>
       <div style="font-size:0.78rem;color:#3a5270;">${resetUrl}</div>
     </div>`;
-  await sendEmail(user.email, 'Reset your Taskfinity password', baseTemplate(content));
+  await sendEmail(user.email, 'Reset your Taskfinity password', baseTemplate(content), { required: true });
 };
