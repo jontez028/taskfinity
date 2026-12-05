@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111827">
 <title>Taskfinity — The Global Freelance Platform</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +51,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:66px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
-.logo{font-family:var(--font);font-size:1.35rem;font-weight:800;color:var(--slate-900);letter-spacing:-0.5px;text-decoration:none;}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--font);font-size:1.35rem;font-weight:800;color:var(--slate-900);letter-spacing:-0.5px;text-decoration:none;}
+.logo img{width:34px;height:34px;display:block;}
 .logo span{color:var(--em);}
 .nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
 .nav-links a{color:var(--text2);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.18s;}
@@ -228,7 +230,7 @@ section{padding:6rem 2rem;}
 .ai-ta:focus{outline:none;border-color:var(--em);}
 .ai-btn{margin-top:10px;background:var(--slate-900);color:#fff;border:none;padding:10px 20px;border-radius:var(--radius-sm);font-family:var(--font);font-weight:700;font-size:0.88rem;cursor:pointer;transition:all 0.18s;width:100%;}
 .ai-btn:hover{background:var(--em);}
-.ai-out{margin-top:1rem;background:#fff;border:1.5px solid var(--em-100);border-radius:var(--radius-sm);padding:1rem;font-size:0.83rem;color:var(--text2);line-height:1.7;display:none;}
+.ai-out{margin-top:1rem;background:#fff;border:1.5px solid var(--em-100);border-radius:var(--radius-sm);padding:1rem;font-size:0.83rem;color:var(--text2);line-height:1.7;display:none;white-space:pre-wrap;}
 .ai-out.show{display:block;}
 
 /* PRICING */
@@ -270,7 +272,7 @@ section{padding:6rem 2rem;}
 /* FOOTER */
 footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);padding:4.5rem 2rem 2rem;}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto;}
-.f-brand .logo{font-size:1.25rem;display:block;margin-bottom:1rem;text-decoration:none;font-weight:800;color:#fff;}
+.f-brand .logo{font-size:1.25rem;display:inline-flex;margin-bottom:1rem;text-decoration:none;font-weight:800;color:#fff;}
 .f-brand .logo span{color:var(--em-400);}
 .f-desc{font-size:0.85rem;color:var(--slate-400);line-height:1.72;max-width:260px;}
 .f-col h4{font-weight:700;font-size:0.85rem;color:#fff;margin-bottom:1rem;}
@@ -335,12 +337,11 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a class="logo" href="#">Task<span>finity</span></a>
+    <a class="logo" href="taskfinity.html"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></a>
     <ul class="nav-links">
       <li><a href="#freelancers">Browse Talent</a></li>
       <li><a href="#jobs">Find Jobs</a></li>
       <li><a href="#how">How It Works</a></li>
-      <li><a href="#pricing">Pricing</a></li>
       <li><a href="#stories">Platform Standards</a></li>
     </ul>
     <div class="nav-btns">
@@ -355,43 +356,32 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="container">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow fu"><span class="hero-eyebrow-dot"></span>Trusted by 4,800+ professionals worldwide</div>
+        <div class="hero-eyebrow fu"><span class="hero-eyebrow-dot"></span>A workspace for independent work</div>
         <h1 class="hero-title fu d1">Where great work<br>meets <span class="accent">global talent.</span></h1>
-        <p class="hero-desc fu d2">Taskfinity connects businesses with skilled freelancers from every corner of the world. Secure payments, verified talent, real results — for everyone.</p>
+        <p class="hero-desc fu d2">Taskfinity brings clients and independent professionals together to discuss projects, agree on terms, and manage work in one place.</p>
         <div class="hero-ctas fu d3">
           <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Hire Talent Now</button>
           <button class="btn btn-outline btn-lg" onclick="openModal('signup')">Start Earning →</button>
         </div>
         <div class="hero-stats fu d3">
-          <div><div class="stat-num">4,800+</div><div class="stat-label">Freelancers</div></div>
-          <div><div class="stat-num">120+</div><div class="stat-label">Countries</div></div>
-          <div><div class="stat-num">$4.2M</div><div class="stat-label">Total Paid Out</div></div>
-          <div><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+          <div><div class="stat-num">For clients</div><div class="stat-label">Post projects and review proposals</div></div>
+          <div><div class="stat-num">For freelancers</div><div class="stat-label">Showcase your skills and find work</div></div>
         </div>
       </div>
       <div class="hero-visual fu d2">
         <div style="position:relative;padding:20px;">
-          <div class="fc fc-top"><span class="fc-dot"></span>Amara K. just got hired</div>
           <div class="hv-card">
             <div class="hv-header">
-              <div class="hv-avatar" style="background:linear-gradient(135deg,#16a378,#0e7a5a);border-radius:12px;">TN</div>
               <div>
-                <div class="hv-name">Taiwo Nwosu</div>
-                <div class="hv-role">Full-Stack Developer · Lagos, NG</div>
+                <div class="hv-name">A clearer way to work</div>
+                <div class="hv-role">From project scope to delivery</div>
               </div>
-              <div class="hv-badge">✓ Verified</div>
+              <div class="hv-badge">Taskfinity</div>
             </div>
             <div class="hv-skills">
-              <span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">AWS</span><span class="skill-pill">TypeScript</span>
+              <span class="skill-pill">Agree on the scope</span><span class="skill-pill">Discuss milestones</span><span class="skill-pill">Share progress</span>
             </div>
-            <div class="hv-bottom">
-              <div><div class="hv-rate">$28 <span>/ hr</span></div></div>
-              <div style="text-align:right"><div class="hv-stars">★★★★★ <span class="hv-rc">(142)</span></div><div style="font-size:0.74rem;color:var(--text3);margin-top:2px;">Top Rated</div></div>
-            </div>
-          </div>
-          <div class="fc fc-bot">
-            <div class="fc-big">$1,840</div>
-            <div class="fc-sm">Earned this month</div>
+            <div class="hv-role">Keep project conversations and updates together.</div>
           </div>
         </div>
       </div>
@@ -402,13 +392,12 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- TRUST BAR -->
 <div class="trust-bar">
   <div class="trust-bar-inner">
-    <span class="trust-bar-label">Built for professional work</span>
+    <span class="trust-bar-label">Tools for your workflow</span>
     <div class="trust-logos">
-      <span class="trust-logo">SECURE ESCROW</span>
-      <span class="trust-logo">VERIFIED PROFILES</span>
-      <span class="trust-logo">GLOBAL TALENT</span>
-      <span class="trust-logo">CLEAR MILESTONES</span>
-      <span class="trust-logo">PROTECTED PAYMENTS</span>
+      <span class="trust-logo">PROJECT MILESTONES</span>
+      <span class="trust-logo">DIRECT MESSAGING</span>
+      <span class="trust-logo">SKILL PROFILES</span>
+      <span class="trust-logo">PAYMENT TRACKING</span>
     </div>
   </div>
 </div>
@@ -420,14 +409,14 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
     <h2 class="section-title">Every skill. Every timezone.</h2>
     <p class="section-sub">From creative to technical — find the right expertise for your project, wherever you are in the world.</p>
     <div class="cats-grid">
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Design')"><span class="cat-icon"><svg class="icon"><use href="#i-palette"/></svg></span><div class="cat-name">Design & Creative</div><div class="cat-count">820 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Development')"><span class="cat-icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cat-name">Web Development</div><div class="cat-count">1,240 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Writing')"><span class="cat-icon"><svg class="icon"><use href="#i-pen"/></svg></span><div class="cat-name">Writing & Content</div><div class="cat-count">640 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Marketing')"><span class="cat-icon"><svg class="icon"><use href="#i-chart"/></svg></span><div class="cat-name">Digital Marketing</div><div class="cat-count">430 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Video')"><span class="cat-icon"><svg class="icon"><use href="#i-video"/></svg></span><div class="cat-name">Video & Animation</div><div class="cat-count">310 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Data')"><span class="cat-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div class="cat-name">Data & Analytics</div><div class="cat-count">290 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Mobile')"><span class="cat-icon"><svg class="icon"><use href="#i-mobile"/></svg></span><div class="cat-name">Mobile Apps</div><div class="cat-count">380 freelancers</div></a>
-      <a class="cat-card" href="#freelancers" onclick="filterCat('Finance')"><span class="cat-icon"><svg class="icon"><use href="#i-briefcase"/></svg></span><div class="cat-name">Business & Finance</div><div class="cat-count">210 freelancers</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Design')"><span class="cat-icon"><svg class="icon"><use href="#i-palette"/></svg></span><div class="cat-name">Design & Creative</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Development')"><span class="cat-icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cat-name">Web Development</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Writing')"><span class="cat-icon"><svg class="icon"><use href="#i-pen"/></svg></span><div class="cat-name">Writing & Content</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Marketing')"><span class="cat-icon"><svg class="icon"><use href="#i-chart"/></svg></span><div class="cat-name">Digital Marketing</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Video')"><span class="cat-icon"><svg class="icon"><use href="#i-video"/></svg></span><div class="cat-name">Video & Animation</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Data')"><span class="cat-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div class="cat-name">Data & Analytics</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Mobile')"><span class="cat-icon"><svg class="icon"><use href="#i-mobile"/></svg></span><div class="cat-name">Mobile Apps</div></a>
+      <a class="cat-card" href="#freelancers" onclick="filterCat('Finance')"><span class="cat-icon"><svg class="icon"><use href="#i-briefcase"/></svg></span><div class="cat-name">Business & Finance</div></a>
     </div>
   </div>
 </section>
@@ -436,8 +425,8 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <section id="freelancers" style="background:var(--bg);">
   <div class="container">
     <div class="freelancers-header">
-      <div><div class="section-label">Top talent</div><h2 class="section-title">Featured Freelancers</h2></div>
-      <button class="btn btn-outline" onclick="openModal('signup')">Browse All 4,800+ →</button>
+      <div><div class="section-label">Explore the community</div><h2 class="section-title">Freelancers</h2></div>
+      <button class="btn btn-outline" onclick="openModal('signup')">Create an account to connect →</button>
     </div>
     <div class="filter-row">
       <button class="filter-btn active" onclick="setFilter(this,'All')">All Skills</button>
@@ -447,75 +436,7 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
       <button class="filter-btn" onclick="setFilter(this,'Marketing')">Marketing</button>
       <button class="filter-btn" onclick="setFilter(this,'Video')">Video</button>
     </div>
-    <div class="freelancers-grid" id="fGrid">
-
-      <div class="f-card" data-cat="Development">
-        <div class="f-top">
-          <div class="f-av" style="background:linear-gradient(135deg,#16a378,#0e5a42)">TN</div>
-          <div class="f-info"><div class="f-name">Taiwo Nwosu<span class="badge-v">Verified</span></div><div class="f-title">Full-Stack Developer</div><div class="f-loc">Lagos, Nigeria</div></div>
-          <div class="f-rating">★ 4.9</div>
-        </div>
-        <div class="f-bio">5 years building scalable web apps. Specialist in React, Node.js and AWS cloud infrastructure.</div>
-        <div class="f-tags"><span class="f-tag">React</span><span class="f-tag">Node.js</span><span class="f-tag">AWS</span><span class="f-tag">TypeScript</span></div>
-        <div class="f-foot"><div class="f-rate">$28 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
-      </div>
-
-      <div class="f-card" data-cat="Design">
-        <div class="f-top">
-          <div class="f-av" style="background:linear-gradient(135deg,#c8922a,#8a5f10)">AK</div>
-          <div class="f-info"><div class="f-name">Amara Kamara<span class="badge-v">Verified</span></div><div class="f-title">Brand & UI/UX Designer</div><div class="f-loc">Accra, Ghana</div></div>
-          <div class="f-rating">★ 5.0</div>
-        </div>
-        <div class="f-bio">Award-winning designer with 7 years in brand identity, UI/UX, and motion graphics for global clients.</div>
-        <div class="f-tags"><span class="f-tag">Figma</span><span class="f-tag">Branding</span><span class="f-tag">UI/UX</span><span class="f-tag">Motion</span></div>
-        <div class="f-foot"><div class="f-rate">$35 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
-      </div>
-
-      <div class="f-card" data-cat="Writing">
-        <div class="f-top">
-          <div class="f-av" style="background:linear-gradient(135deg,#5b7af0,#2d4cc2)">ZM</div>
-          <div class="f-info"><div class="f-name">Zara Mwangi<span class="badge-v">Verified</span></div><div class="f-title">Content Writer & Strategist</div><div class="f-loc">Nairobi, Kenya</div></div>
-          <div class="f-rating">★ 4.8</div>
-        </div>
-        <div class="f-bio">SEO-focused writer with 4 years crafting high-converting content for SaaS, fintech, and health brands.</div>
-        <div class="f-tags"><span class="f-tag">SEO Writing</span><span class="f-tag">SaaS</span><span class="f-tag">Copywriting</span></div>
-        <div class="f-foot"><div class="f-rate">$18 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
-      </div>
-
-      <div class="f-card" data-cat="Marketing">
-        <div class="f-top">
-          <div class="f-av" style="background:linear-gradient(135deg,#e04f4f,#9c2020)">SR</div>
-          <div class="f-info"><div class="f-name">Sofia Reyes</div><div class="f-title">Digital Marketing Manager</div><div class="f-loc">Mexico City, Mexico</div></div>
-          <div class="f-rating">★ 4.7</div>
-        </div>
-        <div class="f-bio">Growth marketer running paid ads across Facebook, Google and TikTok. Helped 20+ brands scale 3× in 12 months.</div>
-        <div class="f-tags"><span class="f-tag">Paid Ads</span><span class="f-tag">Growth</span><span class="f-tag">Analytics</span></div>
-        <div class="f-foot"><div class="f-rate">$22 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
-      </div>
-
-      <div class="f-card" data-cat="Development">
-        <div class="f-top">
-          <div class="f-av" style="background:linear-gradient(135deg,#1ab8c4,#0d7a85)">FO</div>
-          <div class="f-info"><div class="f-name">Fatima Ouédraogo<span class="badge-v">Verified</span></div><div class="f-title">Mobile App Developer</div><div class="f-loc">Ouagadougou, Burkina Faso</div></div>
-          <div class="f-rating">★ 4.9</div>
-        </div>
-        <div class="f-bio">Flutter & React Native developer. 30+ apps shipped to the App Store and Google Play for clients worldwide.</div>
-        <div class="f-tags"><span class="f-tag">Flutter</span><span class="f-tag">React Native</span><span class="f-tag">Firebase</span></div>
-        <div class="f-foot"><div class="f-rate">$30 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
-      </div>
-
-      <div class="f-card" data-cat="Video">
-        <div class="f-top">
-          <div class="f-av" style="background:linear-gradient(135deg,#b060e0,#6e1fa8)">LV</div>
-          <div class="f-info"><div class="f-name">Lena Vogel</div><div class="f-title">Video Editor & Animator</div><div class="f-loc">Berlin, Germany</div></div>
-          <div class="f-rating">★ 4.8</div>
-        </div>
-        <div class="f-bio">Creative video editor and 2D/3D animator. Clients include agencies in London, Dubai and Singapore.</div>
-        <div class="f-tags"><span class="f-tag">Premiere Pro</span><span class="f-tag">After Effects</span><span class="f-tag">3D</span></div>
-        <div class="f-foot"><div class="f-rate">$25 <span>/ hr</span></div><button class="f-hire" onclick="openModal('signup')">Hire Me</button></div>
-      </div>
-
-    </div>
+    <div class="freelancers-grid" id="fGrid"><p class="section-sub">Freelancer listings will appear here when members join the platform.</p></div>
   </div>
 </section>
 
@@ -532,14 +453,14 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
     <div id="stepsC" class="how-steps">
       <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon"><svg class="icon"><use href="#i-search"/></svg></span><div class="how-stitle">Post a job or browse</div><div class="how-desc">Describe your project and budget — or search our talent pool filtered by skill, price, location and rating.</div></div>
       <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon"><svg class="icon"><use href="#i-users"/></svg></span><div class="how-stitle">Review & hire</div><div class="how-desc">Review proposals and portfolios. Chat directly with candidates, then hire with a single click.</div></div>
-      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="how-stitle">Secure escrow payment</div><div class="how-desc">Deposit funds into escrow. Your money is fully protected — released only when you approve the work.</div></div>
+      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="how-stitle">Fund the project</div><div class="how-desc">Use a supported payment method to fund the contract before work begins.</div></div>
       <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-check"/></svg></span><div class="how-stitle">Approve & review</div><div class="how-desc">Review deliverables, approve the milestone, and leave a review. Simple repeatable for ongoing work.</div></div>
     </div>
     <div id="stepsF" class="how-steps" style="display:none">
       <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon"><svg class="icon"><use href="#i-users"/></svg></span><div class="how-stitle">Build your profile</div><div class="how-desc">Create a profile showcasing your skills, portfolio and rates. Our tools help you optimize it for visibility.</div></div>
       <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon"><svg class="icon"><use href="#i-briefcase"/></svg></span><div class="how-stitle">Apply to jobs</div><div class="how-desc">Browse listings and send proposals that communicate your experience and approach clearly.</div></div>
       <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-chat"/></svg></span><div class="how-stitle">Discuss & agree</div><div class="how-desc">Chat with clients, clarify scope, set milestones and agree on terms before you start.</div></div>
-      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><div class="how-stitle">Deliver & get paid</div><div class="how-desc">Submit work, get approval, and receive payment via MPESA, PayPal, or bank transfer — fast and secure.</div></div>
+      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><div class="how-stitle">Deliver & track payment</div><div class="how-desc">Submit your work for review. After approval, Taskfinity updates the contract and your earnings balance.</div></div>
     </div>
   </div>
 </section>
@@ -551,12 +472,7 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
       <div><div class="section-label">Open roles</div><h2 class="section-title">Latest Job Listings</h2></div>
       <button class="btn btn-slate" onclick="openModal('signup')">Post a Job →</button>
     </div>
-    <div class="jobs-grid" id="jobsGrid">
-      <div class="job-card"><div><div class="job-title">React Developer for E-commerce Platform</div><div class="job-meta"><span class="jm">TechCorp USA</span><span class="jm">Remote</span><span class="jm">2h ago</span><span class="badge-active">Active</span></div><div class="job-tags"><span class="j-tag">React</span><span class="j-tag">Redux</span><span class="j-tag">REST API</span><span class="j-tag">TypeScript</span></div></div><div class="job-right"><div class="job-budget">$800–$1,500</div><div class="job-type">Fixed price</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
-      <div class="job-card"><div><div class="job-title">Brand Identity Design for Fintech Startup</div><div class="job-meta"><span class="jm">Zenvest Ltd</span><span class="jm">Remote</span><span class="jm">5h ago</span><span class="badge-active">Active</span></div><div class="job-tags"><span class="j-tag">Branding</span><span class="j-tag">Logo Design</span><span class="j-tag">Figma</span></div></div><div class="job-right"><div class="job-budget">$400–$700</div><div class="job-type">Fixed price</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
-      <div class="job-card"><div><div class="job-title">Long-term Content Writer — SaaS Blog (10 articles/month)</div><div class="job-meta"><span class="jm">GrowthLabs</span><span class="jm">Remote</span><span class="jm">1d ago</span><span class="badge-ongoing">Ongoing</span></div><div class="job-tags"><span class="j-tag">SEO</span><span class="j-tag">SaaS</span><span class="j-tag">B2B Writing</span></div></div><div class="job-right"><div class="job-budget">$25/hr</div><div class="job-type">Hourly</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
-      <div class="job-card"><div><div class="job-title">Flutter Mobile App Developer — Health & Fitness App</div><div class="job-meta"><span class="jm">FitNation</span><span class="jm">Remote</span><span class="jm">2d ago</span><span class="badge-active">Active</span></div><div class="job-tags"><span class="j-tag">Flutter</span><span class="j-tag">Firebase</span><span class="j-tag">iOS</span><span class="j-tag">Android</span></div></div><div class="job-right"><div class="job-budget">$2,000–$4,000</div><div class="job-type">Fixed price</div><button class="job-apply" onclick="openModal('signup')">Apply Now</button></div></div>
-    </div>
+    <div class="jobs-grid" id="jobsGrid"><p class="section-sub">Job listings will appear here when clients post projects.</p></div>
   </div>
 </section>
 
@@ -565,26 +481,23 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="container">
     <div class="trust-grid">
       <div>
-        <div class="section-label">Safe & secure</div>
-        <h2 class="section-title">Built on trust.<br>Protected by escrow.</h2>
-        <p class="section-sub">Every transaction on Taskfinity is backed by our escrow system — so clients only pay for approved results, and freelancers always get paid on time.</p>
+        <div class="section-label">Payments &amp; contracts</div>
+        <h2 class="section-title">Clear terms.<br>Track every project.</h2>
+        <p class="section-sub">Fund a contract using a supported payment provider, review submitted work, and track payment status as the project progresses.</p>
         <div class="trust-feats">
-          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-lock"/></svg></div><div><div class="t-title">Escrow Protection</div><div class="t-desc">Funds are held securely until you approve the work. Zero financial risk for both sides.</div></div></div>
+          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-lock"/></svg></div><div><div class="t-title">Payment tracking</div><div class="t-desc">Payment records are associated with a contract and updated as the work is approved.</div></div></div>
           <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-check"/></svg></div><div><div class="t-title">Verified Profiles</div><div class="t-desc">Freelancer identity and profile information can be verified before engagement.</div></div></div>
           <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-star"/></svg></div><div><div class="t-title">Ratings & Reviews</div><div class="t-desc">A transparent review system helps you make informed hiring decisions.</div></div></div>
-          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-shield"/></svg></div><div><div class="t-title">Dispute Resolution</div><div class="t-desc">A dedicated process helps resolve project disputes clearly and fairly.</div></div></div>
         </div>
       </div>
       <div>
         <div class="escrow-box">
-          <div class="escrow-title">How Escrow Works</div>
-          <div class="e-step"><div class="e-num">1</div><div><div class="e-title">Client deposits funds</div><div class="e-desc">Money is held securely in Taskfinity escrow — not yet sent to the freelancer</div></div></div>
-          <div class="e-step"><div class="e-num">2</div><div><div class="e-title">Work begins</div><div class="e-desc">Freelancer starts work, knowing payment is guaranteed and protected</div></div></div>
+          <div class="escrow-title">How project payments work</div>
+          <div class="e-step"><div class="e-num">1</div><div><div class="e-title">Client funds the contract</div><div class="e-desc">Payment is processed through a supported provider and recorded against the contract</div></div></div>
+          <div class="e-step"><div class="e-num">2</div><div><div class="e-title">Work begins</div><div class="e-desc">The freelancer works to the agreed scope and milestones</div></div></div>
           <div class="e-step"><div class="e-num">3</div><div><div class="e-title">Work delivered & reviewed</div><div class="e-desc">Client reviews deliverables and requests any needed revisions</div></div></div>
-          <div class="e-step"><div class="e-num">4</div><div><div class="e-title">Funds released to freelancer</div><div class="e-desc">On approval, payment is instantly released to the freelancer's chosen method</div></div></div>
-          <div class="pay-methods">
-            <div class="pm">MPESA</div><div class="pm">PayPal</div><div class="pm">Bank Transfer</div><div class="pm">Visa / Mastercard</div>
-          </div>
+          <div class="e-step"><div class="e-num">4</div><div><div class="e-title">Payment status is updated</div><div class="e-desc">After approval, Taskfinity records the payment as released and updates the freelancer's earnings balance</div></div></div>
+          <div class="pay-methods"><div class="pm">Payment options depend on provider availability</div></div>
         </div>
       </div>
     </div>
@@ -594,81 +507,22 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- AI FEATURES -->
 <section id="ai">
   <div class="container">
-    <div class="section-label">Your competitive edge</div>
-    <h2 class="section-title">AI-powered tools built for you</h2>
-    <p class="section-sub">Taskfinity isn't just a marketplace — it's your career co-pilot.</p>
+    <div class="section-label">Helpful tools</div>
+    <h2 class="section-title">Plan your next proposal</h2>
+    <p class="section-sub">Use a simple outline to organize your response. Add your own experience and project details before sending.</p>
     <div class="ai-grid">
       <div class="ai-feats">
-        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-pen"/></svg></div><div><div class="ai-ft">AI Proposal Generator <span style="background:var(--em-50);color:var(--em-700);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:6px;border:1px solid var(--em-100);">Live</span></div><div class="ai-fd">Turn a job description into a clear, tailored proposal that reflects your expertise and approach.</div></div></div>
-        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-chart"/></svg></div><div><div class="ai-ft">Profile Optimizer <span style="background:var(--em-50);color:var(--em-700);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:6px;border:1px solid var(--em-100);">Live</span></div><div class="ai-fd">Receive structured suggestions to improve profile positioning and present your experience professionally.</div></div></div>
-        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-target"/></svg></div><div><div class="ai-ft">Smart Job Matching<span class="soon-badge">Coming Soon</span></div><div class="ai-fd">Match opportunities to relevant skills and preferences for a more focused search.</div></div></div>
-        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-shield"/></svg></div><div><div class="ai-ft">Scam Detection<span class="soon-badge">Coming Soon</span></div><div class="ai-fd">Flag unusual job posts and behaviours before you begin an engagement.</div></div></div>
+        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-search"/></svg></div><div><div class="ai-ft">Understand the brief</div><div class="ai-fd">Identify the requested work, expected deliverables and any open questions.</div></div></div>
+        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-users"/></svg></div><div><div class="ai-ft">Add relevant experience</div><div class="ai-fd">Describe skills or examples that genuinely match the project.</div></div></div>
+        <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-check"/></svg></div><div><div class="ai-ft">Agree on next steps</div><div class="ai-fd">Outline your approach, availability and questions for the client.</div></div></div>
       </div>
       <div class="ai-demo-box">
-        <div class="ai-demo-label">Try it live</div>
-        <div class="ai-demo-title">AI Proposal Generator</div>
+        <div class="ai-demo-label">Proposal outline</div>
+        <div class="ai-demo-title">Start with the project brief</div>
         <label style="font-size:0.8rem;color:var(--text2);display:block;margin-bottom:6px;">Paste a job description below</label>
-        <textarea class="ai-ta" id="jobDesc" placeholder="e.g. Looking for a React developer to build a dashboard for our SaaS app. Must know TypeScript and REST APIs. 3-week timeline..."></textarea>
-        <button class="ai-btn" onclick="generateProposal()">Generate My Proposal</button>
+        <textarea class="ai-ta" id="jobDesc" placeholder="Paste the project description here..."></textarea>
+        <button class="ai-btn" onclick="generateProposal()">Create Proposal Outline</button>
         <div class="ai-out" id="aiOut"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="container">
-    <div class="pricing-wrap">
-      <div class="section-label">Transparent fees</div>
-      <h2 class="section-title">Simple, fair pricing</h2>
-      <p class="section-sub" style="margin:0.8rem auto 0;">We only earn when you earn. Start free — upgrade when you're ready to scale.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="p-card">
-        <div class="p-tier">Freelancer</div>
-        <div class="p-title">Basic</div>
-        <div class="p-desc">Get started and build your reputation</div>
-        <div class="p-price">Free</div>
-        <ul class="p-features">
-          <li><span class="p-check">✓</span>Public freelancer profile</li>
-          <li><span class="p-check">✓</span>Apply to up to 10 jobs/month</li>
-          <li><span class="p-check">✓</span>15% platform commission</li>
-          <li><span class="p-check">✓</span>Basic messaging</li>
-          <li><span class="p-check">✓</span>Standard support</li>
-        </ul>
-        <button class="btn btn-outline" style="width:100%" onclick="openModal('signup')">Start Free</button>
-      </div>
-      <div class="p-card featured">
-        <div class="p-badge">MOST POPULAR</div>
-        <div class="p-tier">Freelancer</div>
-        <div class="p-title">Pro</div>
-        <div class="p-desc">For serious freelancers ready to scale</div>
-        <div class="p-price">$9 <span>/ month</span></div>
-        <ul class="p-features">
-          <li><span class="p-check">✓</span>Priority profile placement</li>
-          <li><span class="p-check">✓</span>Unlimited job applications</li>
-          <li><span class="p-check">✓</span>10% platform commission</li>
-          <li><span class="p-check">✓</span>AI proposal generator</li>
-          <li><span class="p-check">✓</span>AI profile optimizer</li>
-          <li><span class="p-check">✓</span>Priority 24/7 support</li>
-        </ul>
-        <button class="btn btn-primary" style="width:100%" onclick="openModal('signup')">Get Pro</button>
-      </div>
-      <div class="p-card">
-        <div class="p-tier">Client</div>
-        <div class="p-title">Hire</div>
-        <div class="p-desc">For businesses hiring top talent</div>
-        <div class="p-price">5% <span>service fee</span></div>
-        <ul class="p-features">
-          <li><span class="p-check">✓</span>Post unlimited jobs</li>
-          <li><span class="p-check">✓</span>Browse all freelancers</li>
-          <li><span class="p-check">✓</span>Escrow payment protection</li>
-          <li><span class="p-check">✓</span>Featured job listings available</li>
-          <li><span class="p-check">✓</span>Team collaboration tools</li>
-          <li><span class="p-check">✓</span>Invoice management</li>
-        </ul>
-        <button class="btn btn-outline" style="width:100%" onclick="openModal('signup')">Start Hiring</button>
       </div>
     </div>
   </div>
@@ -681,9 +535,9 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
     <h2 class="section-title">Platform standards</h2>
     <p class="section-sub">Clear standards guide every engagement, from the first proposal to final payment.</p>
     <div class="stories-grid">
-      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-shield"/></svg></div><div class="s-name">Secure Transactions</div><div class="s-text">Escrow protection keeps project funds and payments governed by transparent milestones.</div></div>
+      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-shield"/></svg></div><div class="s-name">Payment Tracking</div><div class="s-text">Contract payment records and approval status are visible as work progresses.</div></div>
       <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-check"/></svg></div><div class="s-name">Verified Information</div><div class="s-text">Profiles, reviews and qualifications are presented clearly to support informed decisions.</div></div>
-      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-users"/></svg></div><div class="s-name">Professional Conduct</div><div class="s-text">Respectful communication, dependable delivery and accountable dispute handling are expected from every member.</div></div>
+      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-users"/></svg></div><div class="s-name">Professional Conduct</div><div class="s-text">Respectful communication, dependable delivery and clear expectations help projects run smoothly.</div></div>
     </div>
   </div>
 </section>
@@ -693,7 +547,7 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="container">
     <div class="cta-inner">
       <h2 class="cta-title">Ready to build<br><em>something great?</em></h2>
-      <p class="cta-sub">Join 4,800+ freelancers and businesses already working smarter on Taskfinity. Free to start, for everyone.</p>
+      <p class="cta-sub">Create an account to post a project, explore opportunities, and connect with the Taskfinity community.</p>
       <div class="cta-btns">
         <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Start Earning Free</button>
         <button class="btn btn-ghost btn-lg" onclick="openModal('signup')">Post Your First Job</button>
@@ -706,20 +560,16 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <footer>
   <div class="footer-grid">
     <div class="f-brand">
-      <a class="logo" href="#">Task<span>finity</span></a>
-      <p class="f-desc">A global freelance platform connecting skilled professionals with businesses worldwide. Secure payments, verified talent, real results.</p>
+      <a class="logo" href="taskfinity.html"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></a>
+      <p class="f-desc">A workspace for clients and independent professionals to discuss projects, agree on terms, and manage work.</p>
     </div>
-    <div class="f-col"><h4>For Freelancers</h4><ul class="f-links"><li><a href="#">Create Profile</a></li><li><a href="#">Browse Jobs</a></li><li><a href="#">AI Tools</a></li><li><a href="#">Earnings Guide</a></li><li><a href="#">Community</a></li></ul></div>
-    <div class="f-col"><h4>For Clients</h4><ul class="f-links"><li><a href="#">Post a Job</a></li><li><a href="#">Browse Talent</a></li><li><a href="#">Pricing</a></li><li><a href="#">Enterprise</a></li><li><a href="#">Hire Teams</a></li></ul></div>
-    <div class="f-col"><h4>Company</h4><ul class="f-links"><li><a href="#">About Us</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div class="f-col"><h4>For Freelancers</h4><ul class="f-links"><li><a href="#freelancers">Explore talent</a></li><li><a href="#jobs">Browse jobs</a></li><li><a href="#how">How it works</a></li></ul></div>
+    <div class="f-col"><h4>For Clients</h4><ul class="f-links"><li><a href="#jobs">Find a project</a></li><li><a href="#freelancers">Browse talent</a></li><li><a href="#trust">Payments &amp; escrow</a></li></ul></div>
+    <div class="f-col"><h4>Get started</h4><ul class="f-links"><li><a href="#how">How it works</a></li><li><a href="#stories">Platform standards</a></li><li><a href="#cta">Create an account</a></li></ul></div>
   </div>
   <div class="footer-bottom">
     <div class="f-copy">© 2025 Taskfinity. All rights reserved.</div>
     <div class="f-soc">
-      <a class="soc-btn" href="#">𝕏</a>
-      <a class="soc-btn" href="#">in</a>
-      <a class="soc-btn" href="#">ig</a>
-      <a class="soc-btn" href="#">W</a>
     </div>
   </div>
 </footer>
@@ -941,10 +791,14 @@ async function handleLogin() {
 
 // ─── LOAD LIVE JOBS FROM API ───────────────────────────────
 async function loadJobs() {
+  const grid = document.getElementById('jobsGrid');
   try {
     const jobs = await apiFetch('/jobs');
-    const grid = document.getElementById('jobsGrid');
-    if (!grid || jobs.length === 0) return;
+    if (!grid) return;
+    if (jobs.length === 0) {
+      grid.innerHTML = '<p class="section-sub">There are no open job listings yet. Check back later or create an account to post a project.</p>';
+      return;
+    }
 
     grid.innerHTML = jobs.slice(0, 6).map(job => `
       <div class="job-card">
@@ -967,19 +821,21 @@ async function loadJobs() {
         </div>
       </div>
     `).join('');
-  } catch (err) {
-    // API not reachable yet — static demo jobs remain visible
-    console.log('Jobs API not available, showing demo content.');
+  } catch {
+    if (grid) grid.innerHTML = '<p class="section-sub">Job listings are temporarily unavailable. Please try again later.</p>';
   }
 }
 
 // ─── LOAD LIVE FREELANCERS FROM API ───────────────────────
 async function loadFreelancers() {
+  const grid = document.getElementById('fGrid');
   try {
     const freelancers = await apiFetch('/freelancers');
-    if (freelancers.length === 0) return; // keep demo cards
-    const grid = document.getElementById('fGrid');
     if (!grid) return;
+    if (freelancers.length === 0) {
+      grid.innerHTML = '<p class="section-sub">No freelancer profiles are available yet. Check back later.</p>';
+      return;
+    }
 
     const colors = [
       'linear-gradient(135deg,#16a378,#0e5a42)',
@@ -1013,8 +869,8 @@ async function loadFreelancers() {
         </div>
       </div>
     `).join('');
-  } catch (err) {
-    console.log('Freelancers API not available, showing demo content.');
+  } catch {
+    if (grid) grid.innerHTML = '<p class="section-sub">Freelancer profiles are temporarily unavailable. Please try again later.</p>';
   }
 }
 
@@ -1043,26 +899,13 @@ function switchTab(el, t) {
   document.getElementById('stepsF').style.display = t==='freelancer' ? 'grid' : 'none';
 }
 
-// ─── AI PROPOSAL GENERATOR ─────────────────────────────────
-const proposals = [
-  `Hi,\n\nI came across your listing and I'm confident I'm exactly who you're looking for.\n\nWith 5+ years of hands-on experience in React, TypeScript, and REST API integration, I've delivered 30+ projects of similar scope. My approach: clean architecture review first, milestones agreed upfront, daily communication throughout.\n\nProposed plan:\n• Phase 1 (Days 1–5): Architecture + component setup\n• Phase 2 (Days 6–16): Core features + API integration\n• Phase 3 (Days 17–21): Testing, polish, deployment\n\nAvailable to start immediately.\n\nBest regards`,
-  `Hello,\n\nYour project caught my attention — it aligns closely with my core expertise.\n\nI've delivered strong results for 20+ similar clients and understand the requirements deeply. My process: thorough requirements review first, then structured daily development with clear updates. I believe in under-promising and over-delivering.\n\nLet's discuss further — I'd love to understand what success looks like for you.\n\nBest`
-];
+// ─── PROPOSAL OUTLINE ──────────────────────────────────────
 function generateProposal() {
   const d = document.getElementById('jobDesc').value.trim();
   if (!d) { showToast('Please paste a job description first.', 'error'); return; }
   const o = document.getElementById('aiOut');
   o.classList.add('show');
-  o.innerHTML = '<em style="color:var(--em);font-size:0.8rem;">Generating your proposal...</em>';
-  setTimeout(() => {
-    const p = proposals[Math.floor(Math.random() * proposals.length)];
-    o.innerHTML = ''; let i = 0;
-    const iv = setInterval(() => {
-      o.innerHTML = p.slice(0, i).replace(/\n/g, '<br>');
-      i += 4;
-      if (i >= p.length) { o.innerHTML = p.replace(/\n/g, '<br>'); clearInterval(iv); }
-    }, 16);
-  }, 800);
+  o.textContent = `Hello,\n\nI’m interested in your project:\n${d}\n\nRelevant experience:\n[Add skills or examples that are relevant to this work.]\n\nApproach:\n[Describe how you would complete the project and communicate progress.]\n\nTimeline and milestones:\n[Suggest a realistic schedule and milestones.]\n\nQuestions:\n[List any details you would like to clarify.]`;
 }
 
 // ─── UTILITY FUNCTIONS ─────────────────────────────────────

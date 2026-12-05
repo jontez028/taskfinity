@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard — Taskfinity</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +48,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .sidebar{width:var(--sidebar);background:var(--s900);min-height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:50;transition:transform 0.3s;}
 .sb-logo{padding:1.5rem 1.4rem;border-bottom:1px solid rgba(255,255,255,0.08);}
 .sb-logo a{font-family:var(--font);font-size:1.2rem;font-weight:800;color:#fff;text-decoration:none;}
+.sb-logo a img{width:30px;height:30px;vertical-align:middle;margin-right:8px;}
 .sb-logo span{color:#22c997;}
 .sb-user{padding:1.2rem 1.4rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px;}
 .sb-av{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#16a378,#0e5a42);}
@@ -57,7 +59,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .sb-link{display:flex;align-items:center;gap:10px;padding:0.6rem 0.8rem;border-radius:var(--rsm);color:#9ab8c8;font-size:0.85rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all 0.18s;border:none;background:transparent;font-family:var(--font);width:100%;text-align:left;}
 .sb-link:hover{background:rgba(255,255,255,0.06);color:#fff;}
 .sb-link.active{background:rgba(22,163,120,0.15);color:#22c997;}
-.sb-link .sb-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0;}
+.sb-link .sb-icon{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .sb-link .sb-badge{margin-left:auto;background:#16a378;color:#fff;font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:20px;}
 .sb-bottom{padding:1rem 0.8rem;border-top:1px solid rgba(255,255,255,0.08);}
 
@@ -68,6 +70,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .topbar-right{display:flex;align-items:center;gap:12px;}
 .notif-btn{width:36px;height:36px;border-radius:var(--rsm);border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;position:relative;transition:all 0.18s;}
 .notif-btn:hover{border-color:var(--em);background:var(--em50);}
+.notif-btn .sb-icon{width:18px;height:18px;color:var(--text2);}
 .notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--em);border-radius:50%;border:2px solid #fff;}
 .content{padding:2rem;flex:1;}
 
@@ -201,7 +204,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 
 /* ── EMPTY STATE ── */
 .empty{text-align:center;padding:4rem 2rem;}
-.empty-icon{font-size:3rem;margin-bottom:1rem;display:block;}
+.empty-icon{display:none;}
 .empty-title{font-weight:700;font-size:1rem;color:var(--s900);margin-bottom:0.4rem;}
 .empty-sub{font-size:0.86rem;color:var(--text3);}
 
@@ -239,11 +242,25 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 </style>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+</svg>
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="sb-logo">
-    <a href="taskfinity.html">Task<span>finity</span></a>
+    <a href="taskfinity.html"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></a>
   </div>
   <div class="sb-user">
     <div class="sb-av" id="sb-av">?</div>
@@ -257,24 +274,24 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
   <nav class="sb-nav" id="nav-freelancer" style="display:none">
     <span class="sb-section">Main</span>
     <button class="sb-link active" onclick="showPage('overview')">
-      <span class="sb-icon">📊</span> Overview
+      <svg class="sb-icon"><use href="#i-dashboard"/></svg> Overview
     </button>
     <button class="sb-link" onclick="showPage('browse-jobs')">
-      <span class="sb-icon">🔍</span> Browse Jobs
+      <svg class="sb-icon"><use href="#i-search"/></svg> Browse Jobs
     </button>
     <button class="sb-link" onclick="showPage('my-applications')">
-      <span class="sb-icon">📋</span> My Applications
+      <svg class="sb-icon"><use href="#i-list"/></svg> My Applications
     </button>
     <button class="sb-link" onclick="showPage('submit-work')">
-      <span class="sb-icon">📤</span> Submit Work
+      <svg class="sb-icon"><use href="#i-upload"/></svg> Submit Work
     </button>
     <span class="sb-section">Account</span>
     <button class="sb-link" onclick="showPage('messages')">
-      <span class="sb-icon">💬</span> Messages
+      <svg class="sb-icon"><use href="#i-message"/></svg> Messages
       <span class="sb-badge" id="unread-badge" style="display:none">0</span>
     </button>
     <button class="sb-link" onclick="showPage('profile')">
-      <span class="sb-icon">👤</span> My Profile
+      <svg class="sb-icon"><use href="#i-user"/></svg> My Profile
     </button>
   </nav>
 
@@ -282,33 +299,33 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
   <nav class="sb-nav" id="nav-client" style="display:none">
     <span class="sb-section">Main</span>
     <button class="sb-link active" onclick="showPage('overview')">
-      <span class="sb-icon">📊</span> Overview
+      <svg class="sb-icon"><use href="#i-dashboard"/></svg> Overview
     </button>
     <button class="sb-link" onclick="showPage('post-job')">
-      <span class="sb-icon">➕</span> Post a Job
+      <svg class="sb-icon"><use href="#i-plus"/></svg> Post a Job
     </button>
     <button class="sb-link" onclick="showPage('my-jobs')">
-      <span class="sb-icon">💼</span> My Jobs
+      <svg class="sb-icon"><use href="#i-briefcase"/></svg> My Jobs
     </button>
     <button class="sb-link" onclick="showPage('review-work')">
-      <span class="sb-icon">✅</span> Review Work
+      <svg class="sb-icon"><use href="#i-check"/></svg> Review Work
     </button>
     <button class="sb-link" onclick="showPage('browse-talent')">
-      <span class="sb-icon">🌍</span> Browse Talent
+      <svg class="sb-icon"><use href="#i-globe"/></svg> Browse Talent
     </button>
     <span class="sb-section">Account</span>
     <button class="sb-link" onclick="showPage('messages')">
-      <span class="sb-icon">💬</span> Messages
+      <svg class="sb-icon"><use href="#i-message"/></svg> Messages
       <span class="sb-badge" id="unread-badge-c" style="display:none">0</span>
     </button>
     <button class="sb-link" onclick="showPage('profile')">
-      <span class="sb-icon">👤</span> My Profile
+      <svg class="sb-icon"><use href="#i-user"/></svg> My Profile
     </button>
   </nav>
 
   <div class="sb-bottom">
     <button class="sb-link" onclick="handleLogout()">
-      <span class="sb-icon">🚪</span> Log Out
+      <svg class="sb-icon"><use href="#i-logout"/></svg> Log Out
     </button>
   </div>
 </aside>
@@ -319,7 +336,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
     <div class="topbar-title" id="topbar-title">Dashboard</div>
     <div class="topbar-right">
       <button class="notif-btn" title="Notifications">
-        🔔 <span class="notif-dot" id="notif-dot" style="display:none"></span>
+        <svg class="sb-icon"><use href="#i-bell"/></svg><span class="notif-dot" id="notif-dot" style="display:none"></span>
       </button>
       <a href="taskfinity.html" class="btn btn-ghost btn-sm">← Back to site</a>
     </div>
@@ -419,7 +436,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
           <div class="form-group full">
             <label class="form-label">Attach Document (optional)</label>
             <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;cursor:pointer;transition:all 0.2s;" id="upload-zone" onclick="document.getElementById('job-file-input').click()" ondragover="event.preventDefault();this.style.borderColor='var(--em)'" ondragleave="this.style.borderColor='var(--border)'" ondrop="handleFileDrop(event)">
-              <div style="font-size:1.5rem;margin-bottom:0.5rem;">📄</div>
               <div style="font-size:0.88rem;font-weight:600;color:var(--text2);">Click to upload or drag & drop</div>
               <div style="font-size:0.78rem;color:var(--text3);margin-top:3px;">PDF, DOC, DOCX up to 5MB</div>
               <input type="file" id="job-file-input" style="display:none;" accept=".pdf,.doc,.docx,.png,.jpg" onchange="handleJobFile(this)">
@@ -465,14 +481,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
     <div class="page" id="page-messages">
       <div class="msg-layout">
         <div class="msg-list">
-          <div class="msg-list-head">💬 Conversations</div>
+          <div class="msg-list-head"> Conversations</div>
           <div id="conversations-list">
             <div style="padding:2rem;text-align:center;font-size:0.84rem;color:var(--text3);">No conversations yet.<br>Hire or apply to start chatting.</div>
           </div>
         </div>
         <div class="msg-area" id="msg-area">
           <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text3);gap:0.5rem;">
-            <span style="font-size:2.5rem;">💬</span>
             <div style="font-weight:600;font-size:0.9rem;color:var(--s900);">Select a conversation</div>
             <div style="font-size:0.82rem;">Choose someone from the list to start chatting</div>
           </div>
@@ -512,7 +527,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
                  ondragover="event.preventDefault();this.style.borderColor='var(--em)'"
                  ondragleave="this.style.borderColor='var(--border)'"
                  ondrop="handleSubFileDrop(event)">
-              <div style="font-size:2rem;margin-bottom:0.5rem;">📤</div>
               <div style="font-size:0.88rem;font-weight:600;color:var(--text2);">Click to upload or drag & drop</div>
               <div style="font-size:0.78rem;color:var(--text3);margin-top:3px;">PDF, DOC, DOCX, ZIP, PNG, JPG — up to 10MB each</div>
               <input type="file" id="sub-file-input" style="display:none;" multiple
@@ -524,7 +538,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
           </div>
 
           <button class="form-submit" id="sub-submit-btn" onclick="submitWork()">
-            📤 Submit Work to Client →
+             Submit Work to Client →
           </button>
         </div>
 
@@ -587,13 +601,27 @@ const clearSession = () => { localStorage.removeItem('tf_token'); localStorage.r
 // ── API ────────────────────────────────────────────────────
 async function api(path, opts = {}) {
   const token = getToken();
-  const res = await fetch(API + path, {
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
-    ...opts
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Request failed');
-  return data;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = await fetch(API + path, {
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      ...opts,
+      signal: controller.signal
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const error = new Error(data.error || 'Request failed');
+      error.status = res.status;
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('The server took too long to respond. Please try again.');
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // ── UTILS ──────────────────────────────────────────────────
@@ -686,6 +714,11 @@ async function init() {
   const token = getToken();
   if (!user || !token) { window.location.href = 'taskfinity.html'; return; }
 
+  document.getElementById('sb-av').textContent = initials(user.full_name);
+  document.getElementById('sb-av').style.background = randColor(user.full_name);
+  document.getElementById('sb-name').textContent = user.full_name;
+  document.getElementById('sb-role').textContent = user.role;
+
   // Verify token is still valid by calling /auth/me
   let freshUser = user;
   try {
@@ -694,9 +727,17 @@ async function init() {
     freshUser = { ...user, ...me };
     localStorage.setItem('tf_user', JSON.stringify(freshUser));
   } catch(e) {
-    // Token expired or invalid — redirect to login
-    clearSession();
-    window.location.href = 'taskfinity.html';
+    if ([401, 403, 404].includes(e.status)) {
+      clearSession();
+      window.location.href = 'taskfinity.html';
+      return;
+    }
+    document.getElementById('overview-content').innerHTML = `
+      <div class="empty">
+        <div class="empty-title">Dashboard could not connect</div>
+        <div class="empty-sub">${esc(e.message)}</div>
+        <button class="btn btn-em" style="margin-top:1rem;" onclick="init()">Try Again</button>
+      </div>`;
     return;
   }
 
@@ -748,7 +789,7 @@ async function loadOverview(user) {
       el.innerHTML = `
         <div style="margin-bottom:1.5rem;">
           <div style="font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--s900);margin-bottom:4px;">
-            Good to see you, ${esc(user.full_name.split(' ')[0])} 👋
+            Good to see you, ${esc(user.full_name.split(' ')[0])}
           </div>
           <div style="font-size:0.9rem;color:var(--text2);">Here's what's happening with your freelance work today.</div>
         </div>
@@ -778,7 +819,6 @@ async function loadOverview(user) {
         ${meData.bio ? '' : `
         <div class="card" style="border-left:4px solid var(--gold);margin-bottom:1.5rem;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <span style="font-size:1.5rem;">⚡</span>
             <div>
               <div style="font-weight:700;font-size:0.92rem;margin-bottom:2px;">Complete your profile to get hired faster</div>
               <div style="font-size:0.82rem;color:var(--text3);">Add your bio, skills, hourly rate and portfolio to attract more clients.</div>
@@ -793,7 +833,7 @@ async function loadOverview(user) {
         </div>
         ${apps.length === 0 ? `
           <div class="empty">
-            <span class="empty-icon">📋</span>
+            <span class="empty-icon"></span>
             <div class="empty-title">No applications yet</div>
             <div class="empty-sub">Browse open jobs and start applying.</div>
             <button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('browse-jobs')">Browse Jobs →</button>
@@ -805,8 +845,8 @@ async function loadOverview(user) {
                 <div>
                   <div class="ji-title">${esc(a.job_title)}</div>
                   <div class="ji-meta">
-                    <span>👤 ${esc(a.client_name)}</span>
-                    <span>🕐 ${timeAgo(a.created_at)}</span>
+                    <span> ${esc(a.client_name)}</span>
+                    <span> ${timeAgo(a.created_at)}</span>
                   </div>
                 </div>
                 <div>
@@ -818,7 +858,7 @@ async function loadOverview(user) {
         `}
       `;
     } catch(e) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div><div style="margin-top:1rem;"><button class="btn btn-em" onclick="init()">Retry</button> <button class="btn btn-ghost" onclick="handleLogout()">Log Out & Try Again</button></div></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div><div style="margin-top:1rem;"><button class="btn btn-em" onclick="init()">Retry</button> <button class="btn btn-ghost" onclick="handleLogout()">Log Out & Try Again</button></div></div>`;
     }
 
   } else if (user.role === 'client') {
@@ -829,7 +869,7 @@ async function loadOverview(user) {
       el.innerHTML = `
         <div style="margin-bottom:1.5rem;">
           <div style="font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--s900);margin-bottom:4px;">
-            Welcome back, ${esc(user.full_name.split(' ')[0])} 👋
+            Welcome back, ${esc(user.full_name.split(' ')[0])}
           </div>
           <div style="font-size:0.9rem;color:var(--text2);">Manage your projects and find great talent today.</div>
         </div>
@@ -844,16 +884,11 @@ async function loadOverview(user) {
             <div class="stat-value">${jobs.reduce((s,j)=>s+parseInt(j.application_count||0),0)}</div>
             <div class="stat-sub">Across all jobs</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Freelancers</div>
-            <div class="stat-value">4,800+</div>
-            <div class="stat-sub">Ready to hire</div>
-          </div>
         </div>
 
         <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
-          <button class="btn btn-em" onclick="showPage('post-job')">➕ Post a New Job</button>
-          <button class="btn btn-ghost" onclick="showPage('browse-talent')">🌍 Browse Talent</button>
+          <button class="btn btn-em" onclick="showPage('post-job')"> Post a New Job</button>
+          <button class="btn btn-ghost" onclick="showPage('browse-talent')"> Browse Talent</button>
         </div>
 
         <div class="sec-head">
@@ -862,7 +897,7 @@ async function loadOverview(user) {
         </div>
         ${jobs.length === 0 ? `
           <div class="empty">
-            <span class="empty-icon">💼</span>
+            <span class="empty-icon"></span>
             <div class="empty-title">No jobs posted yet</div>
             <div class="empty-sub">Post your first job to start receiving applications.</div>
             <button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('post-job')">Post a Job →</button>
@@ -874,8 +909,8 @@ async function loadOverview(user) {
                 <div>
                   <div class="ji-title">${esc(j.title)}</div>
                   <div class="ji-meta">
-                    <span>📅 ${timeAgo(j.created_at)}</span>
-                    <span>👥 ${j.application_count||0} applications</span>
+                    <span> ${timeAgo(j.created_at)}</span>
+                    <span> ${j.application_count||0} applications</span>
                   </div>
                   <div class="ji-tags">
                     ${(j.skills_required||[]).slice(0,4).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}
@@ -892,7 +927,7 @@ async function loadOverview(user) {
         `}
       `;
     } catch(e) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div><div style="margin-top:1rem;"><button class="btn btn-em" onclick="init()">Retry</button> <button class="btn btn-ghost" onclick="handleLogout()">Log Out & Try Again</button></div></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Could not load dashboard</div><div class="empty-sub">${esc(e.message)}</div><div style="margin-top:1rem;"><button class="btn btn-em" onclick="init()">Retry</button> <button class="btn btn-ghost" onclick="handleLogout()">Log Out & Try Again</button></div></div>`;
     }
   }
 }
@@ -905,7 +940,7 @@ async function loadBrowseJobs() {
     allJobs = await api('/jobs');
     renderJobs(allJobs);
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load jobs</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Failed to load jobs</div><div class="empty-sub">${esc(e.message)}</div></div>`;
   }
 }
 function getDocLinks(desc) {
@@ -916,28 +951,34 @@ function getDocLinks(desc) {
 function renderJobs(jobs) {
   const el = document.getElementById('jobs-list');
   if (!jobs.length) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No jobs found</div><div class="empty-sub">Try a different search or check back later.</div></div>`;
+    el.innerHTML = `<div class="empty"><div class="empty-title">No jobs found</div><div class="empty-sub">Try a different search or check back later.</div></div>`;
     return;
   }
-  el.innerHTML = `<div class="job-list">${jobs.map(j => `
-    <div class="job-item">
-      <div>
-        <div class="ji-title">${esc(j.title)}</div>
-        <div class="ji-meta">
-          <span>🏢 ${esc(j.client_name)}</span>
-          <span>🕐 ${timeAgo(j.created_at)}</span>
-          <span>👥 ${j.application_count||0} applicants</span>
+  const jobCards = jobs.map(j => {
+    const documentLinks = getDocLinks(j.description).map(url =>
+      '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;background:#eafaf4;border:1px solid #d0f5ea;color:#0e7a5a;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:6px;text-decoration:none;margin-right:4px;">View attached document</a>'
+    ).join('');
+    const documentMarkup = documentLinks ? '<div style="margin-top:6px;">' + documentLinks + '</div>' : '';
+    return `
+      <div class="job-item">
+        <div>
+          <div class="ji-title">${esc(j.title)}</div>
+          <div class="ji-meta">
+            <span>Client: ${esc(j.client_name)}</span>
+            <span>Posted ${timeAgo(j.created_at)}</span>
+            <span>${j.application_count||0} applicants</span>
+          </div>
+          ${documentMarkup}
+          <div class="ji-tags" style="margin-top:6px;">${(j.skills_required||[]).slice(0,5).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}</div>
         </div>
-        ${(() => { const docs = getDocLinks(j.description); return docs.length ? `<div style="margin-top:6px;">${docs.map(u=>`<a href="${u}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:#eafaf4;border:1px solid #d0f5ea;color:#0e7a5a;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:6px;text-decoration:none;margin-right:4px;">📎 View Attached Document</a>`).join('')}</div>` : ''; })()}
-        <div class="ji-tags" style="margin-top:6px;">${(j.skills_required||[]).slice(0,5).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}</div>
-      </div>
-      <div>
-        <div class="ji-budget">${fmtBudget(j)}</div>
-        <div class="ji-type">${j.budget_type}</div>
-        <button class="btn btn-em btn-sm" style="margin-top:8px;" onclick="openApplyModal('${j.id}','${esc(j.title)}')">Apply Now</button>
-      </div>
-    </div>`;
-  }).join('')}</div>`;
+        <div>
+          <div class="ji-budget">${fmtBudget(j)}</div>
+          <div class="ji-type">${j.budget_type}</div>
+          <button class="btn btn-em btn-sm" style="margin-top:8px;" onclick="openApplyModal('${j.id}','${esc(j.title)}')">Apply Now</button>
+        </div>
+      </div>`;
+  }).join('');
+  el.innerHTML = '<div class="job-list">' + jobCards + '</div>';
 }
 function filterJobs() {
   const q = document.getElementById('job-search').value.toLowerCase();
@@ -954,7 +995,7 @@ async function loadMyApplications() {
   try {
     const apps = await api('/freelancers/my-applications');
     if (!apps.length) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">📋</span><div class="empty-title">No applications yet</div><div class="empty-sub">Browse jobs and apply to get started.</div><button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('browse-jobs')">Browse Jobs →</button></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">No applications yet</div><div class="empty-sub">Browse jobs and apply to get started.</div><button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('browse-jobs')">Browse Jobs →</button></div>`;
       return;
     }
     el.innerHTML = `<div class="job-list">${apps.map(a => `
@@ -962,16 +1003,16 @@ async function loadMyApplications() {
         <div>
           <div class="ji-title">${esc(a.job_title)}</div>
           <div class="ji-meta">
-            <span>👤 ${esc(a.client_name)}</span>
-            <span>🕐 Applied ${timeAgo(a.created_at)}</span>
-            ${a.proposed_rate ? `<span>💰 $${a.proposed_rate} proposed</span>` : ''}
+            <span> ${esc(a.client_name)}</span>
+            <span> Applied ${timeAgo(a.created_at)}</span>
+            ${a.proposed_rate ? `<span> $${a.proposed_rate} proposed</span>` : ''}
           </div>
           <div style="font-size:0.82rem;color:var(--text2);margin-top:6px;max-width:500px;">${esc((a.cover_letter||'').substring(0,100))}...</div>
         </div>
         <div><span class="ji-status status-${a.status}">${a.status}</span></div>
       </div>`).join('')}</div>`;
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Failed to load</div><div class="empty-sub">${esc(e.message)}</div></div>`;
   }
 }
 
@@ -983,7 +1024,7 @@ async function loadMyJobs() {
     const user = getUser();
     const mine = jobs.filter(j => j.client_id === user.id);
     if (!mine.length) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">💼</span><div class="empty-title">No jobs posted yet</div><div class="empty-sub">Post your first job to start receiving applications.</div><button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('post-job')">Post a Job →</button></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">No jobs posted yet</div><div class="empty-sub">Post your first job to start receiving applications.</div><button class="btn btn-em" style="margin-top:1rem;" onclick="showPage('post-job')">Post a Job →</button></div>`;
       return;
     }
     el.innerHTML = `<div class="job-list">${mine.map(j => `
@@ -991,8 +1032,8 @@ async function loadMyJobs() {
         <div>
           <div class="ji-title">${esc(j.title)}</div>
           <div class="ji-meta">
-            <span>📅 ${timeAgo(j.created_at)}</span>
-            <span>👥 ${j.application_count||0} applications</span>
+            <span> ${timeAgo(j.created_at)}</span>
+            <span> ${j.application_count||0} applications</span>
           </div>
           <div class="ji-tags">${(j.skills_required||[]).slice(0,4).map(s=>`<span class="ji-tag">${esc(s)}</span>`).join('')}</div>
         </div>
@@ -1003,7 +1044,7 @@ async function loadMyJobs() {
         </div>
       </div>`).join('')}</div>`;
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Failed to load</div></div>`;
   }
 }
 
@@ -1015,13 +1056,13 @@ async function loadBrowseTalent() {
     allTalent = await api('/freelancers');
     renderTalent(allTalent);
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load freelancers</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Failed to load freelancers</div></div>`;
   }
 }
 function renderTalent(list) {
   const el = document.getElementById('talent-grid');
   if (!list.length) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">🌍</span><div class="empty-title">No freelancers found</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">No freelancers found</div></div>`;
     return;
   }
   el.innerHTML = list.map(f => `
@@ -1032,7 +1073,7 @@ function renderTalent(list) {
           <div class="fc-name">${esc(f.full_name)}${f.is_verified?'<span style="color:var(--em);font-size:0.7rem;margin-left:4px;">✓</span>':''}</div>
           <div class="fc-title">${esc(f.country||'Freelancer')}</div>
         </div>
-        <div class="fc-rating">★ ${f.rating ? parseFloat(f.rating).toFixed(1) : 'New'}</div>
+        <div class="fc-rating">Rating: ${f.rating ? parseFloat(f.rating).toFixed(1) : 'New'}</div>
       </div>
       <div class="fc-bio">${esc((f.bio||'Available for new projects.').substring(0,90))}...</div>
       <div class="fc-tags">${(f.skills||[]).slice(0,4).map(s=>`<span class="fc-tag">${esc(s)}</span>`).join('')}</div>
@@ -1127,7 +1168,7 @@ async function loadProfile() {
       </div>`;
     renderProfileSkills();
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">Failed to load profile</div><div class="empty-sub">${esc(e.message)}</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">Failed to load profile</div><div class="empty-sub">${esc(e.message)}</div></div>`;
   }
 }
 
@@ -1212,7 +1253,7 @@ async function submitJob() {
       deadline: document.getElementById('job-deadline').value || null,
       skills_required: jobSkills
     })});
-    toast('Job posted successfully! 🎉');
+    toast('Job posted successfully! ');
     // Reset form
     ['job-title','job-desc','job-budget-min','job-budget-max','job-deadline'].forEach(id=>{ const e=document.getElementById(id); if(e)e.value=''; });
     jobSkills=[]; renderJobSkills();
@@ -1245,7 +1286,7 @@ async function submitApplication() {
   try {
     await api(`/jobs/${jobId}/apply`, { method:'POST', body: JSON.stringify({ cover_letter:cover, proposed_rate:rate||null })});
     closeOverlay('applyOverlay');
-    toast('Application submitted! ✅');
+    toast('Application submitted! ');
     loadBrowseJobs();
   } catch(e) {
     errEl.textContent = e.message; errEl.style.display='block';
@@ -1263,7 +1304,7 @@ async function viewApplications(jobId, jobTitle) {
   try {
     const apps = await api(`/jobs/${jobId}/applications`);
     if (!apps.length) {
-      el.innerHTML = '<div class="empty"><span class="empty-icon">📭</span><div class="empty-title">No applications yet</div></div>';
+      el.innerHTML = '<div class="empty"><span class="empty-icon"></span><div class="empty-title">No applications yet</div></div>';
       return;
     }
     el.innerHTML = apps.map(a => `
@@ -1273,8 +1314,8 @@ async function viewApplications(jobId, jobTitle) {
           <div style="flex:1;">
             <div style="font-weight:700;font-size:0.92rem;">${esc(a.freelancer_name)}</div>
             <div style="font-size:0.78rem;color:var(--text3);">
-              ${a.country?'🌍 '+esc(a.country)+' · ':''}
-              ${a.rating?'★ '+parseFloat(a.rating).toFixed(1)+' · ':''}
+              ${a.country?' '+esc(a.country)+' · ':''}
+              ${a.rating?'Rating: '+parseFloat(a.rating).toFixed(1)+' · ':''}
               Applied ${timeAgo(a.created_at)}
             </div>
           </div>
@@ -1291,11 +1332,11 @@ async function viewApplications(jobId, jobTitle) {
         <div style="display:flex;gap:8px;margin-top:1rem;">
           <button class="btn btn-em btn-sm" onclick="respondToApp('${jobId}','${a.id}','accepted','${a.freelancer_id}',${a.proposed_rate||0})">✓ Accept</button>
           <button class="btn btn-danger btn-sm" onclick="respondToApp('${jobId}','${a.id}','rejected','','0')">✕ Reject</button>
-          <button class="btn btn-ghost btn-sm" onclick="startChat('${a.freelancer_id}','${esc(a.freelancer_name)}')">💬 Message</button>
+          <button class="btn btn-ghost btn-sm" onclick="startChat('${a.freelancer_id}','${esc(a.freelancer_name)}')"> Message</button>
         </div>` : ''}
       </div>`).join('');
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">${esc(e.message)}</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">${esc(e.message)}</div></div>`;
   }
 }
 async function respondToApp(jobId, appId, status, freelancerId, proposedRate) {
@@ -1401,7 +1442,7 @@ async function openChat(userId, userName) {
       <div style="display:flex;gap:8px;align-items:center;">
         <input class="msg-input" id="msg-text" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()" style="flex:1;">
         <label style="background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rsm);padding:0.6rem 0.8rem;cursor:pointer;font-size:0.82rem;color:var(--text2);white-space:nowrap;" title="Attach file">
-          📎
+          Attach
           <input type="file" id="msg-file" style="display:none;" onchange="handleMsgFile(this)" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
         </label>
         <button class="msg-send-btn" onclick="sendMsg()">Send</button>
@@ -1464,7 +1505,7 @@ function handleJobFile(input) {
   const reader = new FileReader();
   reader.onload = (e) => {
     jobFileData = { base64: e.target.result.split(',')[1], name: file.name, size: file.size };
-    document.getElementById('file-name-display').textContent = '📄 ' + file.name;
+    document.getElementById('file-name-display').textContent = ' ' + file.name;
     document.getElementById('file-preview').style.display = 'flex';
     document.getElementById('upload-zone').style.borderColor = 'var(--em)';
   };
@@ -1496,7 +1537,7 @@ function handleMsgFile(input) {
   const reader = new FileReader();
   reader.onload = (e) => {
     msgFileData = { base64: e.target.result.split(',')[1], name: file.name };
-    document.getElementById('msg-file-name').textContent = '📎 ' + file.name;
+    document.getElementById('msg-file-name').textContent = 'Selected file: ' + file.name;
     document.getElementById('msg-file-preview').style.display = 'flex';
   };
   reader.readAsDataURL(file);
@@ -1558,7 +1599,7 @@ async function sendMsg() {
           if (p.startsWith('📎') && p.includes('http')) {
             const url = p.split(': ').pop();
             const name = p.split(': ')[0].replace('📎 ','');
-            return '<a href="'+url+'" target="_blank" style="color:'+(m.sender_id===myId?'#a7f3d0':'var(--em)')+';">📎 '+name+'</a>';
+            return '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:'+(m.sender_id===myId?'#a7f3d0':'var(--em)')+';">Attachment: '+name+'</a>';
           }
           return p;
         }).join('<br>');
@@ -1607,7 +1648,7 @@ async function submitJob() {
       skills_required: jobSkills
     })});
     
-    toast('Job posted successfully! 🎉');
+    toast('Job posted successfully! ');
     ['job-title','job-desc','job-budget-min','job-budget-max','job-deadline'].forEach(id=>{ const e=document.getElementById(id); if(e)e.value=''; });
     jobSkills=[]; renderJobSkills(); clearJobFile();
     setTimeout(() => showPage('my-jobs'), 1000);
@@ -1629,7 +1670,7 @@ async function loadSubmitWork() {
 
     if (!active.length) {
       el.innerHTML = `<div class="empty">
-        <span class="empty-icon">📋</span>
+        <span class="empty-icon"></span>
         <div class="empty-title">No active contracts</div>
         <div class="empty-sub">You need an accepted application and a contract to submit work.</div>
       </div>`;
@@ -1647,8 +1688,8 @@ async function loadSubmitWork() {
             <div>
               <div class="ji-title">${esc(c.job_title)}</div>
               <div class="ji-meta">
-                <span>👤 ${esc(c.client_name)}</span>
-                <span>💰 $${parseFloat(c.agreed_amount).toFixed(2)}</span>
+                <span> ${esc(c.client_name)}</span>
+                <span> $${parseFloat(c.agreed_amount).toFixed(2)}</span>
               </div>
             </div>
             <div><span class="ji-status status-active">active</span></div>
@@ -1669,7 +1710,7 @@ async function loadSubmitWork() {
       });
     });
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">${esc(e.message)}</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">${esc(e.message)}</div></div>`;
   }
 }
 
@@ -1696,7 +1737,7 @@ async function loadPrevSubmissions(contractId) {
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
           <div style="font-weight:600;font-size:0.88rem;">Submitted ${timeAgo(s.submitted_at)}</div>
           <span class="ji-status status-${s.status==='approved'?'completed':s.status==='revision_requested'?'pending':'active'}">
-            ${s.status==='approved'?'✅ Approved':s.status==='revision_requested'?'📝 Revision Needed':'⏳ Pending Review'}
+            ${s.status==='approved'?' Approved':s.status==='revision_requested'?' Revision Needed':' Pending Review'}
           </span>
         </div>
         ${s.message ? `<div style="font-size:0.85rem;color:var(--text2);margin-bottom:0.8rem;">${esc(s.message)}</div>` : ''}
@@ -1705,7 +1746,7 @@ async function loadPrevSubmissions(contractId) {
             ${s.file_names.map((name, i) => `
               <a href="${s.file_urls[i]}" target="_blank"
                  style="background:var(--em50);border:1px solid var(--em100);color:var(--em700);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:6px;text-decoration:none;">
-                📎 ${esc(name)}
+                ${esc(name)}
               </a>`).join('')}
           </div>` : ''}
         ${s.revision_notes ? `
@@ -1742,7 +1783,7 @@ function renderSubFiles() {
   if (!subFiles.length) { el.innerHTML = ''; return; }
   el.innerHTML = subFiles.map((f, i) => `
     <div style="display:flex;align-items:center;justify-content:space-between;background:var(--em50);border:1px solid var(--em100);border-radius:var(--rsm);padding:8px 12px;">
-      <span style="font-size:0.82rem;color:var(--em700);font-weight:600;">📎 ${esc(f.filename)} <span style="font-weight:400;color:var(--text3);">(${(f.size/1024).toFixed(1)}KB)</span></span>
+      <span style="font-size:0.82rem;color:var(--em700);font-weight:600;">${esc(f.filename)} <span style="font-weight:400;color:var(--text3);">(${(f.size/1024).toFixed(1)}KB)</span></span>
       <button type="button" data-remove-sub-file="${i}" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:0.9rem;" aria-label="Remove ${esc(f.filename)}">✕</button>
     </div>`).join('');
   el.querySelectorAll('[data-remove-sub-file]').forEach(button => {
@@ -1782,7 +1823,7 @@ async function submitWork() {
       })
     });
 
-    toast('✅ Work submitted! Client has been notified.');
+    toast(' Work submitted! Client has been notified.');
     document.getElementById('sub-message').value = '';
     subFiles = [];
     renderSubFiles();
@@ -1794,7 +1835,7 @@ async function submitWork() {
     errEl.style.display = 'block';
   } finally {
     btn.disabled = false;
-    btn.textContent = '📤 Submit Work to Client →';
+    btn.textContent = ' Submit Work to Client →';
   }
 }
 
@@ -1806,7 +1847,7 @@ async function loadReviewWork() {
     const active = contracts.filter(c => c.status === 'active' || c.status === 'completed');
 
     if (!active.length) {
-      el.innerHTML = `<div class="empty"><span class="empty-icon">📭</span><div class="empty-title">No contracts yet</div><div class="empty-sub">Submissions will appear here once you have active contracts.</div></div>`;
+      el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">No contracts yet</div><div class="empty-sub">Submissions will appear here once you have active contracts.</div></div>`;
       return;
     }
 
@@ -1828,7 +1869,7 @@ async function loadReviewWork() {
                   <div style="font-size:0.78rem;color:var(--text3);">by ${esc(s.freelancer_name)}</div>
                 </div>
                 <span class="ji-status status-${s.status==='approved'?'completed':s.status==='revision_requested'?'pending':'active'}">
-                  ${s.status==='approved'?'✅ Approved':s.status==='revision_requested'?'📝 Revision Sent':'⏳ Awaiting Review'}
+                  ${s.status==='approved'?' Approved':s.status==='revision_requested'?' Revision Sent':' Awaiting Review'}
                 </span>
               </div>
 
@@ -1841,7 +1882,7 @@ async function loadReviewWork() {
                     ${s.file_names.map((name, i) => `
                       <a href="${s.file_urls[i]}" target="_blank"
                          style="background:var(--em50);border:1px solid var(--em100);color:var(--em700);font-size:0.82rem;font-weight:600;padding:8px 16px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
-                        📎 ${esc(name)}
+                        ${esc(name)}
                       </a>`).join('')}
                   </div>
                 </div>` : ''}
@@ -1851,12 +1892,12 @@ async function loadReviewWork() {
                   <div style="font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:8px;">Your Decision:</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;">
                     <button class="btn btn-em" data-approve-submission="${esc(s.id)}" style="padding:10px 20px;">
-                      ✅ Approve & Release Payment
+                       Approve & Release Payment
                     </button>
                     <div style="flex:1;min-width:200px;">
                       <textarea id="rev-notes-${s.id}" class="form-input" placeholder="Describe what needs to change..." style="min-height:80px;margin-bottom:6px;"></textarea>
                       <button class="btn btn-ghost" data-revision-submission="${esc(s.id)}" style="width:100%;justify-content:center;padding:8px;">
-                        📝 Request Revision
+                         Request Revision
                       </button>
                     </div>
                   </div>
@@ -1870,7 +1911,7 @@ async function loadReviewWork() {
         </div>`;
     }
 
-    el.innerHTML = allHtml || `<div class="empty"><span class="empty-icon">📭</span><div class="empty-title">No submissions yet</div><div class="empty-sub">Freelancers will submit their work here once contracts are active.</div></div>`;
+    el.innerHTML = allHtml || `<div class="empty"><span class="empty-icon"></span><div class="empty-title">No submissions yet</div><div class="empty-sub">Freelancers will submit their work here once contracts are active.</div></div>`;
     el.querySelectorAll('[data-approve-submission]').forEach(button => {
       button.addEventListener('click', () => approveWork(button.dataset.approveSubmission));
     });
@@ -1878,7 +1919,7 @@ async function loadReviewWork() {
       button.addEventListener('click', () => requestRevision(button.dataset.revisionSubmission));
     });
   } catch(e) {
-    el.innerHTML = `<div class="empty"><span class="empty-icon">⚠️</span><div class="empty-title">${esc(e.message)}</div></div>`;
+    el.innerHTML = `<div class="empty"><span class="empty-icon"></span><div class="empty-title">${esc(e.message)}</div></div>`;
   }
 }
 

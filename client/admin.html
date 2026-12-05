@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Panel — Taskfinity</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f0f4f8;--card:#fff;--s900:#0f1c2e;--s800:#1a2d45;--s600:#3a5270;--s400:#6b87a3;--s200:#c8d8e8;--s100:#e4edf6;--s50:#f1f6fb;--em:#16a378;--em700:#0e7a5a;--em100:#d0f5ea;--em50:#eafaf4;--gold:#c8922a;--gold-bg:#fdf4e3;--red:#dc2626;--red-bg:#fef2f2;--border:#dce6f0;--text:#0f1c2e;--text2:#3a5270;--text3:#6b87a3;--sidebar:230px;--font:'Plus Jakarta Sans',sans-serif;--shadow:0 2px 12px rgba(15,28,46,.07);--shadow-lg:0 8px 32px rgba(15,28,46,.1);}
@@ -11,7 +12,8 @@
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;min-height:100vh;display:flex;}
 .sidebar{width:var(--sidebar);background:var(--s900);min-height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:50;}
 .sb-logo{padding:1.4rem;border-bottom:1px solid rgba(255,255,255,.08);}
-.sb-logo-text{font-size:1.1rem;font-weight:800;color:#fff;}
+.sb-logo-text{font-size:1.1rem;font-weight:800;color:#fff;display:inline-flex;align-items:center;}
+.sb-logo-text img{width:28px;height:28px;margin-right:8px;}
 .sb-logo span{color:#22c997;}
 .sb-badge{font-size:.6rem;font-weight:700;background:#dc2626;color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:1px;}
 .sb-nav{flex:1;padding:1rem .8rem;display:flex;flex-direction:column;gap:2px;}
@@ -91,7 +93,7 @@ tr:hover td{background:var(--s50);}
 </head>
 <body>
 <aside class="sidebar">
-  <div class="sb-logo"><span class="sb-logo-text">Task<span>finity</span></span><span class="sb-badge">ADMIN</span></div>
+  <div class="sb-logo"><span class="sb-logo-text"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></span><span class="sb-badge">ADMIN</span></div>
   <nav class="sb-nav">
     <span class="sb-sec">Overview</span>
     <button class="sbl active" onclick="showPage('overview')"><span class="ic">📊</span> Dashboard</button>
