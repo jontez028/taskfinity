@@ -599,7 +599,7 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
       <div class="fg"><label class="fl">Email Address</label><input class="fi" id="login-email" type="email" placeholder="you@email.com"></div>
       <div class="fg"><label class="fl">Password</label><input class="fi" id="login-password" type="password" placeholder="Your password"></div>
       <button class="f-submit" id="login-btn" onclick="handleLogin()">Log In →</button>
-      <div class="f-div"><a href="reset-password.html">Forgot password?</a></div>
+      <div class="f-div"><a href="reset-password.html" onclick="rememberPasswordResetEmail(event)">Forgot password?</a></div>
     </div>
   </div>
 </div>
@@ -708,6 +708,24 @@ function closeModal() {
 }
 function closeModalBg(e) {
   if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function rememberPasswordResetEmail(event) {
+  const emailInput = document.getElementById('login-email');
+  const email = emailInput.value.trim();
+  if (!email || !emailInput.checkValidity()) {
+    event.preventDefault();
+    showError('login-error', email ? 'Enter a valid email address first.' : 'Enter your email address first.');
+    emailInput.focus();
+    return;
+  }
+
+  try {
+    sessionStorage.setItem('tf_reset_email', email);
+  } catch (error) {
+    event.preventDefault();
+    showError('login-error', 'Your browser could not save this email for password reset. Please allow site storage and try again.');
+  }
 }
 function switchMTab(t) {
   document.getElementById('signupForm').style.display = t==='signup' ? 'block' : 'none';
