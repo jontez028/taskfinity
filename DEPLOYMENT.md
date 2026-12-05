@@ -101,6 +101,7 @@ DB_NAME=<from Railway PostgreSQL>
 DB_USER=<from Railway PostgreSQL>
 DB_PASSWORD=<from Railway PostgreSQL>
 JWT_SECRET=your_long_random_secret_here
+JWT_EXPIRES_IN=7d
 CLIENT_URL=https://your-frontend.vercel.app
 SERVER_URL=https://your-api.railway.app
 STRIPE_SECRET_KEY=sk_test_...

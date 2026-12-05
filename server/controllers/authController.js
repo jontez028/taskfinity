@@ -6,10 +6,15 @@ require('dotenv').config();
 
 // Helper: generate JWT token
 const generateToken = (user) => {
+  const configuredExpiry = process.env.JWT_EXPIRES_IN && process.env.JWT_EXPIRES_IN.trim();
+  const expiresIn = configuredExpiry
+    ? (/^\d+$/.test(configuredExpiry) ? `${configuredExpiry}s` : configuredExpiry)
+    : '7d';
+
   return jwt.sign(
     { id: user.id, email: user.email, role: user.role, is_admin: user.is_admin || false },
     process.env.JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN }
+    { expiresIn }
   );
 };
 

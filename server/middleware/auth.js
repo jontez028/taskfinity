@@ -16,7 +16,10 @@ const protect = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (err) {
-    return res.status(401).json({ error: 'Invalid or expired token.' });
+    const message = err.name === 'TokenExpiredError'
+      ? 'Session expired. Please log in again.'
+      : 'Invalid session token. Please log in again.';
+    return res.status(401).json({ error: message });
   }
 };
 
