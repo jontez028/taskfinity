@@ -92,6 +92,15 @@ section{padding:6rem 2rem;}
 
 /* HERO VISUAL */
 .hero-visual{position:relative;padding:24px;}
+.hero-logo-stage{min-height:390px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;}
+.hero-logo-stage::before,.hero-logo-stage::after{content:"";position:absolute;z-index:-1;border-radius:50%;aspect-ratio:1;}
+.hero-logo-stage::before{width:min(78%,360px);border:1px solid rgba(37,99,169,0.13);background:radial-gradient(circle,rgba(255,255,255,0.9) 0%,rgba(237,244,252,0.6) 58%,rgba(237,244,252,0) 72%);}
+.hero-logo-stage::after{width:min(62%,286px);border:1px solid rgba(184,137,41,0.15);}
+.hero-logo-lockup{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:2.4rem 3rem;background:rgba(255,255,255,0.84);border:1px solid rgba(255,255,255,0.95);border-radius:30px;box-shadow:0 24px 70px rgba(19,36,58,0.13),0 4px 16px rgba(19,36,58,0.05);backdrop-filter:blur(14px);}
+.hero-logo-mark{width:128px;height:128px;border-radius:36px;filter:drop-shadow(0 16px 24px rgba(19,36,58,0.2));}
+.hero-logo-wordmark{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1.8px;line-height:1;color:var(--slate-900);}
+.hero-logo-wordmark span{color:var(--em);}
+.hero-logo-caption{margin-top:1.15rem;color:var(--text3);font-size:0.88rem;letter-spacing:0.02em;}
 .hv-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.5rem;box-shadow:var(--shadow-lg);}
 .hv-header{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;}
 .hv-avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;}
@@ -369,20 +378,12 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
         </div>
       </div>
       <div class="hero-visual fu d2">
-        <div style="position:relative;padding:20px;">
-          <div class="hv-card">
-            <div class="hv-header">
-              <div>
-                <div class="hv-name">A clearer way to work</div>
-                <div class="hv-role">From project scope to delivery</div>
-              </div>
-              <div class="hv-badge">Taskfinity</div>
-            </div>
-            <div class="hv-skills">
-              <span class="skill-pill">Agree on the scope</span><span class="skill-pill">Discuss milestones</span><span class="skill-pill">Share progress</span>
-            </div>
-            <div class="hv-role">Keep project conversations and updates together.</div>
+        <div class="hero-logo-stage" role="img" aria-label="Taskfinity logo">
+          <div class="hero-logo-lockup">
+            <img class="hero-logo-mark" src="logo.svg" alt="" aria-hidden="true">
+            <div class="hero-logo-wordmark">Task<span>finity</span></div>
           </div>
+          <div class="hero-logo-caption" aria-hidden="true">A workspace for independent work</div>
         </div>
       </div>
     </div>
