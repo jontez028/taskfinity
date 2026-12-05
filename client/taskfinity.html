@@ -348,14 +348,14 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="nav-inner">
     <a class="logo" href="taskfinity.html"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></a>
     <ul class="nav-links">
-      <li><a href="#freelancers">Browse Talent</a></li>
-      <li><a href="#jobs">Find Jobs</a></li>
+      <li><a href="#freelancers">Find Freelancers</a></li>
+      <li><a href="#jobs">Browse Projects</a></li>
       <li><a href="#how">How It Works</a></li>
-      <li><a href="#stories">Platform Standards</a></li>
+      <li><a href="#trust">Payments &amp; Contracts</a></li>
     </ul>
     <div class="nav-btns">
       <button class="btn btn-ghost" onclick="openModal('login')">Log In</button>
-      <button class="btn btn-primary" onclick="openModal('signup')">Get Started Free</button>
+      <button class="btn btn-primary" onclick="openModal('signup')">Create Account</button>
     </div>
   </div>
 </nav>
@@ -365,16 +365,16 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="container">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow fu"><span class="hero-eyebrow-dot"></span>A workspace for independent work</div>
-        <h1 class="hero-title fu d1">Where great work<br>meets <span class="accent">global talent.</span></h1>
-        <p class="hero-desc fu d2">Taskfinity brings clients and independent professionals together to discuss projects, agree on terms, and manage work in one place.</p>
+        <div class="hero-eyebrow fu"><span class="hero-eyebrow-dot"></span>A marketplace for independent work</div>
+        <h1 class="hero-title fu d1">Great projects start<br><span class="accent">with the right people.</span></h1>
+        <p class="hero-desc fu d2">Taskfinity connects clients and independent professionals to review proposals, discuss project details, and coordinate work in one place.</p>
         <div class="hero-ctas fu d3">
-          <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Hire Talent Now</button>
-          <button class="btn btn-outline btn-lg" onclick="openModal('signup')">Start Earning →</button>
+          <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Hire a Freelancer</button>
+          <button class="btn btn-outline btn-lg" onclick="openModal('signup')">Find Projects →</button>
         </div>
         <div class="hero-stats fu d3">
-          <div><div class="stat-num">For clients</div><div class="stat-label">Post projects and review proposals</div></div>
-          <div><div class="stat-num">For freelancers</div><div class="stat-label">Showcase your skills and find work</div></div>
+          <div><div class="stat-num">For clients</div><div class="stat-label">Post projects and compare proposals</div></div>
+          <div><div class="stat-num">For freelancers</div><div class="stat-label">Present your skills and find projects</div></div>
         </div>
       </div>
       <div class="hero-visual fu d2">
@@ -383,7 +383,7 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
             <img class="hero-logo-mark" src="logo.svg" alt="" aria-hidden="true">
             <div class="hero-logo-wordmark">Task<span>finity</span></div>
           </div>
-          <div class="hero-logo-caption" aria-hidden="true">A workspace for independent work</div>
+          <div class="hero-logo-caption" aria-hidden="true">Independent work, brought together</div>
         </div>
       </div>
     </div>
@@ -393,12 +393,12 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- TRUST BAR -->
 <div class="trust-bar">
   <div class="trust-bar-inner">
-    <span class="trust-bar-label">Tools for your workflow</span>
+    <span class="trust-bar-label">Tools for project collaboration</span>
     <div class="trust-logos">
-      <span class="trust-logo">PROJECT MILESTONES</span>
+      <span class="trust-logo">PROJECT LISTINGS</span>
       <span class="trust-logo">DIRECT MESSAGING</span>
-      <span class="trust-logo">SKILL PROFILES</span>
-      <span class="trust-logo">PAYMENT TRACKING</span>
+      <span class="trust-logo">FREELANCER PROFILES</span>
+      <span class="trust-logo">PAYMENT RECORDS</span>
     </div>
   </div>
 </div>
@@ -406,9 +406,9 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- CATEGORIES -->
 <section id="categories">
   <div class="container">
-    <div class="section-label">Explore skills</div>
-    <h2 class="section-title">Every skill. Every timezone.</h2>
-    <p class="section-sub">From creative to technical — find the right expertise for your project, wherever you are in the world.</p>
+    <div class="section-label">Explore freelance services</div>
+    <h2 class="section-title">Find skills for your next project</h2>
+    <p class="section-sub">Explore profiles across design, development, writing, marketing, video, data, mobile, and business services.</p>
     <div class="cats-grid">
       <a class="cat-card" href="#freelancers" onclick="filterCat('Design')"><span class="cat-icon"><svg class="icon"><use href="#i-palette"/></svg></span><div class="cat-name">Design & Creative</div></a>
       <a class="cat-card" href="#freelancers" onclick="filterCat('Development')"><span class="cat-icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cat-name">Web Development</div></a>
@@ -426,8 +426,8 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <section id="freelancers" style="background:var(--bg);">
   <div class="container">
     <div class="freelancers-header">
-      <div><div class="section-label">Explore the community</div><h2 class="section-title">Freelancers</h2></div>
-      <button class="btn btn-outline" onclick="openModal('signup')">Create an account to connect →</button>
+      <div><div class="section-label">Independent professionals</div><h2 class="section-title">Browse freelancers</h2></div>
+      <button class="btn btn-outline" onclick="openModal('signup')">Sign up to connect →</button>
     </div>
     <div class="filter-row">
       <button class="filter-btn active" onclick="setFilter(this,'All')">All Skills</button>
@@ -444,24 +444,24 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- HOW IT WORKS -->
 <section id="how">
   <div class="container">
-    <div class="section-label">Simple process</div>
-    <h2 class="section-title">How Taskfinity works</h2>
-    <p class="section-sub">Whether you're hiring or freelancing — getting started takes minutes.</p>
+    <div class="section-label">A clear process</div>
+    <h2 class="section-title">From project brief to delivery</h2>
+    <p class="section-sub">Taskfinity helps clients and freelancers define the work, communicate, and keep project updates together.</p>
     <div class="how-tabs">
       <button class="how-tab active" onclick="switchTab(this,'client')">For Clients</button>
       <button class="how-tab" onclick="switchTab(this,'freelancer')">For Freelancers</button>
     </div>
     <div id="stepsC" class="how-steps">
-      <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon"><svg class="icon"><use href="#i-search"/></svg></span><div class="how-stitle">Post a job or browse</div><div class="how-desc">Describe your project and budget — or search our talent pool filtered by skill, price, location and rating.</div></div>
-      <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon"><svg class="icon"><use href="#i-users"/></svg></span><div class="how-stitle">Review & hire</div><div class="how-desc">Review proposals and portfolios. Chat directly with candidates, then hire with a single click.</div></div>
-      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="how-stitle">Fund the project</div><div class="how-desc">Use a supported payment method to fund the contract before work begins.</div></div>
-      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-check"/></svg></span><div class="how-stitle">Approve & review</div><div class="how-desc">Review deliverables, approve the milestone, and leave a review. Simple repeatable for ongoing work.</div></div>
+      <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon"><svg class="icon"><use href="#i-search"/></svg></span><div class="how-stitle">Post a project</div><div class="how-desc">Describe the scope, budget, and timeline so freelancers can assess the work.</div></div>
+      <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon"><svg class="icon"><use href="#i-users"/></svg></span><div class="how-stitle">Review proposals</div><div class="how-desc">Compare proposals and profile details, then message applicants to discuss the project.</div></div>
+      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="how-stitle">Agree on the terms</div><div class="how-desc">Confirm the scope, deliverables, budget, and available payment arrangements before work begins.</div></div>
+      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-check"/></svg></span><div class="how-stitle">Review submitted work</div><div class="how-desc">Review deliverables, discuss any changes, and keep project records and reviews together.</div></div>
     </div>
     <div id="stepsF" class="how-steps" style="display:none">
-      <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon"><svg class="icon"><use href="#i-users"/></svg></span><div class="how-stitle">Build your profile</div><div class="how-desc">Create a profile showcasing your skills, portfolio and rates. Our tools help you optimize it for visibility.</div></div>
-      <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon"><svg class="icon"><use href="#i-briefcase"/></svg></span><div class="how-stitle">Apply to jobs</div><div class="how-desc">Browse listings and send proposals that communicate your experience and approach clearly.</div></div>
-      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-chat"/></svg></span><div class="how-stitle">Discuss & agree</div><div class="how-desc">Chat with clients, clarify scope, set milestones and agree on terms before you start.</div></div>
-      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><div class="how-stitle">Deliver & track payment</div><div class="how-desc">Submit your work for review. After approval, Taskfinity updates the contract and your earnings balance.</div></div>
+      <div class="how-step"><div class="how-num">STEP 01</div><span class="how-icon"><svg class="icon"><use href="#i-users"/></svg></span><div class="how-stitle">Build your profile</div><div class="how-desc">Present your skills, experience, portfolio, and rates to potential clients.</div></div>
+      <div class="how-step"><div class="how-num">STEP 02</div><span class="how-icon"><svg class="icon"><use href="#i-briefcase"/></svg></span><div class="how-stitle">Find relevant projects</div><div class="how-desc">Browse project listings and submit a proposal tailored to the client's brief.</div></div>
+      <div class="how-step"><div class="how-num">STEP 03</div><span class="how-icon"><svg class="icon"><use href="#i-chat"/></svg></span><div class="how-stitle">Discuss expectations</div><div class="how-desc">Message clients to clarify scope, deliverables, timing, and payment terms.</div></div>
+      <div class="how-step"><div class="how-num">STEP 04</div><span class="how-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><div class="how-stitle">Submit and track work</div><div class="how-desc">Share deliverables through your dashboard and follow contract and payment updates.</div></div>
     </div>
   </div>
 </section>
@@ -470,8 +470,8 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <section id="jobs">
   <div class="container">
     <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
-      <div><div class="section-label">Open roles</div><h2 class="section-title">Latest Job Listings</h2></div>
-      <button class="btn btn-slate" onclick="openModal('signup')">Post a Job →</button>
+      <div><div class="section-label">Project opportunities</div><h2 class="section-title">Recent project listings</h2></div>
+      <button class="btn btn-slate" onclick="openModal('signup')">Post a Project →</button>
     </div>
     <div class="jobs-grid" id="jobsGrid"><p class="section-sub">Job listings will appear here when clients post projects.</p></div>
   </div>
@@ -482,23 +482,22 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="container">
     <div class="trust-grid">
       <div>
-        <div class="section-label">Payments &amp; contracts</div>
-        <h2 class="section-title">Clear terms.<br>Track every project.</h2>
-        <p class="section-sub">Fund a contract using a supported payment provider, review submitted work, and track payment status as the project progresses.</p>
+        <div class="section-label">Contracts &amp; payment status</div>
+        <h2 class="section-title">Clear terms.<br>Visible project updates.</h2>
+        <p class="section-sub">Agree on project details, share deliverables, and review contract and payment records from your dashboard.</p>
         <div class="trust-feats">
-          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-lock"/></svg></div><div><div class="t-title">Payment tracking</div><div class="t-desc">Payment records are associated with a contract and updated as the work is approved.</div></div></div>
-          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-check"/></svg></div><div><div class="t-title">Verified Profiles</div><div class="t-desc">Freelancer identity and profile information can be verified before engagement.</div></div></div>
-          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-star"/></svg></div><div><div class="t-title">Ratings & Reviews</div><div class="t-desc">A transparent review system helps you make informed hiring decisions.</div></div></div>
+          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-lock"/></svg></div><div><div class="t-title">Payment records</div><div class="t-desc">Review payment status and contract details from your dashboard.</div></div></div>
+          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-check"/></svg></div><div><div class="t-title">Profile details</div><div class="t-desc">Review skills, portfolio information, and any available profile verification.</div></div></div>
+          <div class="t-feat"><div class="t-icon"><svg class="icon"><use href="#i-star"/></svg></div><div><div class="t-title">Ratings &amp; reviews</div><div class="t-desc">Consider available feedback alongside each freelancer's profile and proposal.</div></div></div>
         </div>
       </div>
       <div>
         <div class="escrow-box">
-          <div class="escrow-title">How project payments work</div>
-          <div class="e-step"><div class="e-num">1</div><div><div class="e-title">Client funds the contract</div><div class="e-desc">Payment is processed through a supported provider and recorded against the contract</div></div></div>
-          <div class="e-step"><div class="e-num">2</div><div><div class="e-title">Work begins</div><div class="e-desc">The freelancer works to the agreed scope and milestones</div></div></div>
-          <div class="e-step"><div class="e-num">3</div><div><div class="e-title">Work delivered & reviewed</div><div class="e-desc">Client reviews deliverables and requests any needed revisions</div></div></div>
-          <div class="e-step"><div class="e-num">4</div><div><div class="e-title">Payment status is updated</div><div class="e-desc">After approval, Taskfinity records the payment as released and updates the freelancer's earnings balance</div></div></div>
-          <div class="pay-methods"><div class="pm">Payment options depend on provider availability</div></div>
+          <div class="escrow-title">Working through a contract</div>
+          <div class="e-step"><div class="e-num">1</div><div><div class="e-title">Agree on the scope</div><div class="e-desc">Confirm deliverables, timing, and budget before work begins.</div></div></div>
+          <div class="e-step"><div class="e-num">2</div><div><div class="e-title">Choose an available payment method</div><div class="e-desc">Payment providers and options may vary by availability.</div></div></div>
+          <div class="e-step"><div class="e-num">3</div><div><div class="e-title">Submit work for review</div><div class="e-desc">Freelancers can share deliverables through the project dashboard.</div></div></div>
+          <div class="e-step"><div class="e-num">4</div><div><div class="e-title">Follow project updates</div><div class="e-desc">Review contract and payment status as updates are recorded.</div></div></div>
         </div>
       </div>
     </div>
@@ -508,9 +507,9 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- AI FEATURES -->
 <section id="ai">
   <div class="container">
-    <div class="section-label">Helpful tools</div>
-    <h2 class="section-title">Plan your next proposal</h2>
-    <p class="section-sub">Use a simple outline to organize your response. Add your own experience and project details before sending.</p>
+    <div class="section-label">Proposal preparation</div>
+    <h2 class="section-title">Prepare a focused proposal</h2>
+    <p class="section-sub">Use this outline as a starting point, then add relevant experience, a clear approach, and questions about the project.</p>
     <div class="ai-grid">
       <div class="ai-feats">
         <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-search"/></svg></div><div><div class="ai-ft">Understand the brief</div><div class="ai-fd">Identify the requested work, expected deliverables and any open questions.</div></div></div>
@@ -518,11 +517,11 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
         <div class="ai-feat"><div class="ai-fi"><svg class="icon"><use href="#i-check"/></svg></div><div><div class="ai-ft">Agree on next steps</div><div class="ai-fd">Outline your approach, availability and questions for the client.</div></div></div>
       </div>
       <div class="ai-demo-box">
-        <div class="ai-demo-label">Proposal outline</div>
-        <div class="ai-demo-title">Start with the project brief</div>
-        <label style="font-size:0.8rem;color:var(--text2);display:block;margin-bottom:6px;">Paste a job description below</label>
+        <div class="ai-demo-label">Proposal planning tool</div>
+        <div class="ai-demo-title">Build an outline from the brief</div>
+        <label style="font-size:0.8rem;color:var(--text2);display:block;margin-bottom:6px;">Project description</label>
         <textarea class="ai-ta" id="jobDesc" placeholder="Paste the project description here..."></textarea>
-        <button class="ai-btn" onclick="generateProposal()">Create Proposal Outline</button>
+        <button class="ai-btn" onclick="generateProposal()">Generate an outline</button>
         <div class="ai-out" id="aiOut"></div>
       </div>
     </div>
@@ -532,13 +531,13 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <!-- STORIES -->
 <section id="stories">
   <div class="container">
-    <div class="section-label">Our commitment</div>
-    <h2 class="section-title">Platform standards</h2>
-    <p class="section-sub">Clear standards guide every engagement, from the first proposal to final payment.</p>
+    <div class="section-label">Working principles</div>
+    <h2 class="section-title">A more organized way to work</h2>
+    <p class="section-sub">Keep project information, conversations, submissions, and payment updates connected to the work.</p>
     <div class="stories-grid">
-      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-shield"/></svg></div><div class="s-name">Payment Tracking</div><div class="s-text">Contract payment records and approval status are visible as work progresses.</div></div>
-      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-check"/></svg></div><div class="s-name">Verified Information</div><div class="s-text">Profiles, reviews and qualifications are presented clearly to support informed decisions.</div></div>
-      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-users"/></svg></div><div class="s-name">Professional Conduct</div><div class="s-text">Respectful communication, dependable delivery and clear expectations help projects run smoothly.</div></div>
+      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-shield"/></svg></div><div class="s-name">Project records</div><div class="s-text">Keep contract details and payment updates associated with the project.</div></div>
+      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-check"/></svg></div><div class="s-name">Informed decisions</div><div class="s-text">Review available profile details, portfolios, proposals, and feedback before you decide.</div></div>
+      <div class="s-card"><div class="s-q" style="color:var(--gold-dark)"><svg class="icon" style="width:32px;height:32px"><use href="#i-users"/></svg></div><div class="s-name">Direct communication</div><div class="s-text">Discuss requirements and share project updates through Taskfinity messages.</div></div>
     </div>
   </div>
 </section>
@@ -547,11 +546,11 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
 <section id="cta">
   <div class="container">
     <div class="cta-inner">
-      <h2 class="cta-title">Ready to build<br><em>something great?</em></h2>
-      <p class="cta-sub">Create an account to post a project, explore opportunities, and connect with the Taskfinity community.</p>
+      <h2 class="cta-title">Start your next project<br><em>with Taskfinity.</em></h2>
+      <p class="cta-sub">Create an account to post a project, build your freelancer profile, and connect through Taskfinity.</p>
       <div class="cta-btns">
-        <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Start Earning Free</button>
-        <button class="btn btn-ghost btn-lg" onclick="openModal('signup')">Post Your First Job</button>
+        <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Find Projects</button>
+        <button class="btn btn-ghost btn-lg" onclick="openModal('signup')">Hire a Freelancer</button>
       </div>
     </div>
   </div>
@@ -562,14 +561,14 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="footer-grid">
     <div class="f-brand">
       <a class="logo" href="taskfinity.html"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></a>
-      <p class="f-desc">A workspace for clients and independent professionals to discuss projects, agree on terms, and manage work.</p>
+      <p class="f-desc">A marketplace for clients and independent professionals to post projects, review proposals, and coordinate work.</p>
     </div>
-    <div class="f-col"><h4>For Freelancers</h4><ul class="f-links"><li><a href="#freelancers">Explore talent</a></li><li><a href="#jobs">Browse jobs</a></li><li><a href="#how">How it works</a></li></ul></div>
-    <div class="f-col"><h4>For Clients</h4><ul class="f-links"><li><a href="#jobs">Find a project</a></li><li><a href="#freelancers">Browse talent</a></li><li><a href="#trust">Payments &amp; escrow</a></li></ul></div>
-    <div class="f-col"><h4>Get started</h4><ul class="f-links"><li><a href="#how">How it works</a></li><li><a href="#stories">Platform standards</a></li><li><a href="#cta">Create an account</a></li></ul></div>
+    <div class="f-col"><h4>For Freelancers</h4><ul class="f-links"><li><a href="#freelancers">Explore profiles</a></li><li><a href="#jobs">Browse projects</a></li><li><a href="#how">How it works</a></li></ul></div>
+    <div class="f-col"><h4>For Clients</h4><ul class="f-links"><li><a href="#jobs">Browse projects</a></li><li><a href="#freelancers">Find freelancers</a></li><li><a href="#trust">Contracts &amp; payments</a></li></ul></div>
+    <div class="f-col"><h4>Get started</h4><ul class="f-links"><li><a href="#how">How it works</a></li><li><a href="#stories">Working principles</a></li><li><a href="#cta">Create an account</a></li></ul></div>
   </div>
   <div class="footer-bottom">
-    <div class="f-copy">© 2025 Taskfinity. All rights reserved.</div>
+    <div class="f-copy">© 2026 Taskfinity. All rights reserved.</div>
     <div class="f-soc">
     </div>
   </div>
@@ -580,18 +579,18 @@ footer{background:var(--slate-900);border-top:1px solid rgba(255,255,255,0.07);p
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-title">Welcome to Taskfinity</div>
-    <div class="modal-sub">The global freelance platform — for everyone.</div>
+    <div class="modal-sub">A marketplace for clients and independent professionals.</div>
     <div class="m-tabs">
       <button class="m-tab active" id="tabSignup" onclick="switchMTab('signup')">Sign Up</button>
       <button class="m-tab" id="tabLogin" onclick="switchMTab('login')">Log In</button>
     </div>
     <div id="signupForm">
       <div id="signup-error" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:8px;font-size:0.84rem;margin-bottom:1rem;"></div>
-      <div class="fg"><label class="fl">I am a...</label><select class="fi fs-select" id="userType"><option value="">Select your role</option><option value="freelancer">Freelancer — I want to earn</option><option value="client">Client — I want to hire</option></select></div>
+      <div class="fg"><label class="fl">I’m joining as a...</label><select class="fi fs-select" id="userType"><option value="">Select your role</option><option value="freelancer">Freelancer — find projects</option><option value="client">Client — hire talent</option></select></div>
       <div class="fg"><label class="fl">Full Name</label><input class="fi" id="signup-name" type="text" placeholder="Your full name"></div>
       <div class="fg"><label class="fl">Email Address</label><input class="fi" id="signup-email" type="email" placeholder="you@email.com"></div>
       <div class="fg"><label class="fl">Password</label><input class="fi" id="signup-password" type="password" placeholder="At least 6 characters"></div>
-      <button class="f-submit" id="signup-btn" onclick="handleSignup()">Create My Account →</button>
+      <button class="f-submit" id="signup-btn" onclick="handleSignup()">Create Account →</button>
       <div class="f-div">Already have an account? <a href="#" onclick="switchMTab('login')">Log in</a></div>
     </div>
     <div id="loginForm" style="display:none">
@@ -731,7 +730,7 @@ async function handleSignup() {
   if (!password || password.length < 6)
                   return showError('signup-error', 'Password must be at least 6 characters.');
 
-  setLoading('signup-btn', true, 'Create My Account →');
+  setLoading('signup-btn', true, 'Create Account →');
 
   try {
     const data = await apiFetch('/auth/signup', {
@@ -752,7 +751,7 @@ async function handleSignup() {
   } catch (err) {
     showError('signup-error', err.message);
   } finally {
-    setLoading('signup-btn', false, 'Create My Account →');
+    setLoading('signup-btn', false, 'Create Account →');
   }
 }
 
@@ -906,7 +905,7 @@ function generateProposal() {
   if (!d) { showToast('Please paste a job description first.', 'error'); return; }
   const o = document.getElementById('aiOut');
   o.classList.add('show');
-  o.textContent = `Hello,\n\nI’m interested in your project:\n${d}\n\nRelevant experience:\n[Add skills or examples that are relevant to this work.]\n\nApproach:\n[Describe how you would complete the project and communicate progress.]\n\nTimeline and milestones:\n[Suggest a realistic schedule and milestones.]\n\nQuestions:\n[List any details you would like to clarify.]`;
+  o.textContent = `Hello,\n\nI’m interested in your project:\n${d}\n\nRelevant experience:\n[Add skills or examples that are relevant to this work.]\n\nApproach:\n[Describe how you would complete the project and communicate progress.]\n\nTimeline and delivery plan:\n[Suggest a realistic schedule for completing the work.]\n\nQuestions:\n[List any details you would like to clarify.]`;
 }
 
 // ─── UTILITY FUNCTIONS ─────────────────────────────────────
