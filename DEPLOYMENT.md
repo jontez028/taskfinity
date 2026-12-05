@@ -116,6 +116,8 @@ SENDGRID_API_KEY=SG....
 FROM_EMAIL=noreply@yourdomain.com
 ```
 
+Numeric JWT expiry values are interpreted as seconds. Values shorter than one day are raised to one day because the app does not use refresh tokens.
+
 ### 2e. Run database schema on Railway
 
 In Railway, click your PostgreSQL service → **Connect** → copy the connection string.

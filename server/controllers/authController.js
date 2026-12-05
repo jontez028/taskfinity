@@ -4,17 +4,26 @@ const jwt = require('jsonwebtoken');
 const emailService = require('../services/emailService');
 require('dotenv').config();
 
+const getTokenExpiry = () => {
+  const configuredExpiry = process.env.JWT_EXPIRES_IN && process.env.JWT_EXPIRES_IN.trim();
+  if (!configuredExpiry) return '7d';
+
+  const match = /^(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w|y)?$/i.exec(configuredExpiry);
+  if (!match) return configuredExpiry;
+
+  const secondsPerUnit = { ms: 0.001, s: 1, m: 60, h: 3600, d: 86400, w: 604800, y: 31536000 };
+  const unit = (match[2] || 's').toLowerCase();
+
+  // There is no refresh-token flow, so short values must not expire during normal use.
+  return Number(match[1]) * secondsPerUnit[unit] < 86400 ? '1d' : configuredExpiry;
+};
+
 // Helper: generate JWT token
 const generateToken = (user) => {
-  const configuredExpiry = process.env.JWT_EXPIRES_IN && process.env.JWT_EXPIRES_IN.trim();
-  const expiresIn = configuredExpiry
-    ? (/^\d+$/.test(configuredExpiry) ? `${configuredExpiry}s` : configuredExpiry)
-    : '7d';
-
   return jwt.sign(
     { id: user.id, email: user.email, role: user.role, is_admin: user.is_admin || false },
     process.env.JWT_SECRET,
-    { expiresIn }
+    { expiresIn: getTokenExpiry() }
   );
 };
 
