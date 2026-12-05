@@ -857,7 +857,7 @@ async function loadFreelancers() {
             <div class="f-title">${escHtml(f.bio ? f.bio.substring(0,40)+'...' : 'Freelancer')}</div>
             <div class="f-loc">${f.country ? escHtml(f.country) : ''}</div>
           </div>
-          <div class="f-rating">★ ${f.rating ? parseFloat(f.rating).toFixed(1) : 'New'}</div>
+          <div class="f-rating">${Number(f.total_reviews) > 0 && Number(f.rating) > 0 ? '★ ' + parseFloat(f.rating).toFixed(1) : 'New'}</div>
         </div>
         <div class="f-bio">${escHtml(f.bio || 'Available for new projects.')}</div>
         <div class="f-tags">

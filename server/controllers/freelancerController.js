@@ -1,4 +1,13 @@
 const pool = require('../config/db');
+const placeholderFreelancerNames = new Set([
+  'doe',
+  'john doe',
+  'jane doe',
+  'test',
+  'test user',
+  'demo',
+  'demo user'
+]);
 
 // ─────────────────────────────────────────
 // GET /api/freelancers  — Browse all freelancers
@@ -46,7 +55,9 @@ exports.getFreelancers = async (req, res, next) => {
     query += ` ORDER BY fp.rating DESC, fp.total_reviews DESC`;
 
     const result = await pool.query(query, params);
-    res.json(result.rows);
+    res.json(result.rows.filter(freelancer =>
+      !placeholderFreelancerNames.has(freelancer.full_name.trim().replace(/\s+/g, ' ').toLowerCase())
+    ));
   } catch (err) {
     next(err);
   }

@@ -1073,7 +1073,7 @@ function renderTalent(list) {
           <div class="fc-name">${esc(f.full_name)}${f.is_verified?'<span style="color:var(--em);font-size:0.7rem;margin-left:4px;">✓</span>':''}</div>
           <div class="fc-title">${esc(f.country||'Freelancer')}</div>
         </div>
-        <div class="fc-rating">Rating: ${f.rating ? parseFloat(f.rating).toFixed(1) : 'New'}</div>
+        <div class="fc-rating">${Number(f.total_reviews) > 0 && Number(f.rating) > 0 ? 'Rating: ' + parseFloat(f.rating).toFixed(1) : 'New'}</div>
       </div>
       <div class="fc-bio">${esc((f.bio||'Available for new projects.').substring(0,90))}...</div>
       <div class="fc-tags">${(f.skills||[]).slice(0,4).map(s=>`<span class="fc-tag">${esc(s)}</span>`).join('')}</div>
