@@ -293,10 +293,10 @@ function renderUsers(users,actions=false){
     <td>${u.total_earned?fMon(u.total_earned):'—'}</td>
     <td>${fDate(u.created_at)}</td>
     <td><span class="badge ${u.is_verified?'bg':'bx'}">${u.is_verified?'Yes':'No'}</span></td>
-    ${actions?`<td style="white-space:nowrap;"><div style="display:flex;gap:4px;">
+    ${actions?`<td style="white-space:nowrap;">${u.role==='admin'?'':`<div style="display:flex;gap:4px;">
       <button class="btn bv" data-admin-action="toggle-verify" data-id="${escAttr(u.id)}" data-verified="${!u.is_verified}">${u.is_verified?'Unverify':'Verify'}</button>
       <button class="btn bd" data-admin-action="delete-user" data-id="${escAttr(u.id)}" data-name="${escAttr(u.full_name)}">Delete</button>
-    </div></td>`:''}
+    </div>`}</td>`:''}
   </tr>`).join('')}</tbody></table></div>`;
 }
 async function toggleVerify(id,v){
