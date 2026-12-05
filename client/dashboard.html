@@ -1454,11 +1454,38 @@ function messageSignature(messages) {
   return `${messages.length}:${lastMessage ? lastMessage.id : ''}`;
 }
 
+function renderMessageContent(content) {
+  const legacyAttachmentMarker = '\uD83D\uDCCE';
+  return String(content || '').split('\n').map(line => {
+    let prefix = '';
+    let attachment = null;
+
+    if (line.startsWith('Attachment: ')) {
+      attachment = line.slice('Attachment: '.length);
+    } else {
+      const markerIndex = line.indexOf(legacyAttachmentMarker);
+      if (markerIndex !== -1) {
+        prefix = line.slice(0, markerIndex).trim();
+        attachment = line.slice(markerIndex + legacyAttachmentMarker.length).trim();
+      }
+    }
+
+    const match = attachment && attachment.match(/^(?:(.*?):\s*)?(https?:\/\/\S+)$/);
+    if (!match) {
+      const safeLine = esc(line.replace(legacyAttachmentMarker, 'Attachment:'));
+      return safeLine;
+    }
+
+    const name = (match[1] || 'Open attachment').trim();
+    return `${prefix ? `${esc(prefix)} ` : ''}<a href="${esc(match[2])}" target="_blank" rel="noopener noreferrer">Attachment: ${esc(name)}</a>`;
+  }).join('<br>');
+}
+
 function renderChatMessages(messages, bubbles, myId, scrollToBottom) {
   bubbles.innerHTML = messages.length
     ? messages.map(m => `
         <div class="bubble ${m.sender_id===myId?'sent':'recv'}">
-          ${esc(m.content)}
+          ${renderMessageContent(m.content)}
           <div class="bubble-time">${timeAgo(m.created_at)}</div>
         </div>`).join('')
     : '<div style="text-align:center;font-size:0.82rem;color:var(--text3);padding:2rem;">No messages yet. Say hello!</div>';
@@ -1633,7 +1660,7 @@ async function sendMsg() {
   if (msgFileData) {
     const url = await uploadFileToCloud(msgFileData, 'messages');
     if (url) {
-      content = content ? content + ' 📎 ' + url : '📎 ' + msgFileData.name + ': ' + url;
+      content = content ? `${content}\nAttachment: ${msgFileData.name}: ${url}` : `Attachment: ${msgFileData.name}: ${url}`;
 
     }
     clearMsgFile();
@@ -1648,21 +1675,7 @@ async function sendMsg() {
     const myId = getUser().id;
     const bubbles = document.getElementById('bubbles');
     if (bubbles) {
-      bubbles.innerHTML = msgs.map(m => {
-        const isFile = m.content.includes('📎') && m.content.includes('http');
-        const parts = m.content.split('\n');
-        const html = parts.map(p => {
-          if (p.startsWith('📎') && p.includes('http')) {
-            const url = p.split(': ').pop();
-            const name = p.split(': ')[0].replace('📎 ','');
-            return '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:'+(m.sender_id===myId?'#a7f3d0':'var(--em)')+';">Attachment: '+name+'</a>';
-          }
-          return p;
-        }).join('<br>');
-        return '<div class="bubble '+(m.sender_id===myId?'sent':'recv')+'">'+html+'<div class="bubble-time">'+timeAgo(m.created_at)+'</div></div>';
-      }).join('');
-      bubbles.dataset.messageSignature = messageSignature(msgs);
-      bubbles.scrollTop = bubbles.scrollHeight;
+      renderChatMessages(msgs, bubbles, myId, true);
     }
   } catch(e) { toast(e.message, 'error'); }
 }
@@ -1689,7 +1702,7 @@ async function submitJob() {
     }
     
     // Add file URL to description if uploaded
-    const fullDesc = fileUrl ? desc + ' | 📎 Attached document: ' + fileUrl : desc;
+    const fullDesc = fileUrl ? desc + ' | Attached document: ' + fileUrl : desc;
 
 
 

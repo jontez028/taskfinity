@@ -158,6 +158,7 @@ section{padding:6rem 2rem;}
 .f-title{font-size:0.8rem;color:var(--text3);margin-top:1px;}
 .f-loc{font-size:0.76rem;color:var(--text3);margin-top:1px;}
 .f-rating{font-size:0.8rem;color:#c8922a;font-weight:700;margin-left:auto;white-space:nowrap;}
+.f-rating-star{width:13px;height:13px;vertical-align:-2px;}
 .f-bio{font-size:0.86rem;color:var(--text2);margin-bottom:0.9rem;line-height:1.55;}
 .f-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.1rem;}
 .f-tag{background:var(--slate-50);border:1px solid var(--slate-100);color:var(--slate-600);font-size:0.74rem;padding:3px 9px;border-radius:5px;font-weight:500;}
@@ -875,7 +876,7 @@ async function loadFreelancers() {
             <div class="f-title">${escHtml(f.bio ? f.bio.substring(0,40)+'...' : 'Freelancer')}</div>
             <div class="f-loc">${f.country ? escHtml(f.country) : ''}</div>
           </div>
-          <div class="f-rating">${Number(f.total_reviews) > 0 && Number(f.rating) > 0 ? '★ ' + parseFloat(f.rating).toFixed(1) : 'New'}</div>
+          <div class="f-rating">${Number(f.total_reviews) > 0 && Number(f.rating) > 0 ? '<svg class="icon f-rating-star"><use href="#i-star"/></svg> ' + parseFloat(f.rating).toFixed(1) : 'New'}</div>
         </div>
         <div class="f-bio">${escHtml(f.bio || 'Available for new projects.')}</div>
         <div class="f-tags">

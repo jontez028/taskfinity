@@ -15,20 +15,20 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14
 .sb-logo-text{font-size:1.1rem;font-weight:800;color:#fff;display:inline-flex;align-items:center;}
 .sb-logo-text img{width:28px;height:28px;margin-right:8px;}
 .sb-logo span{color:#22c997;}
-.sb-badge{font-size:.6rem;font-weight:700;background:#dc2626;color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:1px;}
+.sb-badge{font-size:.6rem;font-weight:700;background:var(--em700);color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:1px;}
 .sb-nav{flex:1;padding:1rem .8rem;display:flex;flex-direction:column;gap:2px;}
 .sb-sec{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3a5270;padding:.8rem .6rem .3rem;}
 .sbl{display:flex;align-items:center;gap:10px;padding:.55rem .8rem;border-radius:7px;color:#9ab8c8;font-size:.83rem;font-weight:500;cursor:pointer;transition:all .18s;border:none;background:transparent;font-family:var(--font);width:100%;text-align:left;}
 .sbl:hover{background:rgba(255,255,255,.06);color:#fff;}
-.sbl.active{background:rgba(220,38,38,.15);color:#f87171;}
-.sbl .ic{font-size:.95rem;width:18px;text-align:center;flex-shrink:0;}
+.sbl.active{background:rgba(22,163,120,.15);color:#22c997;}
+.sbl .ic,.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 .sbl .cnt{margin-left:auto;background:rgba(255,255,255,.1);color:#9ab8c8;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px;}
 .sb-bot{padding:1rem .8rem;border-top:1px solid rgba(255,255,255,.08);}
 .main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;}
 .topbar{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
 .tb-title{font-size:.95rem;font-weight:700;color:var(--s900);}
 .tb-right{display:flex;align-items:center;gap:12px;}
-.admin-pill{background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.5px;}
+.admin-pill{background:var(--em700);color:#fff;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.5px;}
 .content{padding:1.8rem;}
 .page{display:none;animation:fi .25s ease;}
 .page.active{display:block;}
@@ -58,10 +58,12 @@ tr:hover td{background:var(--s50);}
 .tn{font-weight:600;color:var(--s900);}
 .te{color:var(--text3);font-size:.78rem;}
 .av{width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:#fff;flex-shrink:0;vertical-align:middle;margin-right:8px;}
+.rating-star{width:13px;height:13px;color:var(--gold);vertical-align:-2px;}
 .badge{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:5px;}
 .bg{background:var(--em50);color:var(--em700);border:1px solid var(--em100);}
 .br{background:var(--red-bg);color:var(--red);border:1px solid #fecaca;}
 .bo{background:var(--gold-bg);color:var(--gold);border:1px solid #f0d89a;}
+.badmin{background:var(--em50);color:var(--em700);border:1px solid var(--em100);}
 .bb{background:var(--s100);color:var(--s600);border:1px solid var(--s200);}
 .bx{background:var(--bg);color:var(--text3);border:1px solid var(--border);}
 .btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;font-family:var(--font);font-size:.76rem;font-weight:600;cursor:pointer;transition:all .18s;border:none;}
@@ -92,20 +94,32 @@ tr:hover td{background:var(--s50);}
 </style>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 7h15a2 2 0 0 1 2 2v3h-5a2 2 0 0 0 0 4h5"/><path d="M16 14h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+</svg>
 <aside class="sidebar">
   <div class="sb-logo"><span class="sb-logo-text"><img src="logo.svg" alt="" aria-hidden="true">Task<span>finity</span></span><span class="sb-badge">ADMIN</span></div>
   <nav class="sb-nav">
     <span class="sb-sec">Overview</span>
-    <button class="sbl active" onclick="showPage('overview')"><span class="ic">📊</span> Dashboard</button>
+    <button class="sbl active" onclick="showPage('overview')"><svg class="ic"><use href="#i-dashboard"/></svg> Dashboard</button>
     <span class="sb-sec">Manage</span>
-    <button class="sbl" onclick="showPage('users')"><span class="ic">👥</span> Users <span class="cnt" id="u-cnt">—</span></button>
-    <button class="sbl" onclick="showPage('jobs')"><span class="ic">💼</span> Jobs <span class="cnt" id="j-cnt">—</span></button>
-    <button class="sbl" onclick="showPage('payments')"><span class="ic">💳</span> Payments</button>
+    <button class="sbl" onclick="showPage('users')"><svg class="ic"><use href="#i-users"/></svg> Users <span class="cnt" id="u-cnt">—</span></button>
+    <button class="sbl" onclick="showPage('jobs')"><svg class="ic"><use href="#i-briefcase"/></svg> Jobs <span class="cnt" id="j-cnt">—</span></button>
+    <button class="sbl" onclick="showPage('payments')"><svg class="ic"><use href="#i-wallet"/></svg> Payments</button>
     <span class="sb-sec">Links</span>
-    <button class="sbl" onclick="window.open('taskfinity.html','_blank')"><span class="ic">🌐</span> View Site</button>
-    <button class="sbl" onclick="window.open('dashboard.html','_blank')"><span class="ic">📋</span> User Dashboard</button>
+    <button class="sbl" onclick="window.open('taskfinity.html','_blank')"><svg class="ic"><use href="#i-globe"/></svg> View Site</button>
+    <button class="sbl" onclick="window.open('dashboard.html','_blank')"><svg class="ic"><use href="#i-list"/></svg> User Dashboard</button>
   </nav>
-  <div class="sb-bot"><button class="sbl" onclick="doLogout()"><span class="ic">🚪</span> Log Out</button></div>
+  <div class="sb-bot"><button class="sbl" onclick="doLogout()"><svg class="ic"><use href="#i-logout"/></svg> Log Out</button></div>
 </aside>
 
 <div class="main">
@@ -170,7 +184,7 @@ tr:hover td{background:var(--s50);}
 
 <div class="overlay" id="delOverlay" onclick="if(event.target===this)closeConfirm()">
   <div class="mbox">
-    <button class="mc" onclick="closeConfirm()">✕</button>
+    <button class="mc" onclick="closeConfirm()" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
     <div class="mt" id="del-title">Confirm Delete</div>
     <div class="ms" id="del-msg">This cannot be undone.</div>
     <div class="cb">
@@ -190,6 +204,7 @@ async function af(path,opts={}){
   const d=await r.json();if(!r.ok)throw new Error(d.error||'Failed');return d;
 }
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escAttr=s=>esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const ini=n=>(n||'?').split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
 const fDate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
 const fMon=n=>'$'+parseFloat(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -210,7 +225,7 @@ async function init(){
   const u=gUser();
   if(!u)return window.location.href='taskfinity.html';
   if(u.role!=='admin'){
-    alert('Admin access required.\n\nTo grant yourself admin, run this SQL in psql:\n\nUPDATE users SET role = \'admin\' WHERE email = \''+u.email+'\';');
+    alert('Admin access is not enabled for this account. There is no default admin login. Ask your database administrator to grant admin access to your registered account, then sign in again.');
     return window.location.href='dashboard.html';
   }
   document.getElementById('adname').textContent=u.full_name;
@@ -243,16 +258,16 @@ async function loadOverview(){
         <div class="qcard">
           <div class="qct">Quick Actions</div>
           <div style="display:grid;gap:7px;">
-            <button class="btn bp" style="width:100%;justify-content:center;padding:10px;" onclick="showPage('users')">👥 Manage Users →</button>
-            <button class="btn" style="width:100%;justify-content:center;padding:10px;background:var(--gold);color:#fff;" onclick="showPage('jobs')">💼 Review Jobs →</button>
-            <button class="btn" style="width:100%;justify-content:center;padding:10px;background:var(--em);color:#fff;" onclick="showPage('payments')">💳 View Payments →</button>
+            <button class="btn bp" style="width:100%;justify-content:center;padding:10px;" onclick="showPage('users')"><svg class="icon"><use href="#i-users"/></svg> Manage Users →</button>
+            <button class="btn" style="width:100%;justify-content:center;padding:10px;background:var(--gold);color:#fff;" onclick="showPage('jobs')"><svg class="icon"><use href="#i-briefcase"/></svg> Review Jobs →</button>
+            <button class="btn" style="width:100%;justify-content:center;padding:10px;background:var(--em);color:#fff;" onclick="showPage('payments')"><svg class="icon"><use href="#i-wallet"/></svg> View Payments →</button>
           </div>
         </div>
       </div>
       <div class="tw"><div class="th"><div class="tt">Recent Users</div><button class="btn bb" onclick="showPage('users')">View all →</button></div><div id="ru"></div></div>`;
     const ru=await af('/admin/users?limit=5');
     document.getElementById('ru').innerHTML=renderUsers(ru.users,true);
-  }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">⚠️ ${esc(e.message)}<br><small>Make sure server is running and you are logged in as admin.</small></div>`;}
+  }catch(e){el.innerHTML=`<div style="display:flex;align-items:flex-start;gap:12px;padding:2rem;color:var(--red);"><svg class="icon"><use href="#i-alert"/></svg><div>${esc(e.message)}<br><small>Make sure the server is running and you are logged in as an admin.</small></div></div>`;}
 }
 let uPage=1;
 async function loadUsers(page=1){
@@ -272,20 +287,20 @@ function renderUsers(users,actions=false){
   return`<div style="overflow-x:auto;"><table><thead><tr><th>User</th><th>Role</th><th>Country</th><th>Rating</th><th>Earned</th><th>Joined</th><th>Verified</th>${actions?'<th>Actions</th>':''}</tr></thead><tbody>
   ${users.map(u=>`<tr>
     <td><div style="display:flex;align-items:center;"><div class="av" style="background:${rCol(u.full_name)}">${ini(u.full_name)}</div><div><div class="tn">${esc(u.full_name)}</div><div class="te">${esc(u.email)}</div></div></div></td>
-    <td><span class="badge ${u.role==='admin'?'br':u.role==='client'?'bb':'bg'}">${u.role}</span></td>
+    <td><span class="badge ${u.role==='admin'?'badmin':u.role==='client'?'bb':'bg'}">${u.role}</span></td>
     <td>${esc(u.country||'—')}</td>
-    <td>${u.rating?'★ '+parseFloat(u.rating).toFixed(1):'—'}</td>
+    <td>${Number(u.total_reviews)>0&&Number(u.rating)>0?'<svg class="icon rating-star"><use href="#i-star"/></svg> '+Number(u.rating).toFixed(1):'New'}</td>
     <td>${u.total_earned?fMon(u.total_earned):'—'}</td>
     <td>${fDate(u.created_at)}</td>
     <td><span class="badge ${u.is_verified?'bg':'bx'}">${u.is_verified?'Yes':'No'}</span></td>
     ${actions?`<td style="white-space:nowrap;"><div style="display:flex;gap:4px;">
-      <button class="btn bv" onclick="toggleVerify('${u.id}',${!u.is_verified})">${u.is_verified?'Unverify':'Verify'}</button>
-      <button class="btn bd" onclick="confirmDel('user','${u.id}','${esc(u.full_name)}')">Delete</button>
+      <button class="btn bv" data-admin-action="toggle-verify" data-id="${escAttr(u.id)}" data-verified="${!u.is_verified}">${u.is_verified?'Unverify':'Verify'}</button>
+      <button class="btn bd" data-admin-action="delete-user" data-id="${escAttr(u.id)}" data-name="${escAttr(u.full_name)}">Delete</button>
     </div></td>`:''}
   </tr>`).join('')}</tbody></table></div>`;
 }
 async function toggleVerify(id,v){
-  try{await af('/admin/users/'+id+'/verify',{method:'PUT',body:JSON.stringify({verified:v})});toast(v?'User verified ✓':'User unverified');loadUsers(uPage);}
+  try{await af('/admin/users/'+id+'/verify',{method:'PUT',body:JSON.stringify({verified:v})});toast(v?'User verified':'User unverified');loadUsers(uPage);}
   catch(e){toast(e.message,'error');}
 }
 async function loadJobs(){
@@ -305,7 +320,7 @@ async function loadJobs(){
       <td><span class="badge ${j.status==='open'?'bg':j.status==='in_progress'?'bo':j.status==='completed'?'bb':'br'}">${j.status}</span></td>
       <td style="text-align:center;">${j.application_count||0}</td>
       <td>${fDate(j.created_at)}</td>
-      <td><button class="btn bd" onclick="confirmDel('job','${j.id}','${esc(j.title)}')">Delete</button></td>
+      <td><button class="btn bd" data-admin-action="delete-job" data-id="${escAttr(j.id)}" data-name="${escAttr(j.title)}">Delete</button></td>
     </tr>`).join('')}</tbody></table></div>`;
   }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">${esc(e.message)}</div>`;}
 }
@@ -330,7 +345,7 @@ async function loadPayments(){
         <td>${esc(x.job_title||'—')}</td>
         <td style="font-weight:800;color:var(--em700);">${fMon(x.amount)}</td>
         <td><span class="badge bb">${x.payment_method||'—'}</span></td>
-        <td><span class="badge ${x.status==='released'?'bg':x.status==='escrow'?'bo':'br'}">${x.status}</span></td>
+        <td><span class="badge ${x.status==='released'?'bg':x.status==='escrow'||x.status==='pending'?'bo':'br'}">${x.status}</span></td>
         <td>${fDate(x.created_at)}</td>
       </tr>`).join('')}</tbody></table></div>`;
   }catch(e){el.innerHTML=`<div class="load" style="color:var(--red);">${esc(e.message)}</div>`;}
@@ -354,6 +369,14 @@ async function execDel(){
   }catch(e){toast(e.message,'error');}
 }
 function closeConfirm(){document.getElementById('delOverlay').classList.remove('open');pendingDel=null;}
+document.addEventListener('click',event=>{
+  const button=event.target instanceof Element ? event.target.closest('[data-admin-action]') : null;
+  if(!button)return;
+  const{id,name,verified,adminAction}=button.dataset;
+  if(adminAction==='toggle-verify')toggleVerify(id,verified==='true');
+  if(adminAction==='delete-user')confirmDel('user',id,name);
+  if(adminAction==='delete-job')confirmDel('job',id,name);
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeConfirm();});
 document.addEventListener('DOMContentLoaded',init);
 </script>
