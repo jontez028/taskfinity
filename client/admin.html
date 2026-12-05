@@ -364,7 +364,11 @@ async function execDel(){
   try{
     await af('/admin/'+type+'s/'+id,{method:'DELETE'});
     toast(type+' deleted.');
-    if(type==='user')loadUsers(uPage);
+    if(type==='user'){
+      const overview=document.getElementById('page-overview');
+      if(overview.classList.contains('active'))loadOverview();
+      else loadUsers(uPage);
+    }
     if(type==='job')loadJobs();
   }catch(e){toast(e.message,'error');}
 }
