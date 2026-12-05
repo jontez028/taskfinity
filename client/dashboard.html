@@ -729,7 +729,12 @@ async function init() {
   } catch(e) {
     if ([401, 403, 404].includes(e.status)) {
       clearSession();
-      window.location.href = 'taskfinity.html';
+      document.getElementById('overview-content').innerHTML = `
+        <div class="empty">
+          <div class="empty-title">Your sign-in could not be verified</div>
+          <div class="empty-sub">${esc(e.message)} Please sign in again to continue.</div>
+          <a class="btn btn-em" style="display:inline-block;margin-top:1rem;text-decoration:none;" href="taskfinity.html">Return to sign in</a>
+        </div>`;
       return;
     }
     document.getElementById('overview-content').innerHTML = `
