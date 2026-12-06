@@ -594,6 +594,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 
 <script>
 const API = 'https://taskfinity-api.onrender.com/api';
+const CLIENT_SERVICE_FEE_PERCENT = 5;
 const getToken = () => localStorage.getItem('tf_token');
 const getUser  = () => JSON.parse(localStorage.getItem('tf_user') || 'null');
 const clearSession = () => { localStorage.removeItem('tf_token'); localStorage.removeItem('tf_user'); };
@@ -1366,11 +1367,17 @@ function showContractModal(jobId, freelancerId, proposedRate) {
   m.style.cssText = 'position:fixed;inset:0;background:rgba(15,28,46,.6);backdrop-filter:blur(6px);z-index:400;display:flex;align-items:center;justify-content:center;padding:1rem;';
   m.innerHTML = `<div style="background:#fff;border-radius:16px;padding:2rem;width:100%;max-width:460px;box-shadow:0 8px 40px rgba(15,28,46,.15);">
     <div style="font-weight:800;font-size:1.15rem;color:#0f1c2e;margin-bottom:.3rem;">Create Contract</div>
-    <div style="font-size:.85rem;color:#6b87a3;margin-bottom:1.5rem;">Set the agreed amount. Funds will be held in escrow until you approve the completed work.</div>
+    <div style="font-size:.85rem;color:#6b87a3;margin-bottom:1.5rem;">Set the price the freelancer will receive. Taskfinity plans to add a 5% client service fee at checkout; online checkout is not active yet.</div>
     <div id="cModal-err" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:8px;font-size:.82rem;margin-bottom:1rem;"></div>
-    <label style="font-size:.78rem;font-weight:600;color:#3a5270;display:block;margin-bottom:5px;">Agreed Amount ($)</label>
-    <input id="cModal-amount" type="number" value="${proposedRate > 0 ? proposedRate : ''}" placeholder="e.g. 500"
-      style="width:100%;background:#f4f7fb;border:1.5px solid #dce6f0;border-radius:8px;padding:.65rem 1rem;font-size:.9rem;font-family:inherit;margin-bottom:1.2rem;">
+    <label style="font-size:.78rem;font-weight:600;color:#3a5270;display:block;margin-bottom:5px;">Agreed Project Price (USD)</label>
+    <input id="cModal-amount" type="number" min="0.01" step="0.01" value="${proposedRate > 0 ? proposedRate : ''}" placeholder="e.g. 500" oninput="updateContractFeePreview()"
+      style="width:100%;background:#f4f7fb;border:1.5px solid #dce6f0;border-radius:8px;padding:.65rem 1rem;font-size:.9rem;font-family:inherit;margin-bottom:.8rem;">
+    <div style="background:#f4f7fb;border:1px solid #dce6f0;border-radius:8px;padding:12px 14px;margin-bottom:1.2rem;font-size:.83rem;color:#3a5270;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span>Freelancer's agreed price</span><strong id="cModal-base">$0.00</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span>Planned client service fee (5%)</span><strong id="cModal-fee">$0.00</strong></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid #dce6f0;padding-top:7px;margin-top:7px;color:#0f1c2e;"><span>Estimated total at checkout</span><strong id="cModal-total">$0.00</strong></div>
+      <div style="font-size:.74rem;color:#6b87a3;margin-top:8px;">Estimate only. No payment is collected when creating this contract; checkout and payouts are not configured yet.</div>
+    </div>
     <div style="display:flex;gap:10px;">
       <button onclick="document.getElementById('cModal').remove()"
         style="flex:1;background:transparent;border:1.5px solid #dce6f0;color:#3a5270;padding:10px;border-radius:8px;font-family:inherit;font-weight:600;cursor:pointer;">
@@ -1378,11 +1385,34 @@ function showContractModal(jobId, freelancerId, proposedRate) {
       </button>
       <button id="cModal-btn" onclick="doCreateContract('${jobId}','${freelancerId}')"
         style="flex:2;background:#0f1c2e;color:#fff;border:none;padding:10px;border-radius:8px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;">
-        Create Contract & Start Project
+        Create Contract
       </button>
     </div>
   </div>`;
   document.body.appendChild(m);
+  updateContractFeePreview();
+}
+
+function updateContractFeePreview() {
+  const amount = Number(document.getElementById('cModal-amount')?.value);
+  const base = document.getElementById('cModal-base');
+  const fee = document.getElementById('cModal-fee');
+  const total = document.getElementById('cModal-total');
+  if (!base || !fee || !total) return;
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    base.textContent = '$0.00';
+    fee.textContent = '$0.00';
+    total.textContent = '$0.00';
+    return;
+  }
+
+  const baseCents = Math.round(amount * 100);
+  const feeCents = Math.round(baseCents * CLIENT_SERVICE_FEE_PERCENT / 100);
+  const formatUsd = cents => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  base.textContent = formatUsd(baseCents);
+  fee.textContent = formatUsd(feeCents);
+  total.textContent = formatUsd(baseCents + feeCents);
 }
 
 async function doCreateContract(jobId, freelancerId) {
@@ -1402,11 +1432,11 @@ async function doCreateContract(jobId, freelancerId) {
       body: JSON.stringify({ job_id: jobId, freelancer_id: freelancerId, agreed_amount: parseFloat(amount) })
     });
     document.getElementById('cModal').remove();
-    toast('Contract created! The freelancer can now submit their work.');
+    toast('Contract created. No payment was collected; checkout is not active yet.');
     showPage('my-jobs');
   } catch(e) {
     errEl.textContent = e.message; errEl.style.display = 'block';
-    btn.disabled = false; btn.textContent = 'Create Contract & Start Project';
+    btn.disabled = false; btn.textContent = 'Create Contract';
   }
 }
 
@@ -1962,7 +1992,7 @@ async function loadReviewWork() {
                   <div style="font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:8px;">Your Decision:</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;">
                     <button class="btn btn-em" data-approve-submission="${esc(s.id)}" style="padding:10px 20px;">
-                       Approve & Release Payment
+                       Approve Work
                     </button>
                     <div style="flex:1;min-width:200px;">
                       <textarea id="rev-notes-${s.id}" class="form-input" placeholder="Describe what needs to change..." style="min-height:80px;margin-bottom:6px;"></textarea>
@@ -1994,7 +2024,7 @@ async function loadReviewWork() {
 }
 
 async function approveWork(submissionId) {
-  if (!confirm('Are you sure you want to approve this work? Payment will be released to the freelancer immediately.')) return;
+  if (!confirm('Approve this work and mark the contract complete? Taskfinity does not currently transfer payment to freelancers.')) return;
   try {
     const result = await api('/submissions/' + submissionId + '/review', {
       method: 'PUT',
